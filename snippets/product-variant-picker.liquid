@@ -21,6 +21,28 @@
 
 {%- unless product.has_only_default_variant -%}
 
+{%- liquid
+  assign colorway_sibling_count = 0
+  assign colorway_products = product.metafields.custom.colorway_group.value
+  if colorway_products != blank
+    for cw_product in colorway_products
+      if cw_product != blank and cw_product.id != blank
+        assign cw_swatch = cw_product.metafields.custom.colorway_swatch.value
+        if cw_swatch == blank and cw_product.featured_media != blank
+          if cw_product.featured_media.preview_image != blank
+            assign cw_swatch = cw_product.featured_media.preview_image
+          else
+            assign cw_swatch = cw_product.featured_media
+          endif
+        endif
+        if cw_swatch != blank
+          assign colorway_sibling_count = colorway_sibling_count | plus: 1
+        endif
+      endif
+    endfor
+  endif
+-%}
+
 {% assign optionscount = 0 %}
 
 {% assign optionsdisplaytype = pill_options_display %}
@@ -37,10 +59,17 @@
       for value in option.values 
         assign optionscount = optionscount | plus: 1
       endfor
+      assign hide_single_color = false
+      assign option_name_down = option.name | downcase
+      if colorway_sibling_count >= 2 and option.values.size == 1
+        if option_name_down == 'color' or option_name_down == 'colour'
+          assign hide_single_color = true
+        endif
+      endif
     -%}
 
 {%- if block.settings.picker_type == 'button' or block.settings.picker_type == 'minimal' -%}
-    <fieldset class="js product-form__input product-form__input--pill">
+    <fieldset class="js product-form__input product-form__input--pill{% if hide_single_color %} visually-hidden{% endif %}">
       <legend class="form__label{% if labels == false %} visually-hidden{% endif %}">{{ option.name }}{% if visual_variants contains option.name and swatch_state == true and swatch_label_position == 'inline' %}:{% elsif block.settings.show_puncuation %}:{% endif %}
         {% if thumbnail_variants contains option.name and show_variant_images and swatch_label_position == 'inline' %}
           <span class="caption product-color-swatch-label">{{ option.selected_value }}</span>
@@ -116,10 +145,10 @@
       {% endif %}
     </fieldset>
 
-{% if thumbnail_variants contains option.name and show_variant_images and swatch_label_position == 'below' and isopener == false %}
+{% if thumbnail_variants contains option.name and show_variant_images and swatch_label_position == 'below' and isopener == false and hide_single_color == false %}
   <div class="caption product-color-swatch-label">{{ option.selected_value }}</div>
 {% endif %}
-{% if visual_variants contains option.name and swatch_state == true and swatch_label_position == 'below' and isopener == false %}
+{% if visual_variants contains option.name and swatch_state == true and swatch_label_position == 'below' and isopener == false and hide_single_color == false %}
   <div class="caption product-color-swatch-label">{{ option.selected_value }}</div>
 {% endif %}
 
@@ -127,7 +156,7 @@
 {%- endif -%}
 
 {%- if block.settings.picker_type == 'dropdown' -%}
-    <div class="product-form__input product-form__input--dropdown">
+    <div class="product-form__input product-form__input--dropdown{% if hide_single_color %} visually-hidden{% endif %}">
       <label class="form__label{% if labels == false %} visually-hidden{% endif %}" for="Option-{{ section.id }}-{{ forloop.index0 }}">
         {{ option.name }}{% if block.settings.show_puncuation %}:{% endif %}
         {% liquid

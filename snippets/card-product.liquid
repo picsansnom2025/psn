@@ -710,6 +710,89 @@
 </div>
 </a>
 
+{%- if card_product != blank -%}
+  {%- liquid
+    assign colorway_products = card_product.metafields.custom.colorway_group.value
+    assign colorway_valid_count = 0
+    assign colorway_current_index = 0
+    assign colorway_scan_index = 0
+    if colorway_products != blank
+      for cw_product in colorway_products
+        if cw_product != blank and cw_product.id != blank
+          assign swatch_image = cw_product.metafields.custom.colorway_swatch.value
+          if swatch_image == blank and cw_product.featured_media != blank
+            if cw_product.featured_media.preview_image != blank
+              assign swatch_image = cw_product.featured_media.preview_image
+            else
+              assign swatch_image = cw_product.featured_media
+            endif
+          endif
+          if swatch_image != blank
+            assign colorway_scan_index = colorway_scan_index | plus: 1
+            assign colorway_valid_count = colorway_valid_count | plus: 1
+            if cw_product.id == card_product.id
+              assign colorway_current_index = colorway_scan_index
+            endif
+          endif
+        endif
+      endfor
+    endif
+  -%}
+  {%- if colorway_valid_count >= 2 -%}
+    <div class="card-colorway-swatches align-{{ settings.card_text_alignment }}">
+      {%- assign colorway_scan_index = 0 -%}
+      {%- for cw_product in colorway_products -%}
+        {%- if cw_product != blank and cw_product.id != blank -%}
+          {%- liquid
+            assign swatch_image = cw_product.metafields.custom.colorway_swatch.value
+            if swatch_image == blank and cw_product.featured_media != blank
+              if cw_product.featured_media.preview_image != blank
+                assign swatch_image = cw_product.featured_media.preview_image
+              else
+                assign swatch_image = cw_product.featured_media
+              endif
+            endif
+            assign show_colorway_swatch = false
+            if swatch_image != blank
+              assign colorway_scan_index = colorway_scan_index | plus: 1
+              if colorway_valid_count <= 6 or colorway_current_index <= 6
+                if colorway_scan_index <= 6
+                  assign show_colorway_swatch = true
+                endif
+              elsif colorway_scan_index <= 5 or cw_product.id == card_product.id
+                assign show_colorway_swatch = true
+              endif
+            endif
+            assign cw_color_name = cw_product.title
+            for cw_option in cw_product.options_with_values
+              assign cw_option_name = cw_option.name | downcase
+              if cw_option_name == 'color' or cw_option_name == 'colour'
+                assign cw_color_name = cw_option.values | first
+                break
+              endif
+            endfor
+          -%}
+          {%- if show_colorway_swatch -%}
+            {%- if cw_product.id == card_product.id -%}
+              <span class="card-colorway-swatches__swatch card-colorway-swatches__swatch--active" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}" aria-current="true">
+                <img src="{{ swatch_image | image_url: width: 80 }}" alt="{{ cw_color_name | escape }}" width="22" height="22" loading="lazy">
+              </span>
+            {%- else -%}
+              <a href="{{ cw_product.url }}" class="card-colorway-swatches__swatch" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}">
+                <img src="{{ swatch_image | image_url: width: 80 }}" alt="{{ cw_color_name | escape }}" width="22" height="22" loading="lazy">
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if colorway_valid_count > 6 -%}
+        {%- assign colorway_more = colorway_valid_count | minus: 6 -%}
+        <a class="card-colorway-swatches__more" href="{{ card_product.url }}" title="+{{ colorway_more }}" aria-label="+{{ colorway_more }}">+{{ colorway_more }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
 {%- if show_quick_add and placeholder == true and quick_add_position == 'bottom' -%}
   <div class="product-card-quick-add{% if settings.quick_add_desktop_rollover %} quick-add-desktop-hover{% else %} quick-add-desktop-static{% endif %} align-{{ settings.card_text_alignment }} quick-add-button-mobile-{{ settings.card_quick_add_style_mobile }} quick-add-button-desktop-{{ settings.card_quick_add_style_desktop }}">
   <div class="quick-add no-js-hidden">

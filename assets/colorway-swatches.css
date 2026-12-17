@@ -14,27 +14,29 @@
   display: block;
   width: 44px;
   height: 44px;
+  box-sizing: border-box;
   border-radius: 50%;
   overflow: hidden;
   cursor: pointer;
-  border: 2px solid transparent;
-  padding: 0;
-  background: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border: 1.5px solid transparent;
+  padding: 2px;
+  background: rgb(var(--color-background));
   flex-shrink: 0;
+  transition: border-color 0.25s ease, opacity 0.25s ease;
 }
 
 .colorway-swatches-block__swatch:hover {
-  border-color: rgba(var(--color-foreground-rgb), 0.4);
+  border-color: rgba(var(--color-foreground-rgb), 0.35);
 }
 
 .colorway-swatches-block__swatch--active {
-  border-color: rgba(var(--color-foreground-rgb), 1);
+  border-color: rgba(var(--color-foreground-rgb), 0.92);
   cursor: default;
 }
 
 .colorway-swatches-block__swatch--active:hover {
-  border-color: rgba(var(--color-foreground-rgb), 1);
+  border-color: rgba(var(--color-foreground-rgb), 0.92);
+  opacity: 1;
 }
 
 .colorway-swatches-block__swatch img {
@@ -42,23 +44,119 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   border-radius: 50%;
 }
 
 .colorway-swatches-block__swatch:focus-visible {
-  outline: 2px solid rgba(var(--color-foreground-rgb), 1);
+  outline: 1.5px solid rgba(var(--color-foreground-rgb), 1);
+  outline-offset: 3px;
+}
+
+.card-colorway-swatches {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 2px;
+  padding-bottom: 10px;
+  padding-left: var(--product-card-text-hoz-padding);
+  padding-right: var(--product-card-text-hoz-padding);
+  background: var(--product-card-bg-col);
+  line-height: 1;
+}
+
+.card-colorway-swatches.align-left {
+  justify-content: flex-start;
+}
+
+.card-colorway-swatches.align-center {
+  justify-content: center;
+}
+
+.card-colorway-swatches.align-right {
+  justify-content: flex-end;
+}
+
+.card-colorway-swatches__swatch {
+  display: block;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid transparent;
+  padding: 1.5px;
+  background: var(--product-card-bg-col, #fff);
+  transition: border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.card-colorway-swatches__swatch:hover {
+  border-color: rgba(var(--color-foreground-rgb), 0.35);
+  opacity: 0.88;
+}
+
+.card-colorway-swatches__swatch--active {
+  border-color: rgba(var(--color-foreground-rgb), 0.92);
+}
+
+.card-colorway-swatches__swatch--active:hover {
+  border-color: rgba(var(--color-foreground-rgb), 0.92);
+  opacity: 1;
+}
+
+.card-colorway-swatches__swatch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
+}
+
+.card-colorway-swatches__swatch:focus-visible,
+.card-colorway-swatches__more:focus-visible {
+  outline: 1.5px solid rgba(var(--color-foreground-rgb), 1);
   outline-offset: 2px;
 }
 
-.colorway-swatches-block__type-label {
-  display: block;
-  font-size: 0.75rem;
+.card-colorway-swatches__more {
+  flex: 0 0 auto;
+  font-size: 11px;
   letter-spacing: 0.04em;
-  color: rgba(var(--color-foreground-rgb), 0.6);
-  margin-top: 6px;
-  margin-bottom: 4px;
+  line-height: 1;
+  color: rgba(var(--color-foreground-rgb), 0.72);
+  text-decoration: none;
+  transition: color 0.25s ease, opacity 0.25s ease;
 }
 
-.colorway-swatches-block__type-label:first-of-type {
-  margin-top: 0;
+.card-colorway-swatches__more:hover {
+  color: rgba(var(--color-foreground-rgb), 1);
+}
+
+@media screen and (max-width: 749px) {
+  .colorway-swatches-block {
+    gap: 8px;
+  }
+
+  .card-colorway-swatches {
+    gap: 5px;
+    padding-bottom: 8px;
+  }
+
+  .card-colorway-swatches__swatch {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .colorway-swatches-block__swatch,
+  .card-colorway-swatches__swatch,
+  .card-colorway-swatches__more {
+    transition: border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  }
 }

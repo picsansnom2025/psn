@@ -37,6 +37,7 @@
     
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'custom-styles.css' | asset_url | stylesheet_tag }}
+    {{ 'colorway-swatches.css' | asset_url | stylesheet_tag }}
     {%- if settings.predictive_search_enabled -%}
       <link rel="stylesheet" href="{{ 'component-predictive-search.css' | asset_url }}" media="print" onload="this.media='all'">
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
