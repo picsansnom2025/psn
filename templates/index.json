@@ -514,7 +514,7 @@
         "hotspot_XFEGKX": {
           "type": "hotspot",
           "settings": {
-            "product": "lecorset-tank-bodysuit-1",
+            "product": "lecorset-tank-bodysuit-1-archived",
             "pos_x": 60,
             "pos_y": 40
           }
@@ -522,7 +522,7 @@
         "hotspot_maRhfh": {
           "type": "hotspot",
           "settings": {
-            "product": "eco-faux-fur-ski-jacket",
+            "product": "eco-faux-fur-ski-jacket-archived",
             "pos_x": 45,
             "pos_y": 35
           }
