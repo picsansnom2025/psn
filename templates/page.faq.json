@@ -145,7 +145,7 @@
           "type": "collapsible_row",
           "settings": {
             "title": "Are PSN Studio ski suits waterproof?",
-            "content": "<p>All PSN Studio ski suits and outerwear are made with waterproof or water-repellent materials, ranging from 8K to 15K ratings, providing protection against snow, sleet, and light to heavy rain. See product features for specifics by garment.</p>",
+            "content": "<p>Our technical ski jackets and shells are engineered with waterproof ratings of 15,000mm and above (with 10,000g/m²/24h breathability on technical shells). Please check the Details section on each product page for exact specifications.</p>",
             "media_ratio": "fit",
             "media_width": 50
           }
@@ -163,7 +163,7 @@
           "type": "collapsible_row",
           "settings": {
             "title": "Do you offer a warranty?",
-            "content": "<p>Yes. All PSN Studio ski suits, ski jackets, and ski pants are backed by a <strong>two-year warranty</strong> covering seams, zippers, and hardware. We stand behind the quality of every garment and will repair eligible issues free of charge during this period. Please see our <a href=\"/pages/2-year-warranty\" title=\"2-YEAR WARRANTY\"><strong>Warranty Policy</strong></a> for full details.</p>",
+            "content": "<p>Yes. Ski jackets, ski suits, and ski pants are covered for two years from the purchase date. Coverage is limited to zippers, buttons, and seams. Email <a href=\"mailto:contact@picsansnom.com\">contact@picsansnom.com</a> so we can evaluate repair or replacement. Please see our <a href=\"/pages/2-year-warranty\">2-Year Warranty</a> for the full terms.</p>",
             "media_ratio": "fit",
             "media_width": 50
           }
@@ -234,7 +234,7 @@
           "type": "collapsible_row",
           "settings": {
             "title": "What is your return policy?",
-            "content": "<p>PSN Studio crafts garments built to last a lifetime, and we want you to love your purchase. If for any reason you are not completely satisfied, eligible items may be returned in accordance with the following terms.</p><ul><li>Returns must be initiated within 7 days of receipt.</li><li>Return shipping costs are the responsibility of the customer and calculated at the time of return. Original shipping fees are non-refundable.</li><li>Items must be unworn, with all original tags attached and packaging intact. While trying on your garment, please be aware not to transfer makeup or other cosmetics. </li><li>Orders placed with a discount code of 20% or less are eligible for return or exchange.</li><li>Orders discounted by sale of 20%+ are eligible for exchange only.</li><li>Final Sale items are not eligible for return or exchange.</li></ul><p>Our goal is for every customer to be totally satisfied with their purchase. If this isn't the case, let us know and we'll do our best to work with you to make it right.</p>",
+            "content": "<p>We want you to love your PSN Studio piece. If an eligible item is not right, it may be returned in accordance with the following terms.</p><ul><li>Returns must be initiated within 7 days of receipt.</li><li>Please submit your order number through our <a href=\"/pages/return-request\">Return Request form</a> or email contact@picsansnom.com. Our client care team will reply with return instructions and the return shipping cost. Original shipping fees are non-refundable.</li><li>Items must be unworn, with all original tags attached and packaging intact. While trying on your garment, please be aware not to transfer makeup or other cosmetics. </li><li>Orders placed with a discount code of 20% or less are eligible for return or exchange.</li><li>Orders discounted by sale of 20%+ are eligible for exchange only.</li><li>Final Sale items are not eligible for return or exchange.</li></ul><p>Our goal is for every customer to be totally satisfied with their purchase. If this isn't the case, let us know and we'll do our best to work with you to make it right.</p>",
             "media_ratio": "fit",
             "media_width": 50
           }
@@ -243,7 +243,7 @@
           "type": "collapsible_row",
           "settings": {
             "title": "How do I submit a return?",
-            "content": "<p>To initiate a return request visit our<a href=\"/pages/return-request\" title=\"RETURN REQUEST\"> <strong>returns center.</strong></a></p>",
+            "content": "<p>Please submit your order number through our <a href=\"/pages/return-request\">Return Request form</a>, or email <a href=\"mailto:contact@picsansnom.com\">contact@picsansnom.com</a>, within 7 days of receipt. Our client care team will follow up with return instructions and applicable return shipping costs.</p>",
             "media_ratio": "fit",
             "media_width": 50
           }
