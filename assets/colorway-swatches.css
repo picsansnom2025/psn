@@ -16,15 +16,17 @@
 
 .colorway-swatches-block__swatch {
   position: relative;
-  display: block;
-  width: 26px;
-  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
   box-sizing: border-box;
   border-radius: 50%;
   overflow: hidden;
   cursor: pointer;
-  border: 1.5px solid transparent;
-  padding: 2px;
+  border: 1px solid transparent;
+  padding: 3px;
   background: rgb(var(--color-background));
   flex-shrink: 0;
   transition: border-color 0.25s ease, opacity 0.25s ease;
@@ -52,9 +54,19 @@
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
 }
 
+.colorway-swatches-block__swatch .colorway-swatch-color {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
 .colorway-swatches-block__swatch:focus-visible {
-  outline: 1.5px solid #111;
+  outline: 2px solid #111;
   outline-offset: 3px;
+}
+
+.card-product:has(.card-colorway-swatches) .card-product--text-section {
+  padding-bottom: 7px;
 }
 
 .card-colorway-swatches {
@@ -64,8 +76,8 @@
   gap: 6px;
   box-sizing: border-box;
   width: 100%;
-  margin-top: 2px;
-  padding-bottom: 10px;
+  margin-top: 0;
+  padding-bottom: var(--product-card-text-bottom-padding);
   padding-left: var(--product-card-text-hoz-padding);
   padding-right: var(--product-card-text-hoz-padding);
   background: var(--product-card-bg-col);
@@ -85,17 +97,25 @@
 }
 
 .card-colorway-swatches__swatch {
-  display: block;
-  width: 15px;
-  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
   box-sizing: border-box;
   flex: 0 0 auto;
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid transparent;
-  padding: 1.5px;
+  padding: 2px;
   background: var(--product-card-bg-col, #fff);
   transition: border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.card-colorway-swatches__swatch .colorway-swatch-color {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
 }
 
 .card-colorway-swatches__swatch:hover {
@@ -114,7 +134,7 @@
 
 .card-colorway-swatches__swatch:focus-visible,
 .card-colorway-swatches__more:focus-visible {
-  outline: 1.5px solid #111;
+  outline: 2px solid #111;
   outline-offset: 2px;
 }
 
@@ -139,12 +159,12 @@
 
   .card-colorway-swatches {
     gap: 6px;
-    padding-bottom: 8px;
+    padding-bottom: var(--product-card-text-bottom-padding);
   }
 
   .card-colorway-swatches__swatch {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
   }
 }
 

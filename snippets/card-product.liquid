@@ -729,7 +729,13 @@
     endif
   -%}
   {%- if colorway_valid_count >= 2 -%}
-    <div class="card-colorway-swatches align-{{ settings.card_text_alignment }}">
+    {%- liquid
+      assign colorway_align = settings.card_text_alignment
+      if price_position == 'right'
+        assign colorway_align = 'left'
+      endif
+    -%}
+    <div class="card-colorway-swatches align-{{ colorway_align }}">
       {%- assign colorway_scan_index = 0 -%}
       {%- for cw_product in colorway_products -%}
         {%- if cw_product != blank and cw_product.id != blank -%}
