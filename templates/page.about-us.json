@@ -30,12 +30,12 @@
             "text": "ABOUT US",
             "text_color": "#ffffff",
             "text_alignment": "center",
-            "text_vertical_position": "center",
             "text_weight": "bold",
             "text_case": "none",
             "text_size_mobile": 36,
             "text_size_tablet": 70,
             "text_size_desktop": 100,
+            "text_vertical_position": "center",
             "text_offset_bottom": 0,
             "text_padding_horizontal": 40,
             "enable_text_shadow": true,
@@ -81,7 +81,7 @@
       }
     },
     "image_with_text_k9gghi": {
-      "type": "image-with-text",
+      "type": "video-with-text",
       "blocks": {
         "caption_a4kTMk": {
           "type": "caption",
@@ -107,16 +107,10 @@
           "type": "button",
           "disabled": true,
           "settings": {
-            "btn_color_scheme": "default",
-            "button_width_mobile": "default",
             "btn_txt": "Button label",
             "btn_link": "",
             "btn_style": "outline",
-            "btn_two_enable": false,
-            "button_layout": "stacked",
-            "btn_two_txt": "Button label",
-            "btn_two_link": "",
-            "btn_two_style": "solid"
+            "button_width_mobile": "default"
           }
         }
       },
@@ -129,13 +123,15 @@
       "name": "01 — Our design philosophy",
       "settings": {
         "section_size": "flexible",
-        "content_width": "page-width-full-grid",
-        "image_alignment": "left",
-        "dt_image_width": 50,
         "card_spacing": 0,
-        "image": "shopify://shop_images/1_d798fa88-ce0d-44ca-8576-2f479de19968.jpg",
+        "content_width": "page-width-full-grid",
+        "video_url": "shopify://files/videos/618_raw.MP4",
         "image_ratio": "portrait",
+        "autoplay": true,
+        "enable_video_looping": true,
         "secondary_image_scale": "small",
+        "dt_image_width": 50,
+        "video_alignment": "left",
         "txt_alignment": "left",
         "txt_vertical_alignment": "middle",
         "txt_padding_top_mobile": 20,
@@ -150,7 +146,7 @@
         "border_vertical": false,
         "top_border": false,
         "bottom_border": false,
-        "border_width": "normal",
+        "border_width": "full",
         "border_color": "dark"
       }
     },
@@ -337,7 +333,7 @@
       }
     },
     "video_with_text_aUcqQL": {
-      "type": "video-with-text",
+      "type": "image-with-text",
       "blocks": {
         "caption_bkNy6t": {
           "type": "caption",
@@ -368,15 +364,13 @@
       "name": "05 — The founder",
       "settings": {
         "section_size": "flexible",
-        "card_spacing": 0,
         "content_width": "page-width-full-grid",
-        "video_url": "shopify://files/videos/618_raw.MP4",
-        "image_ratio": "portrait",
-        "autoplay": true,
-        "enable_video_looping": true,
-        "secondary_image_scale": "small",
+        "image_alignment": "left",
         "dt_image_width": 50,
-        "video_alignment": "left",
+        "card_spacing": 0,
+        "image": "shopify://shop_images/psn-founder-azur-paris.jpg",
+        "image_ratio": "portrait",
+        "secondary_image_scale": "small",
         "txt_alignment": "left",
         "txt_vertical_alignment": "middle",
         "txt_padding_top_mobile": 20,
@@ -391,7 +385,7 @@
         "border_vertical": false,
         "top_border": false,
         "bottom_border": false,
-        "border_width": "full",
+        "border_width": "normal",
         "border_color": "dark"
       }
     },
@@ -408,8 +402,8 @@
       "block_order": [
         "text_ybDYTm"
       ],
-      "name": "t:sections.text-ticker.presets.name",
       "disabled": true,
+      "name": "t:sections.text-ticker.presets.name",
       "settings": {
         "font_size": "text-std",
         "vertical_padding": 20,
