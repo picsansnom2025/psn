@@ -22,7 +22,7 @@
       {%- else -%}
         {%- if current_tags %}{{ current_tags | join: ', ' }} {% endif -%} {{ page_title }}
         {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-        {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
+        {%- unless page_title contains shop.name or page_title contains 'PIC SANS NOM' %} | {{ shop.name }}{% endunless -%}
       {%- endif -%}
     </title>
 

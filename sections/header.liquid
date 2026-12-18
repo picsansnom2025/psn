@@ -1000,15 +1000,19 @@ if (searchclosebutton) {
       "logo": {{ settings.logo_main | image_url: width: settings.logo_main.width | prepend: "https:" | json }},
     {% endif %}
     "sameAs": [
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }},
-      {{ settings.social_linkedin_link | json }}
+      {%- liquid
+        assign same_as_raw = settings.social_instagram_link | append: '||' | append: settings.social_twitter_link | append: '||' | append: settings.social_facebook_link | append: '||' | append: settings.social_pinterest_link | append: '||' | append: settings.social_snapchat_link | append: '||' | append: settings.social_tiktok_link | append: '||' | append: settings.social_youtube_link | append: '||' | append: settings.social_vimeo_link | append: '||' | append: settings.social_linkedin_link
+        assign same_as_links = same_as_raw | split: '||'
+      -%}
+      {%- assign same_as_first = true -%}
+      {%- for same_as_link in same_as_links -%}
+        {%- assign same_as_link = same_as_link | strip -%}
+        {%- if same_as_link != blank -%}
+          {%- unless same_as_first -%},{%- endunless -%}
+          {{ same_as_link | json }}
+          {%- assign same_as_first = false -%}
+        {%- endif -%}
+      {%- endfor -%}
     ],
     "url": {{ request.origin | append: page.url | json }}
   }
