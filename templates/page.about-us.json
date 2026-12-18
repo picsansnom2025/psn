@@ -109,6 +109,7 @@
           "settings": {
             "btn_txt": "Button label",
             "btn_link": "",
+            "button_colour": "primary-colour",
             "btn_style": "outline",
             "button_width_mobile": "default"
           }
@@ -188,6 +189,8 @@
         "card_spacing": 0,
         "image": "shopify://shop_images/61f6017d4df7e84bf1809fe482410171.png",
         "image_ratio": "portrait",
+        "autoplay": true,
+        "autoplay_speed": 5,
         "secondary_image_scale": "small",
         "txt_alignment": "left",
         "txt_vertical_alignment": "middle",
@@ -256,6 +259,8 @@
         "card_spacing": 0,
         "image": "shopify://shop_images/84.jpg",
         "image_ratio": "portrait",
+        "autoplay": true,
+        "autoplay_speed": 5,
         "secondary_image_scale": "small",
         "txt_alignment": "left",
         "txt_vertical_alignment": "middle",
@@ -313,6 +318,8 @@
         "card_spacing": 0,
         "image": "shopify://shop_images/70.jpg",
         "image_ratio": "portrait",
+        "autoplay": true,
+        "autoplay_speed": 5,
         "secondary_image_scale": "small",
         "txt_alignment": "left",
         "txt_vertical_alignment": "middle",
@@ -351,7 +358,7 @@
         "text_eaj9MQ": {
           "type": "text",
           "settings": {
-            "description": "<p>Behind PIC SANS NOM is its founder, Azur, whose background in luxury, fashion, and finance shapes her distinctive perspective on alpine wear. Educated in France, she holds a Master's degree in Luxury Management and Finance, with professional experience spanning leading luxury houses such as Prada, luxury consultancy, and investment banking.</p><p>Driven by a passion for mountain sports and fashion, Azur founded PSN to bring a fresh perspective to women's alpine dressing. Her vision is to move beyond the conventional boundaries of sportswear, bringing together the refinement of luxury fashion and the demands of technical performance.</p><p>For Azur, the mountain is more than a destination. It is a place for discovery, self-expression, and freedom — a spirit that continues to define PSN.</p>",
+            "description": "<p>Behind PIC SANS NOM is its founder, Azur, whose background in luxury, fashion, and finance shapes her distinctive perspective on alpine wear. Educated in France, she holds a Master's degree in Luxury Management and Finance, with professional experience spanning leading luxury houses such as Prada, luxury consultancy, and investment banking.</p><p>Driven by a passion for fashion and mountain sports, Azur founded PSN to bring a fresh perspective to women's alpine dressing. Her vision is to move beyond the conventional boundaries of sportswear, bringing together the refinement of luxury fashion and the demands of technical performance.</p><p>For Azur, the mountain is more than a destination. It is a place for discovery, self-expression, and freedom — a spirit that continues to define PSN.</p>",
             "text_size": "std"
           }
         }
@@ -370,6 +377,8 @@
         "card_spacing": 0,
         "image": "shopify://shop_images/psn-founder-azur-paris.jpg",
         "image_ratio": "portrait",
+        "autoplay": true,
+        "autoplay_speed": 5,
         "secondary_image_scale": "small",
         "txt_alignment": "left",
         "txt_vertical_alignment": "middle",
