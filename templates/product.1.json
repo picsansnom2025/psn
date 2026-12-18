@@ -97,6 +97,7 @@
         },
         "inventory_zeVG83": {
           "type": "inventory",
+          "disabled": true,
           "settings": {
             "inventory_display": "quantity",
             "inventory_threshold": 10,
