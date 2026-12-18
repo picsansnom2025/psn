@@ -39,16 +39,9 @@
             "opacity": 100
           }
         },
-        "logo_row_eQwLwi": {
-          "type": "logo_row",
-          "settings": {
-            "logo_1": "shopify://shop_images/3670274.png",
-            "link_1": "https://www.instagram.com/psn_studio_picsansnom/",
-            "logo_2": "shopify://shop_images/pinterest-round-icon.webp",
-            "link_2": "",
-            "logo_3": "shopify://shop_images/3046127.png",
-            "link_3": ""
-          }
+        "social_media_contact": {
+          "type": "social_media",
+          "settings": {}
         },
         "field_name_R83NrM": {
           "type": "field_name",
@@ -72,7 +65,7 @@
       "block_order": [
         "text_iRmiym",
         "text_daN9hr",
-        "logo_row_eQwLwi",
+        "social_media_contact",
         "field_name_R83NrM",
         "field_email_CtUNwd",
         "field_textarea_7XwfXg"
