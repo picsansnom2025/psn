@@ -66,7 +66,11 @@
 }
 
 .card-product:has(.card-colorway-swatches) .card-product--text-section {
-  padding-bottom: 7px;
+  padding-bottom: 5px;
+}
+
+.card-product:has(.card-colorway-swatches) .card-product--title {
+  margin-bottom: 0;
 }
 
 .card-colorway-swatches {
