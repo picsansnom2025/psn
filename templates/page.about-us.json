@@ -151,47 +151,59 @@
         "border_color": "dark"
       }
     },
-    "image_with_text_e83Uaw": {
-      "type": "image-with-text",
+    "video_with_text_zVCptL": {
+      "type": "video-with-text",
       "blocks": {
-        "caption_m83UXr": {
+        "caption_9fCLkc": {
           "type": "caption",
           "settings": {
             "caption": "02 — OUR FABRICS"
           }
         },
-        "heading_RcbqHN": {
+        "heading_nELgLP": {
           "type": "heading",
           "settings": {
             "heading": "THE PURSUIT OF EXCEPTIONAL FABRICS.",
             "heading_size": "h3"
           }
         },
-        "text_HwHQCJ": {
+        "text_fViAQV": {
           "type": "text",
           "settings": {
             "description": "<p>From heritage European tweeds to Australian Merino wool, we seek out exceptional materials distinguished by their texture, character, and feel.</p><p>Each fabric is carefully selected and technically refined to meet the demands of alpine environments, while preserving the qualities that make it unique.</p>",
             "text_size": "std"
           }
+        },
+        "button_4fxjrU": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "btn_txt": "Button label",
+            "btn_link": "",
+            "button_colour": "primary-colour",
+            "btn_style": "outline",
+            "button_width_mobile": "default"
+          }
         }
       },
       "block_order": [
-        "caption_m83UXr",
-        "heading_RcbqHN",
-        "text_HwHQCJ"
+        "caption_9fCLkc",
+        "heading_nELgLP",
+        "text_fViAQV",
+        "button_4fxjrU"
       ],
-      "name": "02 — Our fabrics",
+      "name": "02 — OUR FABRICS ",
       "settings": {
         "section_size": "flexible",
-        "content_width": "page-width-full-grid",
-        "image_alignment": "right",
-        "dt_image_width": 50,
         "card_spacing": 0,
-        "image": "shopify://shop_images/61f6017d4df7e84bf1809fe482410171.png",
+        "content_width": "page-width-full-grid",
+        "video_url": "shopify://files/videos/ENGLISH.mov",
         "image_ratio": "portrait",
         "autoplay": true,
-        "autoplay_speed": 5,
+        "enable_video_looping": true,
         "secondary_image_scale": "small",
+        "dt_image_width": 50,
+        "video_alignment": "right",
         "txt_alignment": "left",
         "txt_vertical_alignment": "middle",
         "txt_padding_top_mobile": 20,
@@ -206,7 +218,7 @@
         "border_vertical": false,
         "top_border": false,
         "bottom_border": false,
-        "border_width": "normal",
+        "border_width": "full",
         "border_color": "dark"
       }
     },
@@ -257,7 +269,7 @@
         "image_alignment": "left",
         "dt_image_width": 50,
         "card_spacing": 0,
-        "image": "shopify://shop_images/84.jpg",
+        "image": "shopify://shop_images/466fe5b9-3583-4b23-b83c-13af4697b0a4.png",
         "image_ratio": "portrait",
         "autoplay": true,
         "autoplay_speed": 5,
@@ -280,47 +292,59 @@
         "border_color": "dark"
       }
     },
-    "image_with_text_ch04": {
-      "type": "image-with-text",
+    "video_with_text_GFwW44": {
+      "type": "video-with-text",
       "blocks": {
-        "caption_ch04": {
+        "caption_9eERDL": {
           "type": "caption",
           "settings": {
             "caption": "04 — OUR PHILOSOPHY"
           }
         },
-        "heading_ch04": {
+        "heading_7hfEiA": {
           "type": "heading",
           "settings": {
             "heading": "DEFINE YOUR OWN PEAK.",
             "heading_size": "h3"
           }
         },
-        "text_ch04": {
+        "text_NmPwkC": {
           "type": "text",
           "settings": {
             "description": "<p>PIC SANS NOM takes its name from an unnamed peak in the French Alps — a mountain without a name, beyond definition.</p><p>We find a certain freedom in that idea.</p><p>The freedom to explore. To express yourself. To define what elegance, strength, and femininity mean to you.</p><p>To embrace the unknown, venture beyond convention, and follow a path entirely your own.</p><p><strong>BEYOND DEFINITION.</strong></p>",
             "text_size": "std"
           }
+        },
+        "button_AJegCQ": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "btn_txt": "Button label",
+            "btn_link": "",
+            "button_colour": "primary-colour",
+            "btn_style": "outline",
+            "button_width_mobile": "default"
+          }
         }
       },
       "block_order": [
-        "caption_ch04",
-        "heading_ch04",
-        "text_ch04"
+        "caption_9eERDL",
+        "heading_7hfEiA",
+        "text_NmPwkC",
+        "button_AJegCQ"
       ],
-      "name": "04 — Our philosophy",
+      "name": "04 — OUR PHILOSOPHY ",
       "settings": {
         "section_size": "flexible",
-        "content_width": "page-width-full-grid",
-        "image_alignment": "right",
-        "dt_image_width": 50,
         "card_spacing": 0,
-        "image": "shopify://shop_images/70.jpg",
+        "content_width": "page-width-full-grid",
+        "video_url": "shopify://files/videos/红色黑色毛毛.mov",
         "image_ratio": "portrait",
         "autoplay": true,
-        "autoplay_speed": 5,
+        "enable_video_looping": true,
         "secondary_image_scale": "small",
+        "dt_image_width": 50,
+        "video_alignment": "right",
         "txt_alignment": "left",
         "txt_vertical_alignment": "middle",
         "txt_padding_top_mobile": 20,
@@ -335,7 +359,7 @@
         "border_vertical": false,
         "top_border": false,
         "bottom_border": false,
-        "border_width": "normal",
+        "border_width": "full",
         "border_color": "dark"
       }
     },
@@ -432,9 +456,9 @@
     "1777743487d0e47b52",
     "rich_text_78aKKA",
     "image_with_text_k9gghi",
-    "image_with_text_e83Uaw",
+    "video_with_text_zVCptL",
     "image_with_text_ch03",
-    "image_with_text_ch04",
+    "video_with_text_GFwW44",
     "video_with_text_aUcqQL",
     "section_text_ticker_WATLjj"
   ]
