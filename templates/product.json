@@ -391,7 +391,7 @@
         "columns_tablet": 4,
         "columns_desktop": 4,
         "arrow_style": "solid-inverted",
-        "card_image_display": "variant_thumbnails",
+        "card_image_display": "second_image_hover",
         "pagination_color_scheme": "body",
         "show_price": true,
         "show_vendor": false,
