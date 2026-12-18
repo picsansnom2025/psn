@@ -193,6 +193,22 @@
     <div class="rte image-with-text-description text-{{ block.settings.text_size }}" {{ block.shopify_attributes }}>
       {{ block.settings.description }}
     </div>
+    {% when 'metrics' %}
+    <div class="iwt-metrics" {{ block.shopify_attributes }}>
+      <div class="iwt-metrics__row">
+        <div class="iwt-metrics__item">
+          <div class="iwt-metrics__value">{{ block.settings.value_1 }}</div>
+          <div class="iwt-metrics__label">{{ block.settings.label_1 }}</div>
+        </div>
+        <div class="iwt-metrics__item">
+          <div class="iwt-metrics__value">{{ block.settings.value_2 }}</div>
+          <div class="iwt-metrics__label">{{ block.settings.label_2 }}</div>
+        </div>
+      </div>
+      {% if block.settings.note != blank %}
+        <p class="iwt-metrics__note">{{ block.settings.note }}</p>
+      {% endif %}
+    </div>
     {% when 'button' %}
     <div class="image-with-text-footer button-width--{{ block.settings.button_width_mobile }}{% if block.settings.btn_two_enable %} image-with-text-footer--two-button layout-{{ block.settings.button_layout }}{% endif %} button-color-scheme--{{ block.settings.btn_color_scheme }}" {{ block.shopify_attributes }}>
     {% if block.settings.btn_style == 'solid' %}
@@ -989,6 +1005,43 @@
             }
     		],
           "default": "solid"
+        }
+      ]
+    },
+    {
+      "type": "metrics",
+      "name": "Performance metrics",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value_1",
+          "label": "Metric 1 value",
+          "default": "15,000 mm"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "Metric 1 label",
+          "default": "Waterproofing"
+        },
+        {
+          "type": "text",
+          "id": "value_2",
+          "label": "Metric 2 value",
+          "default": "10,000 g/m²/24h"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "Metric 2 label",
+          "default": "Breathability"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Closing line",
+          "default": "From your first run of the morning to the final moments of après-ski."
         }
       ]
     },

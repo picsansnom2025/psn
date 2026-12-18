@@ -55,36 +55,25 @@
         "heading_C6xpPw": {
           "type": "heading",
           "settings": {
-            "heading": "BEYOND DEFINITION",
+            "heading": "Where technical performance meets the artistry of couture design.",
             "heading_size": "h3",
-            "alignment": "left"
-          }
-        },
-        "text_dGtCRh": {
-          "type": "text",
-          "settings": {
-            "text": "<p>WHERE ELEGANCE MEETS PERFORMANCE</p>",
-            "text_size": "text-std",
-            "alignment": "left",
-            "text_indent": "noindent"
+            "alignment": "center"
           }
         }
       },
       "block_order": [
-        "heading_C6xpPw",
-        "text_dGtCRh"
+        "heading_C6xpPw"
       ],
       "name": "t:sections.rich-text.presets.name",
-      "disabled": true,
       "settings": {
-        "content_width": "page-width",
+        "content_width": "page-width-medium",
         "content_horizontal_position": "center",
         "bg_image_darken": 0,
         "bg_image_blur": 0,
-        "text_color": "fg-01",
-        "bg_color": "bg-01",
-        "padding_top": 80,
-        "padding_bottom": 80,
+        "text_color": "fg-body",
+        "bg_color": "bg-body",
+        "padding_top": 70,
+        "padding_bottom": 70,
         "top_border": false,
         "bottom_border": false,
         "border_width": "normal",
@@ -97,20 +86,20 @@
         "caption_a4kTMk": {
           "type": "caption",
           "settings": {
-            "caption": "WHERE ELEGANCE MEETS PERFORMANCE"
+            "caption": "01 — OUR DESIGN PHILOSOPHY"
           }
         },
         "heading_PkWXxA": {
           "type": "heading",
           "settings": {
-            "heading": "BEYOND DEFINITION",
+            "heading": "THE LANGUAGE OF WOMENSWEAR, REIMAGINED FOR THE MOUNTAINS.",
             "heading_size": "h3"
           }
         },
         "text_gYDNdp": {
           "type": "text",
           "settings": {
-            "description": "<p>PSN, short for PIC SANS NOM, takes inspiration from an unnamed peak in the Alps. Without a fixed name or definition, it represents limitless possibility.</p><p>Founded in 2025, PSN is a women’s alpine and activewear brand created for women who embody strength, elegance, and an independent spirit.</p>",
+            "description": "<p>Moving beyond the conventional boundaries of ski wear, PSN challenges the notion that performance should come at the expense of design. We bring the language of luxury womenswear to the mountains, where technical function meets a more considered approach to aesthetics.</p><p>The timeless elegance of tweed. The defined waist of equestrian tailoring. The softness and grace of ballet-inspired details.</p><p>These are the influences behind our collections.</p><p>Drawing from the world of luxury womenswear, we place particular emphasis on proportion and sculptural silhouettes, celebrating the natural contours of the female form.</p><p>Each piece is designed to bring a refined expression to the mountain, while feeling like a natural extension of the modern woman's wardrobe.</p>",
             "text_size": "std"
           }
         },
@@ -137,7 +126,7 @@
         "text_gYDNdp",
         "button_Ne6wq6"
       ],
-      "name": "t:sections.image-with-text.presets.name",
+      "name": "01 — Our design philosophy",
       "settings": {
         "section_size": "flexible",
         "content_width": "page-width-full-grid",
@@ -171,20 +160,20 @@
         "caption_m83UXr": {
           "type": "caption",
           "settings": {
-            "caption": ""
+            "caption": "02 — OUR FABRICS"
           }
         },
         "heading_RcbqHN": {
           "type": "heading",
           "settings": {
-            "heading": "ELEGANCE IN MOTION",
+            "heading": "THE PURSUIT OF EXCEPTIONAL FABRICS.",
             "heading_size": "h3"
           }
         },
         "text_HwHQCJ": {
           "type": "text",
           "settings": {
-            "description": "<p>We believe technical performance can be expressed with refined elegance.</p><p>PSN combines sculpted silhouettes, elevated materials, and advanced technical construction. From waterproof fabrics and high-performance insulation to heritage tweed, merino wool, sculptural down, and eco-friendly faux fur, every detail is designed with purpose.</p><p>Detachable structures, adjustable details, protective elements, and signature hardware allow each piece to move effortlessly from the mountain and ski slopes to après-ski moments and everyday winter life.</p>",
+            "description": "<p>From heritage European tweeds to Australian Merino wool, we seek out exceptional materials distinguished by their texture, character, and feel.</p><p>Each fabric is carefully selected and technically refined to meet the demands of alpine environments, while preserving the qualities that make it unique.</p>",
             "text_size": "std"
           }
         }
@@ -194,14 +183,139 @@
         "heading_RcbqHN",
         "text_HwHQCJ"
       ],
-      "name": "t:sections.image-with-text.presets.name",
+      "name": "02 — Our fabrics",
+      "settings": {
+        "section_size": "flexible",
+        "content_width": "page-width-full-grid",
+        "image_alignment": "right",
+        "dt_image_width": 50,
+        "card_spacing": 0,
+        "image": "shopify://shop_images/61f6017d4df7e84bf1809fe482410171.png",
+        "image_ratio": "portrait",
+        "secondary_image_scale": "small",
+        "txt_alignment": "left",
+        "txt_vertical_alignment": "middle",
+        "txt_padding_top_mobile": 20,
+        "txt_padding_bottom_mobile": 20,
+        "txt_vertical_padding": 50,
+        "text_width": "medium",
+        "text_horizontal_position": "center",
+        "text_color": "fg-body",
+        "bg_color": "bg-body",
+        "top_padding": 0,
+        "bottom_padding": 0,
+        "border_vertical": false,
+        "top_border": false,
+        "bottom_border": false,
+        "border_width": "normal",
+        "border_color": "dark"
+      }
+    },
+    "image_with_text_ch03": {
+      "type": "image-with-text",
+      "blocks": {
+        "caption_ch03": {
+          "type": "caption",
+          "settings": {
+            "caption": "03 — ALPINE PERFORMANCE"
+          }
+        },
+        "heading_ch03": {
+          "type": "heading",
+          "settings": {
+            "heading": "DESIGNED FOR LIFE ON THE MOUNTAIN.",
+            "heading_size": "h3"
+          }
+        },
+        "text_ch03": {
+          "type": "text",
+          "settings": {
+            "description": "<p>A beautifully tailored jacket should give you the freedom to move.</p><p>We combine waterproof fabrics, high-performance insulation, and considered construction to provide warmth, protection, and comfort throughout a day on the slopes.</p><p>The majority of our technical fabrics achieve the following performance ratings:</p>",
+            "text_size": "std"
+          }
+        },
+        "metrics_ch03": {
+          "type": "metrics",
+          "settings": {
+            "value_1": "15,000 mm",
+            "label_1": "Waterproofing",
+            "value_2": "10,000 g/m²/24h",
+            "label_2": "Breathability",
+            "note": "From your first run of the morning to the final moments of après-ski."
+          }
+        }
+      },
+      "block_order": [
+        "caption_ch03",
+        "heading_ch03",
+        "text_ch03",
+        "metrics_ch03"
+      ],
+      "name": "03 — Alpine performance",
       "settings": {
         "section_size": "flexible",
         "content_width": "page-width-full-grid",
         "image_alignment": "left",
         "dt_image_width": 50,
         "card_spacing": 0,
-        "image": "shopify://shop_images/61f6017d4df7e84bf1809fe482410171.png",
+        "image": "shopify://shop_images/84.jpg",
+        "image_ratio": "portrait",
+        "secondary_image_scale": "small",
+        "txt_alignment": "left",
+        "txt_vertical_alignment": "middle",
+        "txt_padding_top_mobile": 20,
+        "txt_padding_bottom_mobile": 20,
+        "txt_vertical_padding": 50,
+        "text_width": "medium",
+        "text_horizontal_position": "center",
+        "text_color": "fg-body",
+        "bg_color": "bg-body",
+        "top_padding": 0,
+        "bottom_padding": 0,
+        "border_vertical": false,
+        "top_border": false,
+        "bottom_border": false,
+        "border_width": "normal",
+        "border_color": "dark"
+      }
+    },
+    "image_with_text_ch04": {
+      "type": "image-with-text",
+      "blocks": {
+        "caption_ch04": {
+          "type": "caption",
+          "settings": {
+            "caption": "04 — OUR PHILOSOPHY"
+          }
+        },
+        "heading_ch04": {
+          "type": "heading",
+          "settings": {
+            "heading": "DEFINE YOUR OWN PEAK.",
+            "heading_size": "h3"
+          }
+        },
+        "text_ch04": {
+          "type": "text",
+          "settings": {
+            "description": "<p>PIC SANS NOM takes its name from an unnamed peak in the French Alps — a mountain without a name, beyond definition.</p><p>We find a certain freedom in that idea.</p><p>The freedom to explore. To express yourself. To define what elegance, strength, and femininity mean to you.</p><p>To embrace the unknown, venture beyond convention, and follow a path entirely your own.</p><p><strong>BEYOND DEFINITION.</strong></p>",
+            "text_size": "std"
+          }
+        }
+      },
+      "block_order": [
+        "caption_ch04",
+        "heading_ch04",
+        "text_ch04"
+      ],
+      "name": "04 — Our philosophy",
+      "settings": {
+        "section_size": "flexible",
+        "content_width": "page-width-full-grid",
+        "image_alignment": "right",
+        "dt_image_width": 50,
+        "card_spacing": 0,
+        "image": "shopify://shop_images/70.jpg",
         "image_ratio": "portrait",
         "secondary_image_scale": "small",
         "txt_alignment": "left",
@@ -228,20 +342,20 @@
         "caption_bkNy6t": {
           "type": "caption",
           "settings": {
-            "caption": ""
+            "caption": "05 — THE FOUNDER"
           }
         },
         "heading_JcCPEg": {
           "type": "heading",
           "settings": {
-            "heading": "DEFINE YOUR OWN PEAK",
+            "heading": "A VISION SHAPED BY FASHION AND THE MOUNTAINS.",
             "heading_size": "h3"
           }
         },
         "text_eaj9MQ": {
           "type": "text",
           "settings": {
-            "description": "<p></p><p>PSN was founded by Azur Han, who studied Luxury Management and Corporate Finance at ESSEC Business School and previously worked with Prada and MAD Luxury Consulting in Paris.</p><p>Drawing on her experience across fashion, sport, and business, she created a modern alpine wardrobe that brings together elevated aesthetics and professional performance.</p><p>PSN creates more than sportswear. We create a way of moving through the world with confidence, purpose, and self-expression.</p><p>For every woman who continues to explore, evolve, and define her own peak.</p><p>PSN. Beyond definition.</p>",
+            "description": "<p>Behind PIC SANS NOM is its founder, Azur, whose background in luxury, fashion, and finance shapes her distinctive perspective on alpine wear. Educated in France, she holds a Master's degree in Luxury Management and Finance, with professional experience spanning leading luxury houses such as Prada, luxury consultancy, and investment banking.</p><p>Driven by a passion for mountain sports and fashion, Azur founded PSN to bring a fresh perspective to women's alpine dressing. Her vision is to move beyond the conventional boundaries of sportswear, bringing together the refinement of luxury fashion and the demands of technical performance.</p><p>For Azur, the mountain is more than a destination. It is a place for discovery, self-expression, and freedom — a spirit that continues to define PSN.</p>",
             "text_size": "std"
           }
         }
@@ -251,7 +365,7 @@
         "heading_JcCPEg",
         "text_eaj9MQ"
       ],
-      "name": "t:sections.video-with-text.presets.name",
+      "name": "05 — The founder",
       "settings": {
         "section_size": "flexible",
         "card_spacing": 0,
@@ -262,7 +376,7 @@
         "enable_video_looping": true,
         "secondary_image_scale": "small",
         "dt_image_width": 50,
-        "video_alignment": "right",
+        "video_alignment": "left",
         "txt_alignment": "left",
         "txt_vertical_alignment": "middle",
         "txt_padding_top_mobile": 20,
@@ -315,8 +429,10 @@
     "1777743487d0e47b52",
     "rich_text_78aKKA",
     "image_with_text_k9gghi",
-    "video_with_text_aUcqQL",
     "image_with_text_e83Uaw",
+    "image_with_text_ch03",
+    "image_with_text_ch04",
+    "video_with_text_aUcqQL",
     "section_text_ticker_WATLjj"
   ]
 }
