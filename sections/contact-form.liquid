@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 28px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -53,8 +53,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   color: inherit;
   transition: opacity 240ms ease;
@@ -63,8 +63,8 @@
   opacity: 0.55;
 }
 .contact-social-channels .icon {
-  width: 24px;
-  height: 24px;
+  width: 36px;
+  height: 36px;
 }
 @media (prefers-reduced-motion: reduce) {
   .contact-social-channels a {
@@ -78,9 +78,16 @@
     padding-bottom: {{ section.settings.padding_bottom }}px;
   }
 
+  .contact-social-channels ul {
+    gap: 36px;
+  }
+  .contact-social-channels a {
+    width: 52px;
+    height: 52px;
+  }
   .contact-social-channels .icon {
-    width: 28px;
-    height: 28px;
+    width: 46px;
+    height: 46px;
   }
 }
 
