@@ -85,16 +85,7 @@
           "type": "collapsible_row",
           "settings": {
             "title": "Is a signature required?",
-            "content": "<p>A signature is required upon delivery for orders that do not select package insurance at checkout. If no one is available to sign, the carrier will leave a notice to arrange redelivery or pickup.</p>",
-            "media_ratio": "fit",
-            "media_width": 50
-          }
-        },
-        "collapsible_row_wFXB8G": {
-          "type": "collapsible_row",
-          "settings": {
-            "title": "Is shipping insurance offered?",
-            "content": "<p>Yes. We have partnered with a third-party insurance company to offer you protection against, loss, theft and damage during shipping. Insurance can be selected at checkout. Please note: <strong>PSN Studio is not responsible for packages lost or stolen during transit.</strong></p>",
+            "content": "<p>Signature confirmation may be required upon delivery for high-value orders depending on the carrier and destination. If no one is available to sign, the carrier will leave a notice for redelivery or pickup.</p>",
             "media_ratio": "fit",
             "media_width": 50
           }
@@ -105,8 +96,7 @@
         "collapsible_row_8aQjkK",
         "collapsible_row_FHGiNX",
         "collapsible_row_MmYz8U",
-        "collapsible_row_DUQ4MT",
-        "collapsible_row_wFXB8G"
+        "collapsible_row_DUQ4MT"
       ],
       "settings": {
         "section_label": "{{ page.title }}",
