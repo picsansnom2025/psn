@@ -27,17 +27,7 @@
   if colorway_products != blank
     for cw_product in colorway_products
       if cw_product != blank and cw_product.id != blank
-        assign cw_swatch = cw_product.metafields.custom.colorway_swatch.value
-        if cw_swatch == blank and cw_product.featured_media != blank
-          if cw_product.featured_media.preview_image != blank
-            assign cw_swatch = cw_product.featured_media.preview_image
-          else
-            assign cw_swatch = cw_product.featured_media
-          endif
-        endif
-        if cw_swatch != blank
-          assign colorway_sibling_count = colorway_sibling_count | plus: 1
-        endif
+        assign colorway_sibling_count = colorway_sibling_count | plus: 1
       endif
     endfor
   endif

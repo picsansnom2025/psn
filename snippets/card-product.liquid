@@ -719,20 +719,10 @@
     if colorway_products != blank
       for cw_product in colorway_products
         if cw_product != blank and cw_product.id != blank
-          assign swatch_image = cw_product.metafields.custom.colorway_swatch.value
-          if swatch_image == blank and cw_product.featured_media != blank
-            if cw_product.featured_media.preview_image != blank
-              assign swatch_image = cw_product.featured_media.preview_image
-            else
-              assign swatch_image = cw_product.featured_media
-            endif
-          endif
-          if swatch_image != blank
-            assign colorway_scan_index = colorway_scan_index | plus: 1
-            assign colorway_valid_count = colorway_valid_count | plus: 1
-            if cw_product.id == card_product.id
-              assign colorway_current_index = colorway_scan_index
-            endif
+          assign colorway_scan_index = colorway_scan_index | plus: 1
+          assign colorway_valid_count = colorway_valid_count | plus: 1
+          if cw_product.id == card_product.id
+            assign colorway_current_index = colorway_scan_index
           endif
         endif
       endfor
@@ -744,24 +734,14 @@
       {%- for cw_product in colorway_products -%}
         {%- if cw_product != blank and cw_product.id != blank -%}
           {%- liquid
-            assign swatch_image = cw_product.metafields.custom.colorway_swatch.value
-            if swatch_image == blank and cw_product.featured_media != blank
-              if cw_product.featured_media.preview_image != blank
-                assign swatch_image = cw_product.featured_media.preview_image
-              else
-                assign swatch_image = cw_product.featured_media
-              endif
-            endif
+            assign colorway_scan_index = colorway_scan_index | plus: 1
             assign show_colorway_swatch = false
-            if swatch_image != blank
-              assign colorway_scan_index = colorway_scan_index | plus: 1
-              if colorway_valid_count <= 6 or colorway_current_index <= 6
-                if colorway_scan_index <= 6
-                  assign show_colorway_swatch = true
-                endif
-              elsif colorway_scan_index <= 5 or cw_product.id == card_product.id
+            if colorway_valid_count <= 6 or colorway_current_index <= 6
+              if colorway_scan_index <= 6
                 assign show_colorway_swatch = true
               endif
+            elsif colorway_scan_index <= 5 or cw_product.id == card_product.id
+              assign show_colorway_swatch = true
             endif
             assign cw_color_name = cw_product.title
             for cw_option in cw_product.options_with_values
@@ -775,11 +755,11 @@
           {%- if show_colorway_swatch -%}
             {%- if cw_product.id == card_product.id -%}
               <span class="card-colorway-swatches__swatch card-colorway-swatches__swatch--active" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}" aria-current="true">
-                <img src="{{ swatch_image | image_url: width: 80 }}" alt="{{ cw_color_name | escape }}" width="22" height="22" loading="lazy">
+                {% render 'colorway-swatch-color', swatch_product: cw_product %}
               </span>
             {%- else -%}
               <a href="{{ cw_product.url }}" class="card-colorway-swatches__swatch" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}">
-                <img src="{{ swatch_image | image_url: width: 80 }}" alt="{{ cw_color_name | escape }}" width="22" height="22" loading="lazy">
+                {% render 'colorway-swatch-color', swatch_product: cw_product %}
               </a>
             {%- endif -%}
           {%- endif -%}

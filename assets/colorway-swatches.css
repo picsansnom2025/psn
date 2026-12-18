@@ -1,19 +1,24 @@
 .colorway-swatches-block-wrapper {
-  margin-bottom: 1.6rem;
+  margin-top: 0.4rem;
+  margin-bottom: 1.4rem;
+}
+
+.colorway-swatches-block-wrapper .form__label {
+  margin-bottom: 0.8rem;
 }
 
 .colorway-swatches-block {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .colorway-swatches-block__swatch {
   position: relative;
   display: block;
-  width: 44px;
-  height: 44px;
+  width: 26px;
+  height: 26px;
   box-sizing: border-box;
   border-radius: 50%;
   overflow: hidden;
@@ -26,30 +31,29 @@
 }
 
 .colorway-swatches-block__swatch:hover {
-  border-color: rgba(var(--color-foreground-rgb), 0.35);
+  border-color: rgba(0, 0, 0, 0.35);
 }
 
 .colorway-swatches-block__swatch--active {
-  border-color: rgba(var(--color-foreground-rgb), 0.92);
+  border-color: #111;
   cursor: default;
 }
 
 .colorway-swatches-block__swatch--active:hover {
-  border-color: rgba(var(--color-foreground-rgb), 0.92);
+  border-color: #111;
   opacity: 1;
 }
 
-.colorway-swatches-block__swatch img {
+.colorway-swatch-color {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
   border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
 }
 
 .colorway-swatches-block__swatch:focus-visible {
-  outline: 1.5px solid rgba(var(--color-foreground-rgb), 1);
+  outline: 1.5px solid #111;
   outline-offset: 3px;
 }
 
@@ -82,8 +86,8 @@
 
 .card-colorway-swatches__swatch {
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 15px;
+  height: 15px;
   box-sizing: border-box;
   flex: 0 0 auto;
   border-radius: 50%;
@@ -95,31 +99,22 @@
 }
 
 .card-colorway-swatches__swatch:hover {
-  border-color: rgba(var(--color-foreground-rgb), 0.35);
+  border-color: rgba(0, 0, 0, 0.35);
   opacity: 0.88;
 }
 
 .card-colorway-swatches__swatch--active {
-  border-color: rgba(var(--color-foreground-rgb), 0.92);
+  border-color: #111;
 }
 
 .card-colorway-swatches__swatch--active:hover {
-  border-color: rgba(var(--color-foreground-rgb), 0.92);
+  border-color: #111;
   opacity: 1;
-}
-
-.card-colorway-swatches__swatch img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 50%;
 }
 
 .card-colorway-swatches__swatch:focus-visible,
 .card-colorway-swatches__more:focus-visible {
-  outline: 1.5px solid rgba(var(--color-foreground-rgb), 1);
+  outline: 1.5px solid #111;
   outline-offset: 2px;
 }
 
@@ -143,13 +138,13 @@
   }
 
   .card-colorway-swatches {
-    gap: 5px;
+    gap: 6px;
     padding-bottom: 8px;
   }
 
   .card-colorway-swatches__swatch {
-    width: 20px;
-    height: 20px;
+    width: 15px;
+    height: 15px;
   }
 }
 

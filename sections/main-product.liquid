@@ -909,17 +909,7 @@
               if colorway_products != blank
                 for cw_product in colorway_products
                   if cw_product != blank and cw_product.id != blank
-                    assign swatch_image = cw_product.metafields.custom.colorway_swatch.value
-                    if swatch_image == blank and cw_product.featured_media != blank
-                      if cw_product.featured_media.preview_image != blank
-                        assign swatch_image = cw_product.featured_media.preview_image
-                      else
-                        assign swatch_image = cw_product.featured_media
-                      endif
-                    endif
-                    if swatch_image != blank
-                      assign colorway_valid_count = colorway_valid_count | plus: 1
-                    endif
+                    assign colorway_valid_count = colorway_valid_count | plus: 1
                   endif
                 endfor
               endif
@@ -940,14 +930,6 @@
                   {%- for cw_product in colorway_products -%}
                     {%- if cw_product != blank and cw_product.id != blank -%}
                       {%- liquid
-                        assign swatch_image = cw_product.metafields.custom.colorway_swatch.value
-                        if swatch_image == blank and cw_product.featured_media != blank
-                          if cw_product.featured_media.preview_image != blank
-                            assign swatch_image = cw_product.featured_media.preview_image
-                          else
-                            assign swatch_image = cw_product.featured_media
-                          endif
-                        endif
                         assign cw_color_name = cw_product.title
                         for cw_option in cw_product.options_with_values
                           assign cw_option_name = cw_option.name | downcase
@@ -957,16 +939,14 @@
                           endif
                         endfor
                       -%}
-                      {%- if swatch_image != blank -%}
-                        {%- if cw_product.id == product.id -%}
-                          <span class="colorway-swatches-block__swatch colorway-swatches-block__swatch--active" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}" aria-current="true">
-                            <img src="{{ swatch_image | image_url: width: 160 }}" alt="{{ cw_color_name | escape }}" width="44" height="44" loading="lazy">
-                          </span>
-                        {%- else -%}
-                          <a href="{{ cw_product.url }}" class="colorway-swatches-block__swatch" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}">
-                            <img src="{{ swatch_image | image_url: width: 160 }}" alt="{{ cw_color_name | escape }}" width="44" height="44" loading="lazy">
-                          </a>
-                        {%- endif -%}
+                      {%- if cw_product.id == product.id -%}
+                        <span class="colorway-swatches-block__swatch colorway-swatches-block__swatch--active" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}" aria-current="true">
+                          {% render 'colorway-swatch-color', swatch_product: cw_product %}
+                        </span>
+                      {%- else -%}
+                        <a href="{{ cw_product.url }}" class="colorway-swatches-block__swatch" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}">
+                          {% render 'colorway-swatch-color', swatch_product: cw_product %}
+                        </a>
                       {%- endif -%}
                     {%- endif -%}
                   {%- endfor -%}
