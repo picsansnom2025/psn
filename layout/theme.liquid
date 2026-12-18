@@ -17,14 +17,20 @@
     <link rel="stylesheet" href="https://use.typekit.net/rqp7rvj.css">
 
     <title>
-      {%- if current_tags %}{{ current_tags | join: ', ' }} {% endif -%} {{ page_title }}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
+      {%- if request.page_type == 'index' and page_title == shop.name -%}
+        PIC SANS NOM | Luxury Alpine Skiwear & Technical Couture
+      {%- else -%}
+        {%- if current_tags %}{{ current_tags | join: ', ' }} {% endif -%} {{ page_title }}
+        {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+        {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
+      {%- endif -%}
     </title>
 
-    {% if page_description %}
+    {%- if request.page_type == 'index' and page_description == blank -%}
+      <meta name="description" content="Discover PIC SANS NOM (PSN Studio) luxury women's skiwear. Technical alpine ski jackets, tailored ski suits, merino layers & accessories engineered for 15,000mm performance. Complimentary shipping over $400.">
+    {%- elsif page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
-    {% endif %}
+    {%- endif -%}
 
     {% render 'meta-tags' %}
     
