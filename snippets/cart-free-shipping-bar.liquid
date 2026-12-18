@@ -1,0 +1,58 @@
+{% comment %}
+  Complimentary shipping progress.
+  Pass threshold_usd (default 400) and context: drawer | page.
+{% endcomment %}
+{%- liquid
+  assign threshold_usd = threshold_usd | default: 400 | plus: 0
+  assign threshold_cents = threshold_usd | times: 100
+  assign cart_total = cart.total_price
+  assign same_currency = false
+  if cart.currency.iso_code == shop.currency
+    assign same_currency = true
+  endif
+  assign unlocked = false
+  if cart_total >= threshold_cents
+    assign unlocked = true
+  endif
+  assign remaining_cents = threshold_cents | minus: cart_total
+  if remaining_cents < 0
+    assign remaining_cents = 0
+  endif
+  assign progress_tenths = 0
+  if threshold_cents > 0
+    assign progress_tenths = cart_total | times: 1000 | divided_by: threshold_cents
+  endif
+  if progress_tenths > 1000
+    assign progress_tenths = 1000
+  endif
+  assign progress_whole = progress_tenths | divided_by: 10
+  assign progress_frac = progress_tenths | modulo: 10
+  assign bar_context = context | default: 'drawer'
+-%}
+{%- if cart != empty and threshold_cents > 0 -%}
+  <div
+    class="cart-free-shipping cart-free-shipping--{{ bar_context }}{% unless same_currency %} is-pending{% endunless %}"
+    data-cart-free-shipping
+    data-threshold-usd-cents="{{ threshold_cents }}"
+    data-cart-total-cents="{{ cart_total }}"
+    data-currency="{{ cart.currency.iso_code }}"
+    data-shop-currency="{{ shop.currency }}"
+    {% unless same_currency %}data-needs-conversion="true"{% endunless %}
+  >
+    <p class="cart-free-shipping__message" data-shipping-message>
+      {%- if same_currency -%}
+        {%- if unlocked -%}
+          <svg class="cart-free-shipping__check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+            <path d="M1.5 6.2 4.4 9.1 10.5 2.8" fill="none" stroke="currentColor" stroke-width="1"></path>
+          </svg>
+          You&rsquo;ve unlocked <strong>complimentary shipping</strong>
+        {%- else -%}
+          Add <strong>{{ remaining_cents | money }}</strong> more for complimentary shipping
+        {%- endif -%}
+      {%- endif -%}
+    </p>
+    <div class="cart-free-shipping__track" aria-hidden="true">
+      <span class="cart-free-shipping__fill" data-shipping-fill style="width: {% if same_currency %}{{ progress_whole }}.{{ progress_frac }}%{% else %}0%{% endif %}"></span>
+    </div>
+  </div>
+{%- endif -%}

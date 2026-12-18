@@ -4,6 +4,7 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
 {{ 'component-loading-overlay.css' | asset_url | stylesheet_tag }}
+{{ 'component-cart-free-shipping.css' | asset_url | stylesheet_tag }}
 
 {%- unless settings.cart_type == 'drawer' -%}
   <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
@@ -12,11 +13,13 @@
 <cart-items class="main-cart--items{% if cart == empty %} is-empty{% endif %} section-{{ section.id }}-padding">
   <div class="cart__warnings">
     <p class="cart__empty-text">{{ 'sections.cart.empty' | t }}</p>
+    <a class="button cart-empty-continue" href="/collections/shop-all-ski">CONTINUE SHOPPING</a>
   </div>
 
   <form action="{{ routes.cart_url }}" id="cart" class="cart__contents" method="post">
     <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
       <div class="js-contents">
+        {% render 'cart-free-shipping-bar', threshold_usd: 400, context: 'page' %}
         {%- if cart != empty -%}
           <table class="cart-items">
             <caption class="visually-hidden">{{ 'sections.cart.title' | t }}</caption>
@@ -44,11 +47,7 @@
                     {%- if settings.show_vendor -%}
                       <p class="cart-item__vendor">{{ item.product.vendor }}</p>
                     {%- endif -%}
-                    {% if item.image %}
-                      <p class="cart-item__product-title product-title-{{ settings.card_title_font }} h4 break">{{ item.product.title | escape }}</p>
-                    {% else %}
-                      <a href="{{ item.url }}" class="cart-item__product-title product-title-{{ settings.card_title_font }} h4 break">{{ item.product.title | escape }}</a>
-                    {% endif %}
+                    <a href="{{ item.url }}" class="cart-item__product-title product-title-{{ settings.card_title_font }} h4 break">{{ item.product.title | escape }}</a>
                     
 
                     {%- if item.original_price != item.final_price -%}

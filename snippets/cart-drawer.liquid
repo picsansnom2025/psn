@@ -6,6 +6,8 @@
 {% endcomment %}
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+{{ 'component-cart-free-shipping.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cart-free-shipping.js' | asset_url }}" defer="defer"></script>
 {% if settings.cart_show_payment_methods %}
 {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
 {% endif %}
@@ -26,6 +28,7 @@
         <button class="drawer__close" type="button" onclick="this.closest('cart-drawer').close()" aria-label="{{ 'accessibility.close' | t }}">{% render 'icon-close' %}</button>
           </div>
       </div>
+      {% render 'cart-free-shipping-bar', threshold_usd: 400, context: 'drawer' %}
       {% if settings.cart_show_message and cart != empty %}
       <div class="cart-drawer-message text-small align-{{ settings.cart_message_alignment }}{% if settings.cart_message_border_opacity > 0 %} cart-drawer-message-with-border{% endif %}">
         {% if settings.cart_message_title != blank %}<span class="cart-drawer-message--title h4">{{ settings.cart_message_title }}</span>{% endif %}
@@ -37,6 +40,7 @@
       <div class="drawer__inner-empty">
         <div class="drawer-inner-empty-cart-message">
           <div class="drawer-empty-paragraph">{{ 'sections.cart.empty' | t }}</div>
+          <a class="button cart-empty-continue" href="/collections/shop-all-ski">CONTINUE SHOPPING</a>
         </div>    
       </div>
       {% endif %}
@@ -64,11 +68,7 @@
                           {%- if settings.show_vendor -%}
                             <p class="cart-item__vendor">{{ item.product.vendor }}</p>
                           {%- endif -%}
-                          {% if item.image %}
-                            <p class="cart-item__name h4 product-title-{{ settings.card_title_font }} break">{{ item.product.title | escape }}</p>
-                          {% else %}
-                            <a href="{{ item.url }}" class="cart-item__name h4 product-title-{{ settings.card_title_font }} break">{{ item.product.title | escape }}</a>
-                          {% endif %}
+                          <a href="{{ item.url }}" class="cart-item__name h4 product-title-{{ settings.card_title_font }} break">{{ item.product.title | escape }}</a>
                           
                           {%- if item.original_price != item.final_price -%}
                             <div class="cart-item__discounted-prices">
