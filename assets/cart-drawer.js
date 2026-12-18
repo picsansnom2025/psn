@@ -108,7 +108,7 @@ customElements.define('cart-drawer', CartDrawer);
 
 class CartDrawerItems extends CartItems {
   getSectionsToRender() {
-    return [
+    const sections = [
       {
         id: 'CartDrawer',
         section: 'cart-drawer',
@@ -120,6 +120,25 @@ class CartDrawerItems extends CartItems {
         selector: '.shopify-section'
       }
     ];
+    const mainCartItems = document.getElementById('main-cart-items');
+    const mainCartFooter = document.getElementById('main-cart-footer');
+
+    if (mainCartItems && mainCartFooter) {
+      sections.push(
+        {
+          id: 'main-cart-items',
+          section: mainCartItems.dataset.id,
+          selector: '.js-contents'
+        },
+        {
+          id: 'main-cart-footer',
+          section: mainCartFooter.dataset.id,
+          selector: '.js-contents'
+        }
+      );
+    }
+
+    return sections;
   }
 }
 

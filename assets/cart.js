@@ -67,7 +67,7 @@ class CartItems extends HTMLElement {
   }
 
   getSectionsToRender() {
-    return [
+    const sections = [
       {
         id: 'main-cart-items',
         section: document.getElementById('main-cart-items').dataset.id,
@@ -89,6 +89,16 @@ class CartItems extends HTMLElement {
         selector: '.js-contents'
       }
     ];
+
+    if (document.getElementById('CartDrawer')) {
+      sections.push({
+        id: 'CartDrawer',
+        section: 'cart-drawer',
+        selector: '.drawer__inner'
+      });
+    }
+
+    return sections;
   }
 
   updateQuantity(line, quantity, name) {
