@@ -154,7 +154,7 @@
           "type": "collapsible_row",
           "settings": {
             "title": "Are PSN Studio products sustainably made?",
-            "content": "<p>Yes. Sustainability is central to our design philosophy. We partner with certified mills and manufacturers who share our commitment to ethical production. Many of our textiles feature recycled insulation, eco-friendly water-repellent coatings. We also intentionally produce in limited quantities to reduce excess inventory and ensure each collection sells through, minimizing waste while preserving the exclusivity of every piece.</p>",
+            "content": "<p>Yes. Sustainability is central to our design philosophy. We partner with certified mills and manufacturers who share our commitment to ethical production. Many of our textiles feature recycled insulation, and eco-friendly water-repellent coatings. We also intentionally produce in limited quantities to reduce excess inventory and ensure each collection sells through, minimizing waste while preserving the exclusivity of every piece.</p>",
             "media_ratio": "fit",
             "media_width": 50
           }

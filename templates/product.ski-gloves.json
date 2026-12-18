@@ -192,66 +192,66 @@
           "type": "size_guide_fit",
           "settings": {
             "weight": "≤45",
-            "col_1": "S",
-            "col_2": "S",
-            "col_3": "S",
-            "col_4": "S/M",
-            "col_5": "S/M"
+            "col_1": "XS/S",
+            "col_2": "XS/S",
+            "col_3": "XS/S",
+            "col_4": "XS/S",
+            "col_5": "XS/S"
           }
         },
         "sg_fit_2": {
           "type": "size_guide_fit",
           "settings": {
             "weight": "46-49",
-            "col_1": "S",
-            "col_2": "S",
-            "col_3": "S/M",
-            "col_4": "S/M",
-            "col_5": "S/M"
+            "col_1": "XS/S",
+            "col_2": "XS/S",
+            "col_3": "XS/S",
+            "col_4": "XS/S",
+            "col_5": "M/L"
           }
         },
         "sg_fit_3": {
           "type": "size_guide_fit",
           "settings": {
             "weight": "50-53",
-            "col_1": "S/M",
-            "col_2": "S/M",
-            "col_3": "S/M",
-            "col_4": "S/M",
-            "col_5": "S/M"
+            "col_1": "XS/S",
+            "col_2": "XS/S",
+            "col_3": "XS/S",
+            "col_4": "M/L",
+            "col_5": "M/L"
           }
         },
         "sg_fit_4": {
           "type": "size_guide_fit",
           "settings": {
             "weight": "54-57",
-            "col_1": "S/M",
-            "col_2": "S/M",
-            "col_3": "S/M",
-            "col_4": "S/M",
-            "col_5": "S/M"
+            "col_1": "XS/S",
+            "col_2": "XS/S",
+            "col_3": "M/L",
+            "col_4": "M/L",
+            "col_5": "M/L"
           }
         },
         "sg_fit_5": {
           "type": "size_guide_fit",
           "settings": {
             "weight": "58-61",
-            "col_1": "M",
-            "col_2": "M",
-            "col_3": "M",
-            "col_4": "M",
-            "col_5": "M"
+            "col_1": "XS/S",
+            "col_2": "M/L",
+            "col_3": "M/L",
+            "col_4": "M/L",
+            "col_5": "M/L"
           }
         },
         "sg_fit_6": {
           "type": "size_guide_fit",
           "settings": {
             "weight": "≥62",
-            "col_1": "M",
-            "col_2": "M",
-            "col_3": "M",
-            "col_4": "M",
-            "col_5": "M"
+            "col_1": "M/L",
+            "col_2": "M/L",
+            "col_3": "M/L",
+            "col_4": "M/L",
+            "col_5": "M/L"
           }
         }
       },
@@ -351,7 +351,7 @@
         "size_guide_height_4": "170-174",
         "size_guide_height_5": "≥175",
         "size_guide_corner_axis": true,
-        "size_guide_note": "* Flat measurements taken by hand may vary. Please refer to the product you receive.\n* Sizes are recommendations only. Choose based on your measurements. If you are between sizes, size up."
+        "size_guide_note": "* Size recommendations are based on general fit guidance; if between sizes, we recommend sizing up for a more comfortable fit.\n* Sizes are recommendations only. Choose based on your measurements. If you are between sizes, size up."
       }
     },
     "1777917546b859f363": {
