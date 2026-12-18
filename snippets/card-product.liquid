@@ -714,16 +714,10 @@
   {%- liquid
     assign colorway_products = card_product.metafields.custom.colorway_group.value
     assign colorway_valid_count = 0
-    assign colorway_current_index = 0
-    assign colorway_scan_index = 0
     if colorway_products != blank
       for cw_product in colorway_products
         if cw_product != blank and cw_product.id != blank
-          assign colorway_scan_index = colorway_scan_index | plus: 1
           assign colorway_valid_count = colorway_valid_count | plus: 1
-          if cw_product.id == card_product.id
-            assign colorway_current_index = colorway_scan_index
-          endif
         endif
       endfor
     endif
@@ -736,19 +730,9 @@
       endif
     -%}
     <div class="card-colorway-swatches align-{{ colorway_align }}">
-      {%- assign colorway_scan_index = 0 -%}
       {%- for cw_product in colorway_products -%}
         {%- if cw_product != blank and cw_product.id != blank -%}
           {%- liquid
-            assign colorway_scan_index = colorway_scan_index | plus: 1
-            assign show_colorway_swatch = false
-            if colorway_valid_count <= 6 or colorway_current_index <= 6
-              if colorway_scan_index <= 6
-                assign show_colorway_swatch = true
-              endif
-            elsif colorway_scan_index <= 5 or cw_product.id == card_product.id
-              assign show_colorway_swatch = true
-            endif
             assign cw_color_name = cw_product.title
             for cw_option in cw_product.options_with_values
               assign cw_option_name = cw_option.name | downcase
@@ -758,23 +742,17 @@
               endif
             endfor
           -%}
-          {%- if show_colorway_swatch -%}
-            {%- if cw_product.id == card_product.id -%}
-              <span class="card-colorway-swatches__swatch card-colorway-swatches__swatch--active" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}" aria-current="true">
-                {% render 'colorway-swatch-color', swatch_product: cw_product %}
-              </span>
-            {%- else -%}
-              <a href="{{ cw_product.url }}" class="card-colorway-swatches__swatch" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}">
-                {% render 'colorway-swatch-color', swatch_product: cw_product %}
-              </a>
-            {%- endif -%}
+          {%- if cw_product.id == card_product.id -%}
+            <span class="card-colorway-swatches__swatch card-colorway-swatches__swatch--active" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}" aria-current="true">
+              {% render 'colorway-swatch-color', swatch_product: cw_product %}
+            </span>
+          {%- else -%}
+            <a href="{{ cw_product.url }}" class="card-colorway-swatches__swatch" title="{{ cw_color_name | escape }}" aria-label="{{ cw_color_name | escape }}">
+              {% render 'colorway-swatch-color', swatch_product: cw_product %}
+            </a>
           {%- endif -%}
         {%- endif -%}
       {%- endfor -%}
-      {%- if colorway_valid_count > 6 -%}
-        {%- assign colorway_more = colorway_valid_count | minus: 6 -%}
-        <a class="card-colorway-swatches__more" href="{{ card_product.url }}" title="+{{ colorway_more }}" aria-label="+{{ colorway_more }}">+{{ colorway_more }}</a>
-      {%- endif -%}
     </div>
   {%- endif -%}
 {%- endif -%}
