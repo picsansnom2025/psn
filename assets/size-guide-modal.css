@@ -14,6 +14,8 @@
   gap: 10px;
   margin-top: 12px;
   width: 100%;
+  container-type: inline-size;
+  container-name: size-tools;
 }
 
 .size-tools modal-opener {
@@ -72,7 +74,7 @@
   display: block;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   line-height: 1.25;
   text-transform: uppercase;
 }
@@ -124,6 +126,27 @@
   font-size: 10px;
 }
 
+@container size-tools (max-width: 339px) {
+  .size-tools__card {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 12px 10px;
+    gap: 8px;
+  }
+
+  .size-tools__arrow {
+    display: none;
+  }
+
+  .size-tools__title {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .size-tools__subtitle {
+    font-size: 10px;
+  }
+}
+
 @media screen and (max-width: 389px) {
   .size-tools {
     gap: 8px;
@@ -135,8 +158,8 @@
   }
 
   .size-tools__title {
-    font-size: 10px;
-    letter-spacing: 0.05em;
+    font-size: 11px;
+    letter-spacing: 0.04em;
   }
 
   .size-tools__subtitle {
