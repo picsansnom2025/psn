@@ -307,6 +307,7 @@
         data-model-url="{{ size_finder_model_url }}"
         data-category="{{ size_finder_category_resolved | escape }}"
         data-section-id="{{ section.id }}"
+        data-country="{{ localization.country.iso_code | escape }}"
         data-available-sizes="{{ size_finder_sizes_json | strip | escape }}"
       >
         <p class="size-finder-modal__status">Loading size recommendations…</p>

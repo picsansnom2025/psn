@@ -332,7 +332,12 @@
     }
   }
 
-  function applyPrefsToState(state) {
+  function detectDefaultUnit(mount) {
+    const country = String((window.Shopify && window.Shopify.country) || (mount && mount.getAttribute('data-country')) || '').toUpperCase();
+    return country === 'US' || country === 'CA' ? 'imperial' : 'metric';
+  }
+
+  function applyPrefsToState(state, mount) {
     const prefs = readPrefs();
     if (prefs) {
       state.unit = prefs.unit;
@@ -340,7 +345,7 @@
       state.weightKg = prefs.weightKg;
       return;
     }
-    state.unit = 'metric';
+    state.unit = detectDefaultUnit(mount);
     state.heightCm = DEFAULT_HEIGHT_CM;
     state.weightKg = DEFAULT_WEIGHT_KG;
   }
@@ -520,7 +525,7 @@
   }
 
   function recommend(mount, options) {
-    const persist = !options || options.persist !== false;
+    const persist = !!(options && options.persist);
     const state = getMountState(mount);
     const category = mount.getAttribute('data-category') || 'jacket';
     const productModel = state.model && state.model.products && state.model.products[category];
@@ -555,7 +560,7 @@
     if (state.debounceTimer) window.clearTimeout(state.debounceTimer);
     state.debounceTimer = window.setTimeout(function () {
       state.debounceTimer = null;
-      recommend(mount);
+      recommend(mount, { persist: true });
     }, LIVE_DEBOUNCE_MS);
   }
 
@@ -572,7 +577,7 @@
     state.unit = nextUnit;
     renderForm(mount, state);
     fillForm(mount, state);
-    recommend(mount);
+    recommend(mount, { persist: true });
   }
 
   function renderForm(mount, state) {
@@ -623,11 +628,11 @@
 
   function showFinderForm(mount) {
     const state = getMountState(mount);
-    applyPrefsToState(state);
+    applyPrefsToState(state, mount);
     state.rendered = true;
     renderForm(mount, state);
     fillForm(mount, state);
-    recommend(mount);
+    recommend(mount, { persist: false });
   }
 
   function initMount(mount) {
@@ -721,7 +726,7 @@
       window.clearTimeout(state.debounceTimer);
       state.debounceTimer = null;
     }
-    recommend(mount);
+    recommend(mount, { persist: true });
   });
 
   const observer = new MutationObserver(function (mutations) {
