@@ -7,25 +7,186 @@
   z-index: 110;
 }
 
-/* Trigger: button styled as text link */
-.size-guide-trigger {
-  background: none;
-  border: none;
-  padding: 0;
-  font-size: inherit;
-  font-family: inherit;
-  color: rgba(var(--color-link), var(--alpha-link));
-  text-decoration: underline;
-  cursor: pointer;
+/* Size tools: dual cards under Size options */
+.size-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  width: 100%;
 }
 
-/* Label/legend flex layout — only when trigger present */
-.product-form__input legend.form__label:has(.size-guide-trigger),
-.product-form__input label.form__label:has(.size-guide-trigger) {
-  display: flex;
-  justify-content: space-between;
+.size-tools modal-opener {
+  display: block;
+  min-width: 0;
+}
+
+.size-tools__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
+  gap: 10px;
   width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 14px 12px;
+  border: 1px solid rgba(var(--color-foreground), 0.18);
+  border-radius: 0;
+  background: #fff;
+  color: rgb(var(--color-foreground));
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 240ms ease, background-color 240ms ease, color 240ms ease;
+}
+
+.size-tools__icon,
+.size-tools__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: rgb(var(--color-foreground));
+}
+
+.size-tools__icon svg,
+.size-tools__arrow svg {
+  display: block;
+}
+
+.size-tools__arrow {
+  color: rgba(var(--color-foreground), 0.45);
+  transition: transform 240ms ease, color 240ms ease;
+}
+
+.size-tools__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.size-tools__title {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.size-tools__subtitle {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: rgba(var(--color-foreground), 0.55);
+  overflow-wrap: anywhere;
+}
+
+.size-tools__card:hover,
+.size-tools__card:focus-visible {
+  border-color: rgba(var(--color-foreground), 0.7);
+  background: #fff;
+}
+
+.size-tools__card:hover .size-tools__arrow,
+.size-tools__card:focus-visible .size-tools__arrow {
+  color: rgb(var(--color-foreground));
+  transform: translateX(2px);
+}
+
+.size-tools__card:active {
+  border-color: rgb(var(--color-foreground));
+}
+
+.quick-add-modal .size-tools,
+.quick-add-modal__content .size-tools {
+  gap: 8px;
+}
+
+.quick-add-modal .size-tools__card,
+.quick-add-modal__content .size-tools__card {
+  padding: 12px 10px;
+  gap: 8px;
+}
+
+.quick-add-modal .size-tools__title,
+.quick-add-modal__content .size-tools__title {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.quick-add-modal .size-tools__subtitle,
+.quick-add-modal__content .size-tools__subtitle {
+  font-size: 10px;
+}
+
+@media screen and (max-width: 389px) {
+  .size-tools {
+    gap: 8px;
+  }
+
+  .size-tools__card {
+    padding: 12px 8px;
+    gap: 6px;
+  }
+
+  .size-tools__title {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .size-tools__subtitle {
+    font-size: 10px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .size-tools {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .size-tools__card,
+  .size-tools__arrow {
+    transition: border-color 240ms ease, background-color 240ms ease, color 240ms ease;
+  }
+
+  .size-tools__card:hover .size-tools__arrow,
+  .size-tools__card:focus-visible .size-tools__arrow {
+    transform: none;
+  }
+}
+
+/* Find My Size placeholder modal */
+.size-finder-modal .product-popup-modal__content-info {
+  padding-top: 0.5rem;
+}
+
+.size-finder-modal__body {
+  max-width: 420px;
+}
+
+.size-finder-modal__text {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.size-finder-modal__guide-button {
+  border-radius: 0;
+  min-width: 180px;
+}
+
+@media screen and (min-width: 750px) {
+  .size-finder-modal .product-popup-modal__content {
+    max-width: 520px;
+  }
 }
 
 /* Silhouette image */

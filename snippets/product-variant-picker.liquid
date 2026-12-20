@@ -77,11 +77,6 @@
             endif
           endif
         %}
-        {% if show_size_guide %}
-          <modal-opener data-modal="#SizeGuideModal">
-            <button type="button" class="size-guide-trigger" aria-haspopup="dialog">Size Guide</button>
-          </modal-opener>
-        {% endif %}
       </legend>
       {% assign isopener = false %}
       {% if optionscount > pill_threshold %}
@@ -133,6 +128,9 @@
       {% if optionscount > pill_threshold and optionsdisplaytype == 'drawer' %}
       <div class="radio-options-drawer--background"></div>
       {% endif %}
+      {% if show_size_guide %}
+        {% render 'size-tools' %}
+      {% endif %}
     </fieldset>
 
 {% if thumbnail_variants contains option.name and show_variant_images and swatch_label_position == 'below' and isopener == false and hide_single_color == false %}
@@ -159,11 +157,6 @@
             endif
           endif
         %}
-        {% if show_size_guide %}
-          <modal-opener data-modal="#SizeGuideModal">
-            <button type="button" class="size-guide-trigger" aria-haspopup="dialog">Size Guide</button>
-          </modal-opener>
-        {% endif %}
       </label>
       <div class="select">
         {% if visual_variants contains option.name and swatch_state == true and show_variant_images == false %}
@@ -186,6 +179,9 @@
         </select>
         {% render 'icon-caret' %}
       </div>
+      {% if show_size_guide %}
+        {% render 'size-tools' %}
+      {% endif %}
     </div>
   
 {%- endif -%}

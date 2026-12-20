@@ -1,0 +1,55 @@
+{% comment %}
+  Renders Size Guide and Find My Size entry cards under the Size option.
+
+  Usage:
+  {% render 'size-tools' %}
+{% endcomment %}
+
+{%- liquid
+  assign size_tools_guide_title = section.settings.size_tools_guide_title | default: 'SIZE GUIDE'
+  assign size_tools_guide_subtitle = section.settings.size_tools_guide_subtitle | default: 'Height, weight & fit measurements.'
+  assign size_tools_finder_title = section.settings.size_tools_finder_title | default: 'FIND MY SIZE'
+  assign size_tools_finder_subtitle = section.settings.size_tools_finder_subtitle | default: 'Quick fit recommendation tool.'
+-%}
+
+<div class="size-tools">
+  <modal-opener data-modal="#SizeGuideModal">
+    <button type="button" class="size-tools__card size-tools__card--guide" aria-haspopup="dialog">
+      <span class="size-tools__icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <rect x="2.5" y="2.5" width="15" height="15" stroke="currentColor" stroke-width="1"/>
+          <path d="M2.5 7.5H17.5M2.5 12.5H17.5M7.5 2.5V17.5M12.5 2.5V17.5" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </span>
+      <span class="size-tools__copy">
+        <span class="size-tools__title">{{ size_tools_guide_title | escape }}</span>
+        <span class="size-tools__subtitle">{{ size_tools_guide_subtitle | escape }}</span>
+      </span>
+      <span class="size-tools__arrow" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <path d="M5 2.5L9.5 7L5 11.5" stroke="currentColor" stroke-width="1" stroke-linecap="square"/>
+        </svg>
+      </span>
+    </button>
+  </modal-opener>
+
+  <modal-opener data-modal="#SizeFinderModal">
+    <button type="button" class="size-tools__card size-tools__card--finder" data-size-finder-trigger aria-haspopup="dialog">
+      <span class="size-tools__icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <path d="M3 14.5L14.5 3L17 5.5L5.5 17L3 14.5Z" stroke="currentColor" stroke-width="1" stroke-linejoin="miter"/>
+          <path d="M12.2 5.3L13.4 6.5M10.4 7.1L11.2 7.9M8.6 8.9L9.8 10.1M6.8 10.7L7.6 11.5" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </span>
+      <span class="size-tools__copy">
+        <span class="size-tools__title">{{ size_tools_finder_title | escape }}</span>
+        <span class="size-tools__subtitle">{{ size_tools_finder_subtitle | escape }}</span>
+      </span>
+      <span class="size-tools__arrow" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <path d="M5 2.5L9.5 7L5 11.5" stroke="currentColor" stroke-width="1" stroke-linecap="square"/>
+        </svg>
+      </span>
+    </button>
+  </modal-opener>
+</div>

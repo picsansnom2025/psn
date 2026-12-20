@@ -79,7 +79,7 @@ if (!customElements.get('quick-add-modal')) {
 
         const modalDialog = productElement.querySelectorAll('modal-dialog');
         if (modalDialog) modalDialog.forEach((modal) => {
-          if (modal.id === this.sizeGuideModalId) return;
+          if (modal.id === this.sizeGuideModalId || modal.id === this.sizeFinderModalId) return;
           modal.remove();
         });
 
@@ -117,8 +117,10 @@ if (!customElements.get('quick-add-modal')) {
 
       keepProductSizeGuide(productElement) {
         const sizeGuide = productElement.querySelector('#SizeGuideModal');
+        const sizeFinder = productElement.querySelector('#SizeFinderModal');
         if (!sizeGuide) {
           this.sizeGuideModalId = null;
+          this.sizeFinderModalId = null;
           return;
         }
 
@@ -134,16 +136,40 @@ if (!customElements.get('quick-add-modal')) {
           opener.setAttribute('data-modal', `#${uniqueId}`);
         });
         this.sizeGuideModalId = uniqueId;
+
+        if (!sizeFinder) {
+          this.sizeFinderModalId = null;
+          return;
+        }
+
+        const finderId = `${this.id}-SizeFinder`;
+        const existingFinder = document.getElementById(finderId);
+        if (existingFinder) existingFinder.remove();
+
+        sizeFinder.id = finderId;
+        sizeFinder.classList.add('size-guide-modal', 'size-finder-modal');
+        sizeFinder.setAttribute('data-size-guide-modal', `#${uniqueId}`);
+        const finderClose = sizeFinder.querySelector('[id^="ModalClose-"]');
+        if (finderClose) finderClose.id = `ModalClose-${finderId}`;
+        const finderMount = sizeFinder.querySelector('[data-size-finder-mount]');
+        if (finderMount) finderMount.id = `${finderId}-Mount`;
+        productElement.querySelectorAll('[data-modal="#SizeFinderModal"]').forEach((opener) => {
+          opener.setAttribute('data-modal', `#${finderId}`);
+        });
+        this.sizeFinderModalId = finderId;
       }
 
       removeQuickAddSizeGuide() {
-        if (!this.sizeGuideModalId) return;
-        const sizeGuide = document.getElementById(this.sizeGuideModalId);
-        if (sizeGuide) {
-          if (sizeGuide.hasAttribute('open')) sizeGuide.hide();
-          sizeGuide.remove();
-        }
+        [this.sizeGuideModalId, this.sizeFinderModalId].forEach((modalId) => {
+          if (!modalId) return;
+          const modal = document.getElementById(modalId);
+          if (modal) {
+            if (modal.hasAttribute('open')) modal.hide();
+            modal.remove();
+          }
+        });
         this.sizeGuideModalId = null;
+        this.sizeFinderModalId = null;
       }
 
       preventDuplicatedIDs(productElement) {

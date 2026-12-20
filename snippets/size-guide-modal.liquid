@@ -22,7 +22,13 @@
   {% assign size_guide_title = size_guide.product_type.value | append: ' Size Guide' %}
 {% endif %}
 {% if measure_blocks.size > 0 or fit_blocks.size > 0 or size_guide.measurements.value.headers or size_guide.womens_measurements.value.headers %}
+{%- liquid
+  assign size_finder_heading = section.settings.size_finder_heading | default: 'FIND MY SIZE'
+  assign size_finder_text = section.settings.size_finder_text | default: 'Our interactive size recommendation tool is coming soon. In the meantime, view our Size Guide for height, weight, and fit recommendations.'
+  assign size_finder_button = section.settings.size_finder_button | default: 'VIEW SIZE GUIDE'
+-%}
 {{ 'size-guide-modal.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'size-finder.js' | asset_url }}" defer="defer"></script>
 <modal-dialog id="SizeGuideModal" class="product-popup-modal size-guide-modal">
   <div role="dialog" aria-label="{{ size_guide_title }}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
     <div class="modal-header">
@@ -242,6 +248,24 @@
       {% if section.settings.size_guide_note != blank %}
         <div class="size-guide-modal__note">{{ section.settings.size_guide_note | newline_to_br }}</div>
       {% endif %}
+    </div>
+  </div>
+</modal-dialog>
+<modal-dialog id="SizeFinderModal" class="product-popup-modal size-guide-modal size-finder-modal" data-size-guide-modal="#SizeGuideModal">
+  <div role="dialog" aria-label="{{ size_finder_heading | escape }}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
+    <div class="modal-header">
+      <button id="ModalClose-SizeFinder" type="button" class="product-popup-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'icon-close' %}
+      </button>
+      <span class="dialog-title">{{ size_finder_heading | escape }}</span>
+    </div>
+    <div class="product-popup-modal__content-info size-finder-modal__body">
+      <div id="SizeFinderMount" data-size-finder-mount>
+        <p class="size-finder-modal__text">{{ size_finder_text | escape }}</p>
+        <button type="button" class="button button--primary size-finder-modal__guide-button" data-size-finder-open-guide>
+          {{ size_finder_button | escape }}
+        </button>
+      </div>
     </div>
   </div>
 </modal-dialog>
