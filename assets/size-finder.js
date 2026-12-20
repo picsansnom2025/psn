@@ -1,6 +1,6 @@
 /**
- * PSN Find My Size: height/weight recommendation, unit conversion,
- * one-click size selection, and Size Guide handoff.
+ * PSN Find My Size: live height/weight recommendation, unit conversion,
+ * local preference memory, and one-click size selection.
  */
 (function () {
   if (window.__sizeFinderInit) return;
@@ -27,6 +27,9 @@
   const DEFAULT_HEIGHT_CM = 165;
   const DEFAULT_WEIGHT_KG = 52;
   const KG_TO_LBS = 2.20462262185;
+  const PREFS_KEY = 'psn_size_finder_prefs_v1';
+  const LIVE_DEBOUNCE_MS = 150;
+  const FALLBACK_MESSAGE = 'Size recommendations could not be loaded. Please close this popup and view the Size Guide.';
 
   const stateByMount = new WeakMap();
 
@@ -106,6 +109,33 @@
     if (value === '' || value == null) return NaN;
     const number = Number(value);
     return Number.isFinite(number) ? number : NaN;
+  }
+
+  function rawFieldValue(mount, selector) {
+    const field = mount.querySelector(selector);
+    return field ? String(field.value).trim() : '';
+  }
+
+  function isBlankOrPartial(raw) {
+    if (raw === '' || raw === '-' || raw === '.' || raw === '-.') return true;
+    if (/[.]$/.test(raw)) return true;
+    return !Number.isFinite(Number(raw));
+  }
+
+  function couldStillReachRange(raw, min, max) {
+    if (isBlankOrPartial(raw)) return true;
+    const value = Number(raw);
+    if (value >= min && value <= max) return true;
+    if (value > max) return false;
+    const digits = raw.replace(/[^\d]/g, '');
+    const maxDigits = String(Math.floor(max)).length;
+    if (digits.length >= maxDigits) return false;
+    for (let extra = 1; extra <= maxDigits - digits.length; extra += 1) {
+      const low = Number(digits + '0'.repeat(extra));
+      const high = Number(digits + '9'.repeat(extra));
+      if (low <= max && high >= min) return true;
+    }
+    return false;
   }
 
   function isSizeOptionName(name) {
@@ -227,14 +257,6 @@
     restoreBodyLock();
   }
 
-  function openGuide(button) {
-    const finder = button.closest('modal-dialog');
-    hideFinder(finder);
-    const selector = (finder && finder.getAttribute('data-size-guide-modal')) || '#SizeGuideModal';
-    const guide = document.querySelector(selector);
-    if (guide && typeof guide.show === 'function') guide.show(button);
-  }
-
   function findSizeControl(sectionId, value) {
     const root = document.getElementById('variant-selects-' + sectionId);
     if (!root) return null;
@@ -276,6 +298,53 @@
     return true;
   }
 
+  function readPrefs() {
+    try {
+      const raw = window.localStorage.getItem(PREFS_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      const heightCm = Number(parsed && parsed.heightCm);
+      const weightKg = Number(parsed && parsed.weightKg);
+      if (!Number.isFinite(heightCm) || !Number.isFinite(weightKg)) return null;
+      if (heightCm < HEIGHT_MIN || heightCm > HEIGHT_MAX || weightKg < WEIGHT_MIN || weightKg > WEIGHT_MAX) return null;
+      return {
+        unit: parsed.unit === 'imperial' ? 'imperial' : 'metric',
+        heightCm: heightCm,
+        weightKg: weightKg,
+      };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function writePrefs(state) {
+    try {
+      window.localStorage.setItem(
+        PREFS_KEY,
+        JSON.stringify({
+          unit: state.unit === 'imperial' ? 'imperial' : 'metric',
+          heightCm: state.heightCm,
+          weightKg: state.weightKg,
+        })
+      );
+    } catch (error) {
+      /* Private mode or blocked storage should not break the finder. */
+    }
+  }
+
+  function applyPrefsToState(state) {
+    const prefs = readPrefs();
+    if (prefs) {
+      state.unit = prefs.unit;
+      state.heightCm = prefs.heightCm;
+      state.weightKg = prefs.weightKg;
+      return;
+    }
+    state.unit = 'metric';
+    state.heightCm = DEFAULT_HEIGHT_CM;
+    state.weightKg = DEFAULT_WEIGHT_KG;
+  }
+
   function getMountState(mount) {
     if (!stateByMount.has(mount)) {
       stateByMount.set(mount, {
@@ -284,6 +353,7 @@
         weightKg: DEFAULT_WEIGHT_KG,
         model: null,
         rendered: false,
+        debounceTimer: null,
       });
     }
     return stateByMount.get(mount);
@@ -296,23 +366,54 @@
     return 'Please enter a height between 130 and 200 cm and a weight between 30 and 120 kg.';
   }
 
-  function readFormMetric(mount, unit) {
+  function inspectFormMetric(mount, unit) {
     if (unit === 'imperial') {
-      const feet = parseNumber(mount.querySelector('[data-size-finder-feet]') && mount.querySelector('[data-size-finder-feet]').value);
-      const inches = parseNumber(mount.querySelector('[data-size-finder-inches]') && mount.querySelector('[data-size-finder-inches]').value);
-      const lbs = parseNumber(mount.querySelector('[data-size-finder-lbs]') && mount.querySelector('[data-size-finder-lbs]').value);
-      if (!Number.isFinite(feet) || !Number.isFinite(inches) || !Number.isFinite(lbs)) {
-        return { error: 'Please enter a valid height and weight.' };
+      const feetRaw = rawFieldValue(mount, '[data-size-finder-feet]');
+      const inchesRaw = rawFieldValue(mount, '[data-size-finder-inches]');
+      const lbsRaw = rawFieldValue(mount, '[data-size-finder-lbs]');
+      if (isBlankOrPartial(feetRaw) || isBlankOrPartial(inchesRaw) || isBlankOrPartial(lbsRaw)) {
+        return { status: 'incomplete' };
       }
-      return { heightCm: feetInchesToCm(feet, inches), weightKg: lbsToKg(lbs) };
+      if (couldStillReachRange(lbsRaw, 66, 265) && Number(lbsRaw) < 66) {
+        return { status: 'incomplete' };
+      }
+      const feet = parseNumber(feetRaw);
+      const inches = parseNumber(inchesRaw);
+      const lbs = parseNumber(lbsRaw);
+      const heightCm = feetInchesToCm(feet, inches);
+      const weightKg = lbsToKg(lbs);
+      if (inches < 0 || inches > 11) return { status: 'invalid' };
+      if (heightCm < HEIGHT_MIN || heightCm > HEIGHT_MAX || weightKg < WEIGHT_MIN || weightKg > WEIGHT_MAX) {
+        return { status: 'invalid' };
+      }
+      return { status: 'valid', heightCm: heightCm, weightKg: weightKg };
     }
 
-    const heightCm = parseNumber(mount.querySelector('[data-size-finder-height]') && mount.querySelector('[data-size-finder-height]').value);
-    const weightKg = parseNumber(mount.querySelector('[data-size-finder-weight]') && mount.querySelector('[data-size-finder-weight]').value);
-    if (!Number.isFinite(heightCm) || !Number.isFinite(weightKg)) {
-      return { error: 'Please enter a valid height and weight.' };
+    const heightRaw = rawFieldValue(mount, '[data-size-finder-height]');
+    const weightRaw = rawFieldValue(mount, '[data-size-finder-weight]');
+    if (isBlankOrPartial(heightRaw) || isBlankOrPartial(weightRaw)) {
+      return { status: 'incomplete' };
     }
-    return { heightCm: heightCm, weightKg: weightKg };
+    if (couldStillReachRange(heightRaw, HEIGHT_MIN, HEIGHT_MAX) && Number(heightRaw) < HEIGHT_MIN) {
+      return { status: 'incomplete' };
+    }
+    if (couldStillReachRange(weightRaw, WEIGHT_MIN, WEIGHT_MAX) && Number(weightRaw) < WEIGHT_MIN) {
+      return { status: 'incomplete' };
+    }
+    const heightCm = parseNumber(heightRaw);
+    const weightKg = parseNumber(weightRaw);
+    if (heightCm < HEIGHT_MIN || heightCm > HEIGHT_MAX || weightKg < WEIGHT_MIN || weightKg > WEIGHT_MAX) {
+      return { status: 'invalid' };
+    }
+    return { status: 'valid', heightCm: heightCm, weightKg: weightKg };
+  }
+
+  function readFormMetric(mount, unit) {
+    const inspected = inspectFormMetric(mount, unit);
+    if (inspected.status !== 'valid') {
+      return { error: inspected.status === 'invalid' ? metricErrorMessage(unit) : '' };
+    }
+    return { heightCm: inspected.heightCm, weightKg: inspected.weightKg };
   }
 
   function fillForm(mount, state) {
@@ -335,6 +436,13 @@
   function setError(mount, message) {
     const error = mount.querySelector('[data-size-finder-error]');
     if (error) error.textContent = message || '';
+  }
+
+  function hideResult(mount) {
+    const resultBox = mount.querySelector('[data-size-finder-result]');
+    if (!resultBox) return;
+    resultBox.hidden = true;
+    resultBox.innerHTML = '';
   }
 
   function renderResult(mount, state, result) {
@@ -411,31 +519,44 @@
       (buttons ? '<div class="size-finder__selects">' + buttons + '</div>' : '');
   }
 
-  function recommend(mount) {
+  function recommend(mount, options) {
+    const persist = !options || options.persist !== false;
     const state = getMountState(mount);
     const category = mount.getAttribute('data-category') || 'jacket';
     const productModel = state.model && state.model.products && state.model.products[category];
     if (!productModel || !productModel.grid) {
-      setError(mount, 'Size recommendations are unavailable right now. Please view the Size Guide.');
+      setError(mount, 'Size recommendations are unavailable right now. Please close this popup and view the Size Guide.');
+      hideResult(mount);
       return;
     }
 
-    const measured = readFormMetric(mount, state.unit);
-    if (measured.error) {
-      setError(mount, measured.error);
+    const inspected = inspectFormMetric(mount, state.unit);
+    if (inspected.status === 'incomplete') {
+      setError(mount, '');
+      hideResult(mount);
       return;
     }
-
-    if (measured.heightCm < HEIGHT_MIN || measured.heightCm > HEIGHT_MAX || measured.weightKg < WEIGHT_MIN || measured.weightKg > WEIGHT_MAX) {
+    if (inspected.status !== 'valid') {
       setError(mount, metricErrorMessage(state.unit));
+      hideResult(mount);
       return;
     }
 
     setError(mount, '');
-    state.heightCm = measured.heightCm;
-    state.weightKg = measured.weightKg;
-    const size = productModel.grid[hi(measured.heightCm)][wi(measured.weightKg)];
-    renderResult(mount, state, { size: size, heightCm: measured.heightCm, weightKg: measured.weightKg });
+    state.heightCm = inspected.heightCm;
+    state.weightKg = inspected.weightKg;
+    const size = productModel.grid[hi(inspected.heightCm)][wi(inspected.weightKg)];
+    renderResult(mount, state, { size: size, heightCm: inspected.heightCm, weightKg: inspected.weightKg });
+    if (persist) writePrefs(state);
+  }
+
+  function scheduleRecommend(mount) {
+    const state = getMountState(mount);
+    if (state.debounceTimer) window.clearTimeout(state.debounceTimer);
+    state.debounceTimer = window.setTimeout(function () {
+      state.debounceTimer = null;
+      recommend(mount);
+    }, LIVE_DEBOUNCE_MS);
   }
 
   function switchUnit(mount, nextUnit) {
@@ -443,7 +564,7 @@
     if (state.unit === nextUnit) return;
 
     const measured = readFormMetric(mount, state.unit);
-    if (!measured.error) {
+    if (!measured.error && Number.isFinite(measured.heightCm) && Number.isFinite(measured.weightKg)) {
       state.heightCm = measured.heightCm;
       state.weightKg = measured.weightKg;
     }
@@ -457,8 +578,6 @@
   function renderForm(mount, state) {
     const category = mount.getAttribute('data-category') || 'jacket';
     const metricActive = state.unit === 'metric';
-    const guideButton = mount.querySelector('[data-size-finder-open-guide]');
-    const guideLabel = (guideButton && guideButton.textContent.trim()) || 'VIEW FULL SIZE GUIDE';
 
     mount.innerHTML =
       '<div class="size-finder">' +
@@ -493,31 +612,32 @@
           '<label class="size-finder__field"><span>Weight (lbs)</span><input data-size-finder-lbs type="number" inputmode="decimal" min="66" max="265" step="1"></label>' +
           '</div>') +
       '<p class="size-finder__error" data-size-finder-error role="alert"></p>' +
-      '<button type="submit" class="size-finder__submit">FIND MY SIZE</button>' +
       '</form>' +
       '<div class="size-finder__result" data-size-finder-result hidden></div>' +
-      '<button type="button" class="size-finder__guide-link" data-size-finder-open-guide>' +
-      guideLabel +
-      '</button>' +
       '</div>';
   }
 
   function renderFallback(mount, message) {
-    const guideButton = mount.querySelector('[data-size-finder-open-guide]');
-    const guideLabel = (guideButton && guideButton.textContent.trim()) || 'VIEW FULL SIZE GUIDE';
-    mount.innerHTML =
-      '<p class="size-finder-modal__status">' +
-      message +
-      '</p>' +
-      '<button type="button" class="size-finder__guide-link" data-size-finder-open-guide>' +
-      guideLabel +
-      '</button>';
+    mount.innerHTML = '<p class="size-finder-modal__status">' + message + '</p>';
+  }
+
+  function showFinderForm(mount) {
+    const state = getMountState(mount);
+    applyPrefsToState(state);
+    state.rendered = true;
+    renderForm(mount, state);
+    fillForm(mount, state);
+    recommend(mount);
   }
 
   function initMount(mount) {
     if (!mount) return;
     const state = getMountState(mount);
-    if (state.rendered && mount.querySelector('[data-size-finder-form]')) return;
+
+    if (state.rendered && state.model && mount.querySelector('[data-size-finder-form]')) {
+      showFinderForm(mount);
+      return;
+    }
 
     const modelUrl = mount.getAttribute('data-model-url') || (mount.closest('[data-model-url]') && mount.closest('[data-model-url]').getAttribute('data-model-url'));
     mount.innerHTML = '<p class="size-finder-modal__status">Loading size recommendations…</p>';
@@ -525,13 +645,10 @@
     loadModel(modelUrl)
       .then((model) => {
         state.model = model;
-        state.rendered = true;
-        renderForm(mount, state);
-        fillForm(mount, state);
-        recommend(mount);
+        showFinderForm(mount);
       })
       .catch(() => {
-        renderFallback(mount, 'Size recommendations could not be loaded. Please view the Size Guide.');
+        renderFallback(mount, FALLBACK_MESSAGE);
       });
   }
 
@@ -547,14 +664,15 @@
     initMount(findMountFromModal(modal));
   }
 
-  document.addEventListener('click', function (event) {
-    const guideButton = event.target.closest('[data-size-finder-open-guide]');
-    if (guideButton) {
-      event.preventDefault();
-      openGuide(guideButton);
-      return;
-    }
+  function isFinderField(target) {
+    return !!(
+      target &&
+      target.closest &&
+      target.closest('[data-size-finder-height], [data-size-finder-weight], [data-size-finder-feet], [data-size-finder-inches], [data-size-finder-lbs]')
+    );
+  }
 
+  document.addEventListener('click', function (event) {
     const unitButton = event.target.closest('[data-size-finder-unit]');
     if (unitButton) {
       const mount = unitButton.closest('[data-size-finder-mount]');
@@ -580,12 +698,30 @@
     }
   });
 
+  document.addEventListener('input', function (event) {
+    if (!isFinderField(event.target)) return;
+    const mount = event.target.closest('[data-size-finder-mount]');
+    if (mount) scheduleRecommend(mount);
+  });
+
+  document.addEventListener('change', function (event) {
+    if (!isFinderField(event.target)) return;
+    const mount = event.target.closest('[data-size-finder-mount]');
+    if (mount) scheduleRecommend(mount);
+  });
+
   document.addEventListener('submit', function (event) {
     const form = event.target.closest('[data-size-finder-form]');
     if (!form) return;
     event.preventDefault();
     const mount = form.closest('[data-size-finder-mount]');
-    if (mount) recommend(mount);
+    if (!mount) return;
+    const state = getMountState(mount);
+    if (state.debounceTimer) {
+      window.clearTimeout(state.debounceTimer);
+      state.debounceTimer = null;
+    }
+    recommend(mount);
   });
 
   const observer = new MutationObserver(function (mutations) {

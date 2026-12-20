@@ -10,6 +10,12 @@
   assign size_tools_guide_subtitle = section.settings.size_tools_guide_subtitle | default: 'Height, weight & fit measurements.'
   assign size_tools_finder_title = section.settings.size_tools_finder_title | default: 'FIND MY SIZE'
   assign size_tools_finder_subtitle = section.settings.size_tools_finder_subtitle | default: 'Quick fit recommendation tool.'
+  assign size_tools_contact_label = section.settings.size_tools_contact_label | default: 'Unsure about sizing? Contact us for fit advice.'
+  assign size_tools_contact_link_text = section.settings.size_tools_contact_link_text | default: 'Unsure about sizing? Contact us for fit advice'
+  assign size_tools_contact_url = section.settings.size_tools_contact_url
+  if size_tools_contact_url == blank
+    assign size_tools_contact_url = '/pages/contact'
+  endif
 -%}
 
 <div class="size-tools">
@@ -52,4 +58,24 @@
       </span>
     </button>
   </modal-opener>
+
+  <a
+    class="size-tools__contact"
+    href="{{ size_tools_contact_url }}"
+    aria-label="{{ size_tools_contact_label | escape }}"
+  >
+    <span class="size-tools__contact-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <path d="M3.5 4.5H16.5V13.5H8.2L4.5 16.5V13.5H3.5V4.5Z" stroke="currentColor" stroke-width="1" stroke-linejoin="miter"/>
+        <path d="M6.5 8H13.5M6.5 10.5H11.5" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </span>
+    <span class="size-tools__contact-text">{{ size_tools_contact_link_text | escape }}</span>
+    <span class="size-tools__contact-arrow" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <path d="M5 2.5L9.5 7L5 11.5" stroke="currentColor" stroke-width="1" stroke-linecap="square"/>
+      </svg>
+    </span>
+    <span class="size-tools__contact-tip" role="tooltip">{{ size_tools_contact_label | escape }}</span>
+  </a>
 </div>

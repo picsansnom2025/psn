@@ -24,7 +24,6 @@
 {% if measure_blocks.size > 0 or fit_blocks.size > 0 or size_guide.measurements.value.headers or size_guide.womens_measurements.value.headers %}
 {%- liquid
   assign size_finder_heading = section.settings.size_finder_heading | default: 'FIND MY SIZE'
-  assign size_finder_button = section.settings.size_finder_button | default: 'VIEW FULL SIZE GUIDE'
   assign size_finder_model_url = 'size-finder-model.json' | asset_url
 
   assign size_finder_category_resolved = 'jacket'
@@ -311,9 +310,6 @@
         data-available-sizes="{{ size_finder_sizes_json | strip | escape }}"
       >
         <p class="size-finder-modal__status">Loading size recommendations…</p>
-        <button type="button" class="size-finder__guide-link" data-size-finder-open-guide>
-          {{ size_finder_button | escape }}
-        </button>
       </div>
     </div>
   </div>
