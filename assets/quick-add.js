@@ -152,7 +152,11 @@ if (!customElements.get('quick-add-modal')) {
         const finderClose = sizeFinder.querySelector('[id^="ModalClose-"]');
         if (finderClose) finderClose.id = `ModalClose-${finderId}`;
         const finderMount = sizeFinder.querySelector('[data-size-finder-mount]');
-        if (finderMount) finderMount.id = `${finderId}-Mount`;
+        if (finderMount) {
+          finderMount.id = `${finderId}-Mount`;
+          const rewrittenSectionId = productElement.dataset.section;
+          if (rewrittenSectionId) finderMount.setAttribute('data-section-id', rewrittenSectionId);
+        }
         productElement.querySelectorAll('[data-modal="#SizeFinderModal"]').forEach((opener) => {
           opener.setAttribute('data-modal', `#${finderId}`);
         });

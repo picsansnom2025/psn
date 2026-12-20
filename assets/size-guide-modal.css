@@ -193,30 +193,292 @@
   }
 }
 
-/* Find My Size placeholder modal */
+/* Find My Size modal */
 .size-finder-modal .product-popup-modal__content-info {
   padding-top: 0.5rem;
 }
 
 .size-finder-modal__body {
-  max-width: 420px;
+  max-width: 560px;
 }
 
-.size-finder-modal__text {
-  margin: 0 0 20px;
+.size-finder-modal__status {
+  margin: 0 0 16px;
   font-size: 14px;
   line-height: 1.55;
   color: rgba(var(--color-foreground-rgb), 0.75);
 }
 
-.size-finder-modal__guide-button {
+.size-finder {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--color-foreground);
+  font-family: inherit;
+}
+
+.size-finder__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.size-finder__category,
+.size-finder__kicker,
+.size-finder__field > span,
+.size-finder__field span:first-child {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground-rgb), 0.6);
+}
+
+.size-finder__units {
+  display: inline-flex;
+  border: 1px solid rgba(var(--color-foreground-rgb), 0.28);
+  background: #fff;
+}
+
+.size-finder__unit {
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
   border-radius: 0;
-  min-width: 180px;
+  background: #fff;
+  color: rgba(var(--color-foreground-rgb), 0.7);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+
+.size-finder__unit + .size-finder__unit {
+  border-left: 1px solid rgba(var(--color-foreground-rgb), 0.28);
+}
+
+.size-finder__unit:hover,
+.size-finder__unit:focus-visible {
+  color: var(--color-foreground);
+}
+
+.size-finder__unit.is-active {
+  background: var(--color-foreground);
+  color: #fff;
+}
+
+.size-finder__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.size-finder__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.size-finder__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.size-finder__field input,
+.size-finder__height-imperial input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid rgba(var(--color-foreground-rgb), 0.28);
+  border-radius: 0;
+  background: #fff;
+  color: var(--color-foreground);
+  font-family: inherit;
+  font-size: 16px;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 240ms ease;
+}
+
+.size-finder__field input:hover,
+.size-finder__height-imperial input:hover,
+.size-finder__field input:focus,
+.size-finder__height-imperial input:focus {
+  border-color: rgba(var(--color-foreground-rgb), 1);
+  outline: none;
+}
+
+.size-finder__height-imperial {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.size-finder__height-imperial label {
+  position: relative;
+  display: block;
+}
+
+.size-finder__height-imperial em {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground-rgb), 0.6);
+  pointer-events: none;
+}
+
+.size-finder__error {
+  min-height: 18px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-foreground);
+}
+
+.size-finder__submit,
+.size-finder__select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--color-foreground);
+  border-radius: 0;
+  background: var(--color-foreground);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 240ms ease, background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+
+.size-finder__submit:hover,
+.size-finder__submit:focus-visible,
+.size-finder__select:hover,
+.size-finder__select:focus-visible {
+  opacity: 0.86;
+}
+
+.size-finder__result {
+  padding: 16px;
+  border: 1px solid rgba(var(--color-foreground-rgb), 0.28);
+  background: #fff;
+}
+
+.size-finder__size {
+  margin: 8px 0 10px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-foreground);
+}
+
+.size-finder__caption,
+.size-finder__note {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(var(--color-foreground-rgb), 0.75);
+}
+
+.size-finder__note {
+  margin-bottom: 14px;
+}
+
+.size-finder__selects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.size-finder__select--soldout,
+.size-finder__select:disabled {
+  border-color: rgba(var(--color-foreground-rgb), 0.28);
+  background: #fff;
+  color: rgba(var(--color-foreground-rgb), 0.45);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.size-finder__guide-link {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-foreground);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: opacity 240ms ease;
+}
+
+.size-finder__guide-link:hover,
+.size-finder__guide-link:focus-visible {
+  opacity: 0.7;
 }
 
 @media screen and (min-width: 750px) {
   .size-finder-modal .product-popup-modal__content {
-    max-width: 520px;
+    max-width: 560px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .size-finder-modal .product-popup-modal__content-info {
+    overflow-x: hidden;
+  }
+
+  .size-finder__toolbar {
+    flex-wrap: wrap;
+  }
+
+  .size-finder__size {
+    font-size: 34px;
+  }
+}
+
+@media screen and (max-width: 390px) {
+  .size-finder__field input,
+  .size-finder__height-imperial input {
+    font-size: 16px;
+  }
+
+  .size-finder__fields {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .size-finder__unit,
+  .size-finder__field input,
+  .size-finder__height-imperial input,
+  .size-finder__submit,
+  .size-finder__select,
+  .size-finder__guide-link {
+    transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, opacity 240ms ease;
   }
 }
 

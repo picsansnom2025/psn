@@ -4249,6 +4249,34 @@
       "content": "Size tools"
     },
     {
+      "type": "select",
+      "id": "size_finder_category",
+      "label": "Find My Size category",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto detect by template"
+        },
+        {
+          "value": "jacket",
+          "label": "Ski Jacket"
+        },
+        {
+          "value": "pants",
+          "label": "Ski Pants & Jumpsuit"
+        },
+        {
+          "value": "base",
+          "label": "Base Layer"
+        },
+        {
+          "value": "glove",
+          "label": "Ski Gloves"
+        }
+      ]
+    },
+    {
       "type": "text",
       "id": "size_tools_guide_title",
       "label": "Size Guide card title",
@@ -4288,7 +4316,7 @@
       "type": "text",
       "id": "size_finder_button",
       "label": "Find My Size popup button",
-      "default": "VIEW SIZE GUIDE"
+      "default": "VIEW FULL SIZE GUIDE"
     }
   ]
 }

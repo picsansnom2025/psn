@@ -24,9 +24,51 @@
 {% if measure_blocks.size > 0 or fit_blocks.size > 0 or size_guide.measurements.value.headers or size_guide.womens_measurements.value.headers %}
 {%- liquid
   assign size_finder_heading = section.settings.size_finder_heading | default: 'FIND MY SIZE'
-  assign size_finder_text = section.settings.size_finder_text | default: 'Our interactive size recommendation tool is coming soon. In the meantime, view our Size Guide for height, weight, and fit recommendations.'
-  assign size_finder_button = section.settings.size_finder_button | default: 'VIEW SIZE GUIDE'
+  assign size_finder_button = section.settings.size_finder_button | default: 'VIEW FULL SIZE GUIDE'
+  assign size_finder_model_url = 'size-finder-model.json' | asset_url
+
+  assign size_finder_category_resolved = 'jacket'
+  assign size_finder_category_setting = section.settings.size_finder_category | default: 'auto'
+  if size_finder_category_setting != blank and size_finder_category_setting != 'auto'
+    assign size_finder_category_resolved = size_finder_category_setting
+  else
+    assign template_suffix_down = template.suffix | default: '' | downcase
+    assign product_title_down = product.title | downcase
+    assign product_type_down = product.type | downcase
+    if template_suffix_down contains 'glove'
+      assign size_finder_category_resolved = 'glove'
+    elsif template_suffix_down contains 'quick-dry' or template_suffix_down contains 'base'
+      assign size_finder_category_resolved = 'base'
+    elsif template_suffix_down contains 'jumpsuit' or template_suffix_down contains 'pant'
+      assign size_finder_category_resolved = 'pants'
+    elsif template_suffix_down contains 'jacket'
+      assign size_finder_category_resolved = 'jacket'
+    elsif product_title_down contains 'glove' or product_title_down contains 'mitten' or product_type_down contains 'glove' or product_type_down contains 'mitten'
+      assign size_finder_category_resolved = 'glove'
+    elsif product_title_down contains 'sculpt' or product_title_down contains 'quick-dry' or product_title_down contains 'quick dry' or product_title_down contains 'base layer' or product_type_down contains 'sculpt' or product_type_down contains 'quick-dry' or product_type_down contains 'quick dry' or product_type_down contains 'base layer'
+      assign size_finder_category_resolved = 'base'
+    elsif product_title_down contains 'pant' or product_title_down contains 'jumpsuit' or product_title_down contains 'lecorset' or product_type_down contains 'pant' or product_type_down contains 'jumpsuit' or product_type_down contains 'lecorset'
+      assign size_finder_category_resolved = 'pants'
+    else
+      assign size_finder_category_resolved = 'jacket'
+    endif
+  endif
 -%}
+{%- capture size_finder_sizes_json -%}
+[
+{%- assign size_finder_size_started = false -%}
+{%- for option in product.options_with_values -%}
+  {%- if option.name == 'Size' or option.name contains '尺码' or option.name contains '尺寸' -%}
+    {%- for value in option.values -%}
+      {%- if size_finder_size_started -%},{%- endif -%}
+      {"value":{{ value | json }},"available":{% if value.available %}true{% else %}false{% endif %}}
+      {%- assign size_finder_size_started = true -%}
+    {%- endfor -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+]
+{%- endcapture -%}
 {{ 'size-guide-modal.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'size-finder.js' | asset_url }}" defer="defer"></script>
 <modal-dialog id="SizeGuideModal" class="product-popup-modal size-guide-modal">
@@ -251,7 +293,7 @@
     </div>
   </div>
 </modal-dialog>
-<modal-dialog id="SizeFinderModal" class="product-popup-modal size-guide-modal size-finder-modal" data-size-guide-modal="#SizeGuideModal">
+<modal-dialog id="SizeFinderModal" class="product-popup-modal size-guide-modal size-finder-modal" data-size-guide-modal="#SizeGuideModal" data-model-url="{{ size_finder_model_url }}">
   <div role="dialog" aria-label="{{ size_finder_heading | escape }}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
     <div class="modal-header">
       <button id="ModalClose-SizeFinder" type="button" class="product-popup-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">
@@ -260,9 +302,16 @@
       <span class="dialog-title">{{ size_finder_heading | escape }}</span>
     </div>
     <div class="product-popup-modal__content-info size-finder-modal__body">
-      <div id="SizeFinderMount" data-size-finder-mount>
-        <p class="size-finder-modal__text">{{ size_finder_text | escape }}</p>
-        <button type="button" class="button button--primary size-finder-modal__guide-button" data-size-finder-open-guide>
+      <div
+        id="SizeFinderMount"
+        data-size-finder-mount
+        data-model-url="{{ size_finder_model_url }}"
+        data-category="{{ size_finder_category_resolved | escape }}"
+        data-section-id="{{ section.id }}"
+        data-available-sizes="{{ size_finder_sizes_json | strip | escape }}"
+      >
+        <p class="size-finder-modal__status">Loading size recommendations…</p>
+        <button type="button" class="size-finder__guide-link" data-size-finder-open-guide>
           {{ size_finder_button | escape }}
         </button>
       </div>
