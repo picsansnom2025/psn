@@ -78,6 +78,13 @@
     .product-form__input:nth-child(2), .product-form__input:nth-child(3) {
       margin-top: {{ section.settings.blocks_vertical_spacing }}px;
     }
+    variant-selects {
+      gap: {{ section.settings.blocks_vertical_spacing }}px;
+    }
+    variant-selects > .product-form__input:nth-child(2),
+    variant-selects > .product-form__input:nth-child(3) {
+      margin-top: 0;
+    }
     .product-form__buttons {
       margin-top: {{ section.settings.blocks_vertical_spacing | at_least: 20 }}px;
     }

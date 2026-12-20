@@ -987,6 +987,21 @@ variant-selects {
   display: block;
 }
 
+variant-selects {
+  display: flex;
+  flex-direction: column;
+}
+
+variant-selects > .product-form__input,
+variant-selects > .product-color-swatch-label {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.product-form__input--color-option {
+  order: -1;
+}
+
 .product-form__input--dropdown {
   margin-bottom: 1.6rem;
 }

@@ -51,15 +51,18 @@
       endfor
       assign hide_single_color = false
       assign option_name_down = option.name | downcase
-      if colorway_sibling_count >= 2 and option.values.size == 1
-        if option_name_down == 'color' or option_name_down == 'colour'
+      assign is_color_option = false
+      if option_name_down == 'color' or option_name_down == 'colour'
+        if colorway_sibling_count >= 2 and option.values.size == 1
           assign hide_single_color = true
+        else
+          assign is_color_option = true
         endif
       endif
     -%}
 
 {%- if block.settings.picker_type == 'button' or block.settings.picker_type == 'minimal' -%}
-    <fieldset class="js product-form__input product-form__input--pill{% if hide_single_color %} visually-hidden{% endif %}">
+    <fieldset class="js product-form__input product-form__input--pill{% if is_color_option %} product-form__input--color-option{% endif %}{% if hide_single_color %} visually-hidden{% endif %}">
       <legend class="form__label{% if labels == false %} visually-hidden{% endif %}">{{ option.name }}{% if visual_variants contains option.name and swatch_state == true and swatch_label_position == 'inline' %}:{% elsif block.settings.show_puncuation %}:{% endif %}
         {% if thumbnail_variants contains option.name and show_variant_images and swatch_label_position == 'inline' %}
           <span class="caption product-color-swatch-label">{{ option.selected_value }}</span>
@@ -134,17 +137,17 @@
     </fieldset>
 
 {% if thumbnail_variants contains option.name and show_variant_images and swatch_label_position == 'below' and isopener == false and hide_single_color == false %}
-  <div class="caption product-color-swatch-label">{{ option.selected_value }}</div>
+  <div class="caption product-color-swatch-label{% if is_color_option %} product-form__input--color-option{% endif %}">{{ option.selected_value }}</div>
 {% endif %}
 {% if visual_variants contains option.name and swatch_state == true and swatch_label_position == 'below' and isopener == false and hide_single_color == false %}
-  <div class="caption product-color-swatch-label">{{ option.selected_value }}</div>
+  <div class="caption product-color-swatch-label{% if is_color_option %} product-form__input--color-option{% endif %}">{{ option.selected_value }}</div>
 {% endif %}
 
 
 {%- endif -%}
 
 {%- if block.settings.picker_type == 'dropdown' -%}
-    <div class="product-form__input product-form__input--dropdown{% if hide_single_color %} visually-hidden{% endif %}">
+    <div class="product-form__input product-form__input--dropdown{% if is_color_option %} product-form__input--color-option{% endif %}{% if hide_single_color %} visually-hidden{% endif %}">
       <label class="form__label{% if labels == false %} visually-hidden{% endif %}" for="Option-{{ section.id }}-{{ forloop.index0 }}">
         {{ option.name }}{% if block.settings.show_puncuation %}:{% endif %}
         {% liquid
