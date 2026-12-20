@@ -199,7 +199,8 @@
 }
 
 .size-finder-modal__body {
-  max-width: 560px;
+  max-width: none;
+  width: 100%;
 }
 
 .size-finder-modal__status {
@@ -441,7 +442,7 @@
 }
 
 @media screen and (min-width: 750px) {
-  .size-finder-modal .product-popup-modal__content {
+  .size-guide-modal.size-finder-modal .product-popup-modal__content {
     max-width: 560px;
   }
 }

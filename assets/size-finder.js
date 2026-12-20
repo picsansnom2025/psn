@@ -96,6 +96,12 @@
     return Math.round(value * factor) / factor;
   }
 
+  function formatInput(value, digits) {
+    const rounded = roundTo(Number(value), digits);
+    if (!Number.isFinite(rounded)) return '';
+    return String(rounded);
+  }
+
   function parseNumber(value) {
     if (value === '' || value == null) return NaN;
     const number = Number(value);
@@ -317,12 +323,12 @@
       const lbsInput = mount.querySelector('[data-size-finder-lbs]');
       if (feetInput) feetInput.value = String(converted.feet);
       if (inchesInput) inchesInput.value = String(converted.inches);
-      if (lbsInput) lbsInput.value = String(Math.round(kgToLbs(state.weightKg)));
+      if (lbsInput) lbsInput.value = formatInput(kgToLbs(state.weightKg), 0);
     } else {
       const heightInput = mount.querySelector('[data-size-finder-height]');
       const weightInput = mount.querySelector('[data-size-finder-weight]');
-      if (heightInput) heightInput.value = String(roundTo(state.heightCm, 1)).replace(/\.0$/, '');
-      if (weightInput) weightInput.value = String(roundTo(state.weightKg, 1)).replace(/\.0$/, '');
+      if (heightInput) heightInput.value = formatInput(state.heightCm, 1);
+      if (weightInput) weightInput.value = formatInput(state.weightKg, 1);
     }
   }
 
