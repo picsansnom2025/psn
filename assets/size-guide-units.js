@@ -141,7 +141,7 @@
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
-    modal.setAttribute('data-size-guide-unit', unit);
+    modal.setAttribute('data-size-guide-current-unit', unit);
   }
 
   function applyAllGuides(unit) {
@@ -176,7 +176,7 @@
   }
 
   document.addEventListener('click', function (event) {
-    const unitButton = event.target.closest('[data-size-guide-unit]');
+    const unitButton = event.target.closest('button[data-size-guide-unit]');
     if (unitButton) {
       const modal = unitButton.closest('modal-dialog.size-guide-modal');
       const nextUnit = unitButton.getAttribute('data-size-guide-unit');
