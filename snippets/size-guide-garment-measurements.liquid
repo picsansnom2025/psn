@@ -1,0 +1,183 @@
+{% comment %}
+  Garment flat-laid measurement charts for selected PSN series.
+
+  Accepts:
+  - product: {Object}
+  - mode: {String} 'id' outputs courchevel | aspen | jumpsuit | blank.
+                  'table' renders the matched chart. Default: table.
+
+  Matching uses product.handle first, then product.title so new colourways
+  can inherit the same chart. Unlisted series stay unmatched.
+
+  To add Le Tweed / La Cavalière / Le Trench / Le Ballet later, append a
+  handle list, a title fallback, and a table branch below.
+{% endcomment %}
+
+{%- liquid
+  assign garment_mode = mode | default: 'table'
+  assign garment_chart = ''
+  assign garment_handle = product.handle | default: '' | downcase
+  assign garment_title = product.title | default: '' | downcase
+
+  assign courchevel_handles = 'courchevel-vegan-fur-ski-jacket,courchevel-vegan-fur-ski-jacket-cream,eco-faux-fur-ski-jacket-2,courchevel-vegan-fur-ski-jacket-obsidian,courchevel-vegan-fur-ski-jacket-violet-glace,eco-faux-fur-ski-jacket-1' | split: ','
+  assign aspen_handles = 'aspen-cropped-down-jacket-bleu-glacier,down-ski-jacket,aspen-cropped-down-jacket-violet-glace' | split: ','
+  assign jumpsuit_handles = 'lecorset-tank-bodysuit-burgundy,lecorset-tank-bodysuit-bleu-glacier,lecorset-tank-bodysuit-2,lecorset-tank-bodysuit-cream,lecorset-tank-bodysuit-3,lecorset-tank-bodysuit-obsidian,lecorset-tank-bodysuit-pink,lecorset-tank-bodysuit-violet-glace,lecorset-tank-bodysuit-4,le-corset-retro-ski-jumpsuit-bleu-nuit,le-corset-retro-ski-jumpsuit-violet-glace' | split: ','
+
+  if courchevel_handles contains garment_handle
+    assign garment_chart = 'courchevel'
+  elsif aspen_handles contains garment_handle
+    assign garment_chart = 'aspen'
+  elsif jumpsuit_handles contains garment_handle
+    assign garment_chart = 'jumpsuit'
+  elsif garment_handle contains 'courchevel' or garment_title contains 'courchevel'
+    assign garment_chart = 'courchevel'
+  elsif garment_handle contains 'aspen-cropped-down' or garment_title contains 'aspen cropped down'
+    assign garment_chart = 'aspen'
+  elsif garment_handle contains 'lecorset-tank-bodysuit' or garment_title contains 'lecorset tank bodysuit'
+    assign garment_chart = 'jumpsuit'
+  elsif garment_handle contains 'le-corset-retro-ski-jumpsuit'
+    assign garment_chart = 'jumpsuit'
+  elsif garment_title contains 'le corset' and garment_title contains 'jumpsuit'
+    assign garment_chart = 'jumpsuit'
+  endif
+
+  assign garment_heading = section.settings.size_guide_garment_heading | default: 'GARMENT MEASUREMENTS'
+  assign garment_note_jacket = section.settings.size_guide_garment_note_jacket | default: 'Flat-laid garment measurements. Manual measurements may vary by 1–3 cm (0.5–1 in).'
+  assign garment_note_jumpsuit = section.settings.size_guide_garment_note_jumpsuit | default: '*Adjustable bust range (min–max). Flat-laid garment measurements; manual measurements may vary by 1–3 cm (0.5–1 in).'
+-%}
+
+{%- if garment_mode == 'id' -%}
+  {{- garment_chart -}}
+{%- elsif garment_chart == 'courchevel' or garment_chart == 'aspen' -%}
+  <div class="size-guide-modal__garment">
+    <p class="size-guide-modal__garment-heading">{{ garment_heading | escape }}</p>
+    <div class="size-guide-modal__measurements size-guide-modal__measurements--garment size-guide-modal__measurements--garment-5" data-size-guide-chart="garment">
+      <table>
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th data-sg-unit="label-cm" data-metric="Bust (cm)">Bust (cm)</th>
+            <th data-sg-unit="label-cm" data-metric="Sleeve (cm)">Sleeve (cm)</th>
+            <th data-sg-unit="label-cm" data-metric="Length (cm)">Length (cm)</th>
+            <th data-sg-unit="label-cm" data-metric="Shoulder (cm)">Shoulder (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- if garment_chart == 'courchevel' -%}
+            <tr>
+              <td>XS</td>
+              <td data-sg-unit="cm" data-metric="96">96</td>
+              <td data-sg-unit="cm" data-metric="52">52</td>
+              <td data-sg-unit="cm" data-metric="39">39</td>
+              <td data-sg-unit="cm" data-metric="46.5">46.5</td>
+            </tr>
+            <tr>
+              <td>S</td>
+              <td data-sg-unit="cm" data-metric="100">100</td>
+              <td data-sg-unit="cm" data-metric="53">53</td>
+              <td data-sg-unit="cm" data-metric="40">40</td>
+              <td data-sg-unit="cm" data-metric="48">48</td>
+            </tr>
+            <tr>
+              <td>M</td>
+              <td data-sg-unit="cm" data-metric="105">105</td>
+              <td data-sg-unit="cm" data-metric="54">54</td>
+              <td data-sg-unit="cm" data-metric="41">41</td>
+              <td data-sg-unit="cm" data-metric="49.5">49.5</td>
+            </tr>
+            <tr>
+              <td>L</td>
+              <td data-sg-unit="cm" data-metric="110">110</td>
+              <td data-sg-unit="cm" data-metric="55">55</td>
+              <td data-sg-unit="cm" data-metric="42">42</td>
+              <td data-sg-unit="cm" data-metric="51">51</td>
+            </tr>
+          {%- else -%}
+            <tr>
+              <td>XS</td>
+              <td data-sg-unit="cm" data-metric="98">98</td>
+              <td data-sg-unit="cm" data-metric="53">53</td>
+              <td data-sg-unit="cm" data-metric="41">41</td>
+              <td data-sg-unit="cm" data-metric="44.5">44.5</td>
+            </tr>
+            <tr>
+              <td>S</td>
+              <td data-sg-unit="cm" data-metric="102">102</td>
+              <td data-sg-unit="cm" data-metric="54">54</td>
+              <td data-sg-unit="cm" data-metric="42">42</td>
+              <td data-sg-unit="cm" data-metric="46">46</td>
+            </tr>
+            <tr>
+              <td>M</td>
+              <td data-sg-unit="cm" data-metric="107">107</td>
+              <td data-sg-unit="cm" data-metric="55">55</td>
+              <td data-sg-unit="cm" data-metric="43">43</td>
+              <td data-sg-unit="cm" data-metric="48">48</td>
+            </tr>
+            <tr>
+              <td>L</td>
+              <td data-sg-unit="cm" data-metric="112">112</td>
+              <td data-sg-unit="cm" data-metric="56">56</td>
+              <td data-sg-unit="cm" data-metric="44">44</td>
+              <td data-sg-unit="cm" data-metric="50">50</td>
+            </tr>
+          {%- endif -%}
+        </tbody>
+      </table>
+    </div>
+    <p class="size-guide-modal__garment-note">{{ garment_note_jacket | escape }}</p>
+  </div>
+{%- elsif garment_chart == 'jumpsuit' -%}
+  <div class="size-guide-modal__garment">
+    <p class="size-guide-modal__garment-heading">{{ garment_heading | escape }}</p>
+    <div class="size-guide-modal__measurements size-guide-modal__measurements--garment size-guide-modal__measurements--garment-6" data-size-guide-chart="garment">
+      <table>
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th data-sg-unit="label-cm" data-metric="Hips (cm)">Hips (cm)</th>
+            <th data-sg-unit="label-cm" data-metric="Waist (cm)">Waist (cm)</th>
+            <th data-sg-unit="label-cm" data-metric="Bust* (cm)">Bust* (cm)</th>
+            <th data-sg-unit="label-cm" data-metric="Thigh (cm)">Thigh (cm)</th>
+            <th data-sg-unit="label-cm" data-metric="Length (cm)">Length (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>XS</td>
+            <td data-sg-unit="cm" data-metric="84">84</td>
+            <td data-sg-unit="cm" data-metric="64">64</td>
+            <td data-sg-unit="cm" data-metric="76–86">76–86</td>
+            <td data-sg-unit="cm" data-metric="52">52</td>
+            <td data-sg-unit="cm" data-metric="102">102</td>
+          </tr>
+          <tr>
+            <td>S</td>
+            <td data-sg-unit="cm" data-metric="88">88</td>
+            <td data-sg-unit="cm" data-metric="68">68</td>
+            <td data-sg-unit="cm" data-metric="80–90">80–90</td>
+            <td data-sg-unit="cm" data-metric="54">54</td>
+            <td data-sg-unit="cm" data-metric="104">104</td>
+          </tr>
+          <tr>
+            <td>M</td>
+            <td data-sg-unit="cm" data-metric="93">93</td>
+            <td data-sg-unit="cm" data-metric="73">73</td>
+            <td data-sg-unit="cm" data-metric="85–95">85–95</td>
+            <td data-sg-unit="cm" data-metric="56.6">56.6</td>
+            <td data-sg-unit="cm" data-metric="106">106</td>
+          </tr>
+          <tr>
+            <td>L</td>
+            <td data-sg-unit="cm" data-metric="98">98</td>
+            <td data-sg-unit="cm" data-metric="78">78</td>
+            <td data-sg-unit="cm" data-metric="90–100">90–100</td>
+            <td data-sg-unit="cm" data-metric="59">59</td>
+            <td data-sg-unit="cm" data-metric="108">108</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="size-guide-modal__garment-note">{{ garment_note_jumpsuit | escape }}</p>
+  </div>
+{%- endif -%}

@@ -79,6 +79,17 @@
               assign show_size_guide = true
             endif
           endif
+          if show_size_guide == false
+            if option.name == 'Size' or option.name contains '尺寸' or option.name contains '尺码'
+              capture garment_chart
+                render 'size-guide-garment-measurements', product: product, mode: 'id'
+              endcapture
+              assign garment_chart = garment_chart | strip
+              if garment_chart != blank
+                assign show_size_guide = true
+              endif
+            endif
+          endif
         %}
       </legend>
       {% assign isopener = false %}
@@ -157,6 +168,17 @@
           if size_guide_rows.size > 0 or size_guide_fit_rows.size > 0
             if option.name == 'Size' or option.name contains '尺寸' or option.name contains '尺码'
               assign show_size_guide = true
+            endif
+          endif
+          if show_size_guide == false
+            if option.name == 'Size' or option.name contains '尺寸' or option.name contains '尺码'
+              capture garment_chart
+                render 'size-guide-garment-measurements', product: product, mode: 'id'
+              endcapture
+              assign garment_chart = garment_chart | strip
+              if garment_chart != blank
+                assign show_size_guide = true
+              endif
             endif
           endif
         %}

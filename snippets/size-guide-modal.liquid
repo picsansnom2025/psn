@@ -13,15 +13,21 @@
 {% assign fit_blocks = section.blocks | where: 'type', 'size_guide_fit' %}
 {% assign measure_head = section.blocks | where: 'type', 'size_guide_measure_head' | first %}
 {% assign fit_head = section.blocks | where: 'type', 'size_guide_fit_head' | first %}
+{% capture garment_chart %}{% render 'size-guide-garment-measurements', product: product, mode: 'id' %}{% endcapture %}
+{% assign garment_chart = garment_chart | strip %}
+{% assign show_garment_measurements = false %}
+{% if garment_chart != blank and measure_blocks.size == 0 %}
+  {% assign show_garment_measurements = true %}
+{% endif %}
 {% assign size_guide_title = 'Size Guide' %}
-{% if measure_blocks.size > 0 or fit_blocks.size > 0 %}
+{% if measure_blocks.size > 0 or fit_blocks.size > 0 or show_garment_measurements %}
   {% if section.settings.size_guide_heading != blank %}
     {% assign size_guide_title = section.settings.size_guide_heading %}
   {% endif %}
 {% elsif size_guide.product_type.value != blank %}
   {% assign size_guide_title = size_guide.product_type.value | append: ' Size Guide' %}
 {% endif %}
-{% if measure_blocks.size > 0 or fit_blocks.size > 0 or size_guide.measurements.value.headers or size_guide.womens_measurements.value.headers %}
+{% if measure_blocks.size > 0 or fit_blocks.size > 0 or show_garment_measurements or size_guide.measurements.value.headers or size_guide.womens_measurements.value.headers %}
 {%- liquid
   assign size_finder_heading = section.settings.size_finder_heading | default: 'FIND MY SIZE'
   assign size_finder_model_url = 'size-finder-model.json' | asset_url
@@ -174,6 +180,10 @@
           <button type="button" class="size-guide-modal__unit" data-size-guide-unit="imperial" aria-pressed="false">{{ size_guide_unit_imperial | escape }}</button>
         </div>
       </div>
+
+      {% if show_garment_measurements %}
+        {% render 'size-guide-garment-measurements', product: product, mode: 'table' %}
+      {% endif %}
 
       {% if has_mens and has_womens %}
         {%- comment -%} Tabbed interface — both gendered tables {%- endcomment -%}
@@ -353,6 +363,10 @@
           </div>
         {% endif %}
         {% if fit_blocks.size > 0 %}
+          {% if show_garment_measurements %}
+            {% assign size_guide_fit_heading = section.settings.size_guide_fit_heading | default: 'HEIGHT & WEIGHT GUIDE' %}
+            <p class="size-guide-modal__fit-heading">{{ size_guide_fit_heading | escape }}</p>
+          {% endif %}
           {% capture fit_axis_height %}{% if fit_head %}{{ fit_head.settings.label }}{% else %}{{ section.settings.size_guide_height_label | default: 'Height (cm)' }}{% endif %}{% endcapture %}
           {% capture fit_axis_weight %}{% if fit_head %}{{ fit_head.settings.weight }}{% else %}{{ section.settings.size_guide_weight_label | default: 'Weight (kg)' }}{% endif %}{% endcapture %}
           <div class="size-guide-modal__measurements" data-size-guide-chart="fit">
