@@ -1020,3 +1020,10 @@
   border-bottom-color: var(--color-foreground);
   cursor: default;
 }
+
+/* Keep garment range values such as 76–86 / 29.9–33.9 on one line. */
+.size-guide-modal .size-guide-modal__measurements.size-guide-modal__measurements--garment td {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
