@@ -765,6 +765,109 @@
   text-align: left;
 }
 
+.size-guide-modal__conversion {
+  margin: 0 0 20px;
+}
+
+.size-guide-modal__conversion-heading {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground-rgb), 0.72);
+}
+
+.size-guide-modal__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 14px;
+}
+
+.size-guide-modal__units {
+  display: inline-flex;
+  border: 1px solid rgba(var(--color-foreground-rgb), 0.28);
+  background: #fff;
+}
+
+.size-guide-modal__unit {
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: rgba(var(--color-foreground-rgb), 0.7);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+
+.size-guide-modal__unit + .size-guide-modal__unit {
+  border-left: 1px solid rgba(var(--color-foreground-rgb), 0.28);
+}
+
+.size-guide-modal__unit:hover,
+.size-guide-modal__unit:focus-visible {
+  color: var(--color-foreground);
+}
+
+.size-guide-modal__unit.is-active {
+  background: var(--color-foreground);
+  color: #fff;
+}
+
+.size-guide-modal__finder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(var(--color-foreground-rgb), 0.12);
+}
+
+.size-guide-modal__finder-prompt {
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(var(--color-foreground-rgb), 0.72);
+}
+
+.size-guide-modal__finder-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--color-foreground);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: opacity 240ms ease, color 240ms ease;
+}
+
+.size-guide-modal__finder-link:hover,
+.size-guide-modal__finder-link:focus-visible {
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .size-guide-modal__unit,
+  .size-guide-modal__finder-link {
+    transition: background-color 240ms ease, color 240ms ease, opacity 240ms ease;
+  }
+}
+
 .size-guide-modal__measurements + .size-guide-modal__measurements {
   margin-top: 28px;
 }
@@ -818,6 +921,14 @@
   .size-guide-modal .size-guide-modal__measurements td {
     font-size: 11px;
     padding: 8px 4px;
+  }
+
+  .size-guide-modal__conversion-heading {
+    letter-spacing: 0.08em;
+  }
+
+  .size-guide-modal__finder {
+    flex-wrap: wrap;
   }
 }
 

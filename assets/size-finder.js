@@ -303,14 +303,21 @@
       const raw = window.localStorage.getItem(PREFS_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
+      const unit = parsed && parsed.unit === 'imperial' ? 'imperial' : parsed && parsed.unit === 'metric' ? 'metric' : null;
       const heightCm = Number(parsed && parsed.heightCm);
       const weightKg = Number(parsed && parsed.weightKg);
-      if (!Number.isFinite(heightCm) || !Number.isFinite(weightKg)) return null;
-      if (heightCm < HEIGHT_MIN || heightCm > HEIGHT_MAX || weightKg < WEIGHT_MIN || weightKg > WEIGHT_MAX) return null;
+      const hasMeasures =
+        Number.isFinite(heightCm) &&
+        Number.isFinite(weightKg) &&
+        heightCm >= HEIGHT_MIN &&
+        heightCm <= HEIGHT_MAX &&
+        weightKg >= WEIGHT_MIN &&
+        weightKg <= WEIGHT_MAX;
+      if (!unit && !hasMeasures) return null;
       return {
-        unit: parsed.unit === 'imperial' ? 'imperial' : 'metric',
-        heightCm: heightCm,
-        weightKg: weightKg,
+        unit: unit,
+        heightCm: hasMeasures ? heightCm : null,
+        weightKg: hasMeasures ? weightKg : null,
       };
     } catch (error) {
       return null;
@@ -340,9 +347,9 @@
   function applyPrefsToState(state, mount) {
     const prefs = readPrefs();
     if (prefs) {
-      state.unit = prefs.unit;
-      state.heightCm = prefs.heightCm;
-      state.weightKg = prefs.weightKg;
+      state.unit = prefs.unit || detectDefaultUnit(mount);
+      state.heightCm = prefs.heightCm != null ? prefs.heightCm : DEFAULT_HEIGHT_CM;
+      state.weightKg = prefs.weightKg != null ? prefs.weightKg : DEFAULT_WEIGHT_KG;
       return;
     }
     state.unit = detectDefaultUnit(mount);

@@ -52,6 +52,32 @@
       assign size_finder_category_resolved = 'jacket'
     endif
   endif
+
+  assign size_guide_conversion_heading = section.settings.size_guide_conversion_heading | default: 'INTERNATIONAL SIZE CONVERSION'
+  assign size_guide_conversion_psn = section.settings.size_guide_conversion_psn | default: 'PSN SIZE'
+  assign size_guide_conversion_xs = section.settings.size_guide_conversion_xs | default: 'XS'
+  assign size_guide_conversion_s = section.settings.size_guide_conversion_s | default: 'S'
+  assign size_guide_conversion_m = section.settings.size_guide_conversion_m | default: 'M'
+  assign size_guide_conversion_l = section.settings.size_guide_conversion_l | default: 'L'
+  assign size_guide_conversion_us_label = section.settings.size_guide_conversion_us_label | default: 'US'
+  assign size_guide_conversion_us_xs = section.settings.size_guide_conversion_us_xs | default: '00–0'
+  assign size_guide_conversion_us_s = section.settings.size_guide_conversion_us_s | default: '0–2'
+  assign size_guide_conversion_us_m = section.settings.size_guide_conversion_us_m | default: '4'
+  assign size_guide_conversion_us_l = section.settings.size_guide_conversion_us_l | default: '6–8'
+  assign size_guide_conversion_uk_label = section.settings.size_guide_conversion_uk_label | default: 'UK'
+  assign size_guide_conversion_uk_xs = section.settings.size_guide_conversion_uk_xs | default: '2–4'
+  assign size_guide_conversion_uk_s = section.settings.size_guide_conversion_uk_s | default: '4–6'
+  assign size_guide_conversion_uk_m = section.settings.size_guide_conversion_uk_m | default: '8'
+  assign size_guide_conversion_uk_l = section.settings.size_guide_conversion_uk_l | default: '10–12'
+  assign size_guide_conversion_eu_label = section.settings.size_guide_conversion_eu_label | default: 'EU'
+  assign size_guide_conversion_eu_xs = section.settings.size_guide_conversion_eu_xs | default: '30–32'
+  assign size_guide_conversion_eu_s = section.settings.size_guide_conversion_eu_s | default: '32–34'
+  assign size_guide_conversion_eu_m = section.settings.size_guide_conversion_eu_m | default: '36'
+  assign size_guide_conversion_eu_l = section.settings.size_guide_conversion_eu_l | default: '38–40'
+  assign size_guide_unit_metric = section.settings.size_guide_unit_metric | default: 'CM / KG'
+  assign size_guide_unit_imperial = section.settings.size_guide_unit_imperial | default: 'IN / LBS'
+  assign size_guide_finder_prompt = section.settings.size_guide_finder_prompt | default: 'Still unsure?'
+  assign size_guide_finder_link = section.settings.size_guide_finder_link | default: 'Find my size →'
 -%}
 {%- capture size_finder_sizes_json -%}
 [
@@ -70,7 +96,8 @@
 {%- endcapture -%}
 {{ 'size-guide-modal.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'size-finder.js' | asset_url }}" defer="defer"></script>
-<modal-dialog id="SizeGuideModal" class="product-popup-modal size-guide-modal">
+<script src="{{ 'size-guide-units.js' | asset_url }}" defer="defer"></script>
+<modal-dialog id="SizeGuideModal" class="product-popup-modal size-guide-modal" data-country="{{ localization.country.iso_code | escape }}" data-size-finder-category="{{ size_finder_category_resolved | escape }}">
   <div role="dialog" aria-label="{{ size_guide_title }}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
     <div class="modal-header">
       <button id="ModalClose-SizeGuide" type="button" class="product-popup-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">
@@ -88,6 +115,47 @@
           {{ size_guide.silhouette_image.value | image_url: width: 800 | image_tag: loading: 'lazy', alt: sg_alt }}
         </div>
       {% endif %}
+      {% if size_finder_category_resolved != 'glove' %}
+        <div class="size-guide-modal__conversion">
+          <p class="size-guide-modal__conversion-heading">{{ size_guide_conversion_heading | escape }}</p>
+          <div class="size-guide-modal__measurements size-guide-modal__measurements--conversion">
+            <table>
+              <thead>
+                <tr>
+                  <th>{{ size_guide_conversion_psn | escape }}</th>
+                  <th>{{ size_guide_conversion_xs | escape }}</th>
+                  <th>{{ size_guide_conversion_s | escape }}</th>
+                  <th>{{ size_guide_conversion_m | escape }}</th>
+                  <th>{{ size_guide_conversion_l | escape }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{{ size_guide_conversion_us_label | escape }}</td>
+                  <td>{{ size_guide_conversion_us_xs | escape }}</td>
+                  <td>{{ size_guide_conversion_us_s | escape }}</td>
+                  <td>{{ size_guide_conversion_us_m | escape }}</td>
+                  <td>{{ size_guide_conversion_us_l | escape }}</td>
+                </tr>
+                <tr>
+                  <td>{{ size_guide_conversion_uk_label | escape }}</td>
+                  <td>{{ size_guide_conversion_uk_xs | escape }}</td>
+                  <td>{{ size_guide_conversion_uk_s | escape }}</td>
+                  <td>{{ size_guide_conversion_uk_m | escape }}</td>
+                  <td>{{ size_guide_conversion_uk_l | escape }}</td>
+                </tr>
+                <tr>
+                  <td>{{ size_guide_conversion_eu_label | escape }}</td>
+                  <td>{{ size_guide_conversion_eu_xs | escape }}</td>
+                  <td>{{ size_guide_conversion_eu_s | escape }}</td>
+                  <td>{{ size_guide_conversion_eu_m | escape }}</td>
+                  <td>{{ size_guide_conversion_eu_l | escape }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {% endif %}
       {% assign measurements = size_guide.measurements.value %}
       {% assign womens_measurements = size_guide.womens_measurements.value %}
       {% assign product_gender = product.metafields.custom.product_gender.value %}
@@ -99,6 +167,13 @@
       {% if womens_measurements.headers and womens_measurements.rows %}
         {% assign has_womens = true %}
       {% endif %}
+
+      <div class="size-guide-modal__toolbar">
+        <div class="size-guide-modal__units" role="group" aria-label="Measurement units">
+          <button type="button" class="size-guide-modal__unit is-active" data-size-guide-unit="metric" aria-pressed="true">{{ size_guide_unit_metric | escape }}</button>
+          <button type="button" class="size-guide-modal__unit" data-size-guide-unit="imperial" aria-pressed="false">{{ size_guide_unit_imperial | escape }}</button>
+        </div>
+      </div>
 
       {% if has_mens and has_womens %}
         {%- comment -%} Tabbed interface — both gendered tables {%- endcomment -%}
@@ -121,12 +196,16 @@
         <div class="size-guide-modal__tab-panel" data-panel="mens"
              role="tabpanel" id="sg-panel-mens" aria-labelledby="sg-tab-mens"
              {% if womens_active %}hidden{% endif %}>
-          <div class="size-guide-modal__measurements">
+          <div class="size-guide-modal__measurements" data-size-guide-chart="measure">
             <table>
               <thead>
                 <tr>
                   {% for header in measurements.headers %}
-                    <th>{{ header }}</th>
+                    {% if forloop.first %}
+                      <th>{{ header }}</th>
+                    {% else %}
+                      <th data-sg-unit="label-cm" data-metric="{{ header | escape }}">{{ header }}</th>
+                    {% endif %}
                   {% endfor %}
                 </tr>
               </thead>
@@ -134,7 +213,11 @@
                 {% for row in measurements.rows %}
                   <tr>
                     {% for cell in row %}
-                      <td>{{ cell }}</td>
+                      {% if forloop.first %}
+                        <td>{{ cell }}</td>
+                      {% else %}
+                        <td data-sg-unit="cm" data-metric="{{ cell | escape }}">{{ cell }}</td>
+                      {% endif %}
                     {% endfor %}
                   </tr>
                 {% endfor %}
@@ -145,12 +228,16 @@
         <div class="size-guide-modal__tab-panel" data-panel="womens"
              role="tabpanel" id="sg-panel-womens" aria-labelledby="sg-tab-womens"
              {% unless womens_active %}hidden{% endunless %}>
-          <div class="size-guide-modal__measurements">
+          <div class="size-guide-modal__measurements" data-size-guide-chart="measure">
             <table>
               <thead>
                 <tr>
                   {% for header in womens_measurements.headers %}
-                    <th>{{ header }}</th>
+                    {% if forloop.first %}
+                      <th>{{ header }}</th>
+                    {% else %}
+                      <th data-sg-unit="label-cm" data-metric="{{ header | escape }}">{{ header }}</th>
+                    {% endif %}
                   {% endfor %}
                 </tr>
               </thead>
@@ -158,7 +245,11 @@
                 {% for row in womens_measurements.rows %}
                   <tr>
                     {% for cell in row %}
-                      <td>{{ cell }}</td>
+                      {% if forloop.first %}
+                        <td>{{ cell }}</td>
+                      {% else %}
+                        <td data-sg-unit="cm" data-metric="{{ cell | escape }}">{{ cell }}</td>
+                      {% endif %}
                     {% endfor %}
                   </tr>
                 {% endfor %}
@@ -169,12 +260,16 @@
         <script src="{{ 'size-guide-tabs.js' | asset_url }}" defer="defer"></script>
       {% elsif has_mens %}
         {%- comment -%} Single table — men's only (backwards compatible) {%- endcomment -%}
-        <div class="size-guide-modal__measurements">
+        <div class="size-guide-modal__measurements" data-size-guide-chart="measure">
           <table>
             <thead>
               <tr>
                 {% for header in measurements.headers %}
-                  <th>{{ header }}</th>
+                  {% if forloop.first %}
+                    <th>{{ header }}</th>
+                  {% else %}
+                    <th data-sg-unit="label-cm" data-metric="{{ header | escape }}">{{ header }}</th>
+                  {% endif %}
                 {% endfor %}
               </tr>
             </thead>
@@ -182,7 +277,11 @@
               {% for row in measurements.rows %}
                 <tr>
                   {% for cell in row %}
-                    <td>{{ cell }}</td>
+                    {% if forloop.first %}
+                      <td>{{ cell }}</td>
+                    {% else %}
+                      <td data-sg-unit="cm" data-metric="{{ cell | escape }}">{{ cell }}</td>
+                    {% endif %}
                   {% endfor %}
                 </tr>
               {% endfor %}
@@ -191,12 +290,16 @@
         </div>
       {% elsif has_womens %}
         {%- comment -%} Single table — women's only {%- endcomment -%}
-        <div class="size-guide-modal__measurements">
+        <div class="size-guide-modal__measurements" data-size-guide-chart="measure">
           <table>
             <thead>
               <tr>
                 {% for header in womens_measurements.headers %}
-                  <th>{{ header }}</th>
+                  {% if forloop.first %}
+                    <th>{{ header }}</th>
+                  {% else %}
+                    <th data-sg-unit="label-cm" data-metric="{{ header | escape }}">{{ header }}</th>
+                  {% endif %}
                 {% endfor %}
               </tr>
             </thead>
@@ -204,7 +307,11 @@
               {% for row in womens_measurements.rows %}
                 <tr>
                   {% for cell in row %}
-                    <td>{{ cell }}</td>
+                    {% if forloop.first %}
+                      <td>{{ cell }}</td>
+                    {% else %}
+                      <td data-sg-unit="cm" data-metric="{{ cell | escape }}">{{ cell }}</td>
+                    {% endif %}
                   {% endfor %}
                 </tr>
               {% endfor %}
@@ -213,27 +320,32 @@
         </div>
       {% elsif measure_blocks.size > 0 or fit_blocks.size > 0 %}
         {% if measure_blocks.size > 0 %}
-          <div class="size-guide-modal__measurements">
+          <div class="size-guide-modal__measurements" data-size-guide-chart="measure">
             <table>
               <thead>
                 <tr {% if measure_head %}{{ measure_head.shopify_attributes }}{% endif %}>
                   <th>{% if measure_head %}{{ measure_head.settings.size }}{% else %}{{ section.settings.size_guide_col_size | default: 'Size' }}{% endif %}</th>
-                  <th>{% if measure_head %}{{ measure_head.settings.hips }}{% else %}{{ section.settings.size_guide_col_hips | default: 'Hips (cm)' }}{% endif %}</th>
-                  <th>{% if measure_head %}{{ measure_head.settings.waist }}{% else %}{{ section.settings.size_guide_col_waist | default: 'Waist (cm)' }}{% endif %}</th>
-                  <th>{% if measure_head %}{{ measure_head.settings.bust }}{% else %}{{ section.settings.size_guide_col_bust | default: 'Bust (cm)' }}{% endif %}</th>
-                  <th>{% if measure_head %}{{ measure_head.settings.thigh }}{% else %}{{ section.settings.size_guide_col_thigh | default: 'Thigh (cm)' }}{% endif %}</th>
-                  <th>{% if measure_head %}{{ measure_head.settings.length }}{% else %}{{ section.settings.size_guide_col_length | default: 'Length (cm)' }}{% endif %}</th>
+                  {% capture measure_hips %}{% if measure_head %}{{ measure_head.settings.hips }}{% else %}{{ section.settings.size_guide_col_hips | default: 'Hips (cm)' }}{% endif %}{% endcapture %}
+                  {% capture measure_waist %}{% if measure_head %}{{ measure_head.settings.waist }}{% else %}{{ section.settings.size_guide_col_waist | default: 'Waist (cm)' }}{% endif %}{% endcapture %}
+                  {% capture measure_bust %}{% if measure_head %}{{ measure_head.settings.bust }}{% else %}{{ section.settings.size_guide_col_bust | default: 'Bust (cm)' }}{% endif %}{% endcapture %}
+                  {% capture measure_thigh %}{% if measure_head %}{{ measure_head.settings.thigh }}{% else %}{{ section.settings.size_guide_col_thigh | default: 'Thigh (cm)' }}{% endif %}{% endcapture %}
+                  {% capture measure_length %}{% if measure_head %}{{ measure_head.settings.length }}{% else %}{{ section.settings.size_guide_col_length | default: 'Length (cm)' }}{% endif %}{% endcapture %}
+                  <th data-sg-unit="label-cm" data-metric="{{ measure_hips | strip | escape }}">{{ measure_hips | strip }}</th>
+                  <th data-sg-unit="label-cm" data-metric="{{ measure_waist | strip | escape }}">{{ measure_waist | strip }}</th>
+                  <th data-sg-unit="label-cm" data-metric="{{ measure_bust | strip | escape }}">{{ measure_bust | strip }}</th>
+                  <th data-sg-unit="label-cm" data-metric="{{ measure_thigh | strip | escape }}">{{ measure_thigh | strip }}</th>
+                  <th data-sg-unit="label-cm" data-metric="{{ measure_length | strip | escape }}">{{ measure_length | strip }}</th>
                 </tr>
               </thead>
               <tbody>
                 {% for row in measure_blocks %}
                   <tr {{ row.shopify_attributes }}>
                     <td>{{ row.settings.size }}</td>
-                    <td>{{ row.settings.hips }}</td>
-                    <td>{{ row.settings.waist }}</td>
-                    <td>{{ row.settings.bust }}</td>
-                    <td>{{ row.settings.thigh }}</td>
-                    <td>{{ row.settings.length }}</td>
+                    <td data-sg-unit="cm" data-metric="{{ row.settings.hips | escape }}">{{ row.settings.hips }}</td>
+                    <td data-sg-unit="cm" data-metric="{{ row.settings.waist | escape }}">{{ row.settings.waist }}</td>
+                    <td data-sg-unit="cm" data-metric="{{ row.settings.bust | escape }}">{{ row.settings.bust }}</td>
+                    <td data-sg-unit="cm" data-metric="{{ row.settings.thigh | escape }}">{{ row.settings.thigh }}</td>
+                    <td data-sg-unit="cm" data-metric="{{ row.settings.length | escape }}">{{ row.settings.length }}</td>
                   </tr>
                 {% endfor %}
               </tbody>
@@ -243,9 +355,9 @@
         {% if fit_blocks.size > 0 %}
           {% capture fit_axis_height %}{% if fit_head %}{{ fit_head.settings.label }}{% else %}{{ section.settings.size_guide_height_label | default: 'Height (cm)' }}{% endif %}{% endcapture %}
           {% capture fit_axis_weight %}{% if fit_head %}{{ fit_head.settings.weight }}{% else %}{{ section.settings.size_guide_weight_label | default: 'Weight (kg)' }}{% endif %}{% endcapture %}
-          <div class="size-guide-modal__measurements">
+          <div class="size-guide-modal__measurements" data-size-guide-chart="fit">
             {% unless section.settings.size_guide_corner_axis %}
-              <p class="size-guide-modal__chart-label">{{ fit_axis_height | strip }}</p>
+              <p class="size-guide-modal__chart-label" data-sg-unit="label-height" data-metric="{{ fit_axis_height | strip | escape }}">{{ fit_axis_height | strip }}</p>
             {% endunless %}
             <table>
               <thead>
@@ -256,24 +368,29 @@
                         <svg class="size-guide-modal__corner-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                           <line x1="0" y1="0" x2="100" y2="100"></line>
                         </svg>
-                        <span class="size-guide-modal__corner-height">{{ fit_axis_height | strip }}</span>
-                        <span class="size-guide-modal__corner-weight">{{ fit_axis_weight | strip }}</span>
+                        <span class="size-guide-modal__corner-height" data-sg-unit="label-height" data-metric="{{ fit_axis_height | strip | escape }}">{{ fit_axis_height | strip }}</span>
+                        <span class="size-guide-modal__corner-weight" data-sg-unit="label-weight" data-metric="{{ fit_axis_weight | strip | escape }}">{{ fit_axis_weight | strip }}</span>
                       </span>
                     {% else %}
-                      {{ fit_axis_weight | strip }}
+                      <span data-sg-unit="label-weight" data-metric="{{ fit_axis_weight | strip | escape }}">{{ fit_axis_weight | strip }}</span>
                     {% endif %}
                   </th>
-                  <th>{% if fit_head %}{{ fit_head.settings.col_1 }}{% else %}{{ section.settings.size_guide_height_1 }}{% endif %}</th>
-                  <th>{% if fit_head %}{{ fit_head.settings.col_2 }}{% else %}{{ section.settings.size_guide_height_2 }}{% endif %}</th>
-                  <th>{% if fit_head %}{{ fit_head.settings.col_3 }}{% else %}{{ section.settings.size_guide_height_3 }}{% endif %}</th>
-                  <th>{% if fit_head %}{{ fit_head.settings.col_4 }}{% else %}{{ section.settings.size_guide_height_4 }}{% endif %}</th>
-                  <th>{% if fit_head %}{{ fit_head.settings.col_5 }}{% else %}{{ section.settings.size_guide_height_5 }}{% endif %}</th>
+                  {% capture fit_col_1 %}{% if fit_head %}{{ fit_head.settings.col_1 }}{% else %}{{ section.settings.size_guide_height_1 }}{% endif %}{% endcapture %}
+                  {% capture fit_col_2 %}{% if fit_head %}{{ fit_head.settings.col_2 }}{% else %}{{ section.settings.size_guide_height_2 }}{% endif %}{% endcapture %}
+                  {% capture fit_col_3 %}{% if fit_head %}{{ fit_head.settings.col_3 }}{% else %}{{ section.settings.size_guide_height_3 }}{% endif %}{% endcapture %}
+                  {% capture fit_col_4 %}{% if fit_head %}{{ fit_head.settings.col_4 }}{% else %}{{ section.settings.size_guide_height_4 }}{% endif %}{% endcapture %}
+                  {% capture fit_col_5 %}{% if fit_head %}{{ fit_head.settings.col_5 }}{% else %}{{ section.settings.size_guide_height_5 }}{% endif %}{% endcapture %}
+                  <th data-sg-unit="height" data-metric="{{ fit_col_1 | strip | escape }}">{{ fit_col_1 | strip }}</th>
+                  <th data-sg-unit="height" data-metric="{{ fit_col_2 | strip | escape }}">{{ fit_col_2 | strip }}</th>
+                  <th data-sg-unit="height" data-metric="{{ fit_col_3 | strip | escape }}">{{ fit_col_3 | strip }}</th>
+                  <th data-sg-unit="height" data-metric="{{ fit_col_4 | strip | escape }}">{{ fit_col_4 | strip }}</th>
+                  <th data-sg-unit="height" data-metric="{{ fit_col_5 | strip | escape }}">{{ fit_col_5 | strip }}</th>
                 </tr>
               </thead>
               <tbody>
                 {% for row in fit_blocks %}
                   <tr {{ row.shopify_attributes }}>
-                    <td>{{ row.settings.weight }}</td>
+                    <td data-sg-unit="weight" data-metric="{{ row.settings.weight | escape }}">{{ row.settings.weight }}</td>
                     <td>{{ row.settings.col_1 }}</td>
                     <td>{{ row.settings.col_2 }}</td>
                     <td>{{ row.settings.col_3 }}</td>
@@ -289,6 +406,10 @@
       {% if section.settings.size_guide_note != blank %}
         <div class="size-guide-modal__note">{{ section.settings.size_guide_note | newline_to_br }}</div>
       {% endif %}
+      <div class="size-guide-modal__finder">
+        <span class="size-guide-modal__finder-prompt">{{ size_guide_finder_prompt | escape }}</span>
+        <button type="button" class="size-guide-modal__finder-link" data-size-guide-open-finder>{{ size_guide_finder_link | escape }}</button>
+      </div>
     </div>
   </div>
 </modal-dialog>
