@@ -332,102 +332,139 @@
         "border_color": "dark"
       }
     },
-    "image_with_text_home": {
-      "type": "image-with-text",
+    "video_with_text_home_1": {
+      "type": "video-with-text",
       "blocks": {
-        "caption_home": {
+        "caption_home_1": {
           "type": "caption",
           "settings": {
-            "caption": "Where elegance meets performance"
+            "caption": "OUR PHILOSOPHY"
           }
         },
-        "heading_home": {
+        "heading_home_1": {
           "type": "heading",
           "settings": {
             "heading": "Beyond Definition",
             "heading_size": "h2"
           }
         },
-        "text_home": {
+        "text_home_1": {
           "type": "text",
           "settings": {
-            "description": "<p>PSN, short for PIC SANS NOM, takes inspiration from an unnamed peak in the Alps. Without a fixed name or definition, it represents limitless possibility.</p><p>Founded in 2025, PSN is a women’s alpine and activewear brand created for women who embody strength, elegance, and an independent spirit.</p>",
+            "description": "<p>Named after an unnamed peak in the French Alps, PIC SANS NOM reflects a spirit beyond definition, created for women who embrace individuality and define elegance, strength, and femininity on their own terms.</p>",
             "text_size": "std"
           }
         },
-        "button_home": {
+        "button_home_1": {
           "type": "button",
           "settings": {
-            "btn_color_scheme": "default",
-            "button_width_mobile": "default",
-            "btn_txt": "Shop Now",
-            "btn_link": "shopify://collections/shop-all-ski",
+            "btn_txt": "Our Story",
+            "btn_link": "shopify://pages/about-us",
+            "button_colour": "primary-colour",
             "btn_style": "outline",
-            "btn_two_enable": false,
-            "button_layout": "stacked",
-            "btn_two_txt": "Button label",
-            "btn_two_link": "",
-            "btn_two_style": "solid"
-          }
-        },
-        "image_fur": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/61f6017d4df7e84bf1809fe482410171.png"
-          }
-        },
-        "image_ballet": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/84.jpg"
-          }
-        },
-        "image_merino": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/70.jpg"
-          }
-        },
-        "image_trench": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/96.jpg"
+            "button_width_mobile": "default"
           }
         }
       },
       "block_order": [
-        "caption_home",
-        "heading_home",
-        "text_home",
-        "button_home",
-        "image_fur",
-        "image_ballet",
-        "image_merino",
-        "image_trench"
+        "caption_home_1",
+        "heading_home_1",
+        "text_home_1",
+        "button_home_1"
       ],
-      "name": "Image with text",
+      "name": "Mini About Us 1",
       "settings": {
         "section_size": "flexible",
-        "content_width": "page-width-full-grid",
-        "image_alignment": "left",
-        "dt_image_width": 50,
         "card_spacing": 0,
-        "image": "shopify://shop_images/61f6017d4df7e84bf1809fe482410171.png",
+        "content_width": "page-width-full-grid",
+        "video_url": "shopify://files/videos/10.2launching发布.mov",
         "image_ratio": "portrait",
         "autoplay": true,
-        "autoplay_speed": 5,
+        "enable_video_looping": true,
         "secondary_image_scale": "small",
+        "dt_image_width": 50,
+        "video_alignment": "left",
         "txt_alignment": "left",
         "txt_vertical_alignment": "middle",
-        "txt_padding_top_mobile": 40,
-        "txt_padding_bottom_mobile": 40,
+        "txt_padding_top_mobile": 20,
+        "txt_padding_bottom_mobile": 20,
         "txt_vertical_padding": 40,
-        "text_width": "full",
+        "text_width": "medium",
         "text_horizontal_position": "center",
         "text_color": "fg-body",
         "bg_color": "bg-body",
-        "top_padding": 0,
-        "bottom_padding": 0,
+        "top_padding": 40,
+        "bottom_padding": 20,
+        "border_vertical": false,
+        "top_border": false,
+        "bottom_border": false,
+        "border_width": "normal",
+        "border_color": "dark"
+      }
+    },
+    "video_with_text_home_2": {
+      "type": "video-with-text",
+      "blocks": {
+        "caption_home_2": {
+          "type": "caption",
+          "settings": {
+            "caption": "OUR MATERIALS"
+          }
+        },
+        "heading_home_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "The Art of Alpine Dressing",
+            "heading_size": "h2"
+          }
+        },
+        "text_home_2": {
+          "type": "text",
+          "settings": {
+            "description": "<p>PSN brings the refinement of luxury womenswear to alpine dressing through exceptional materials, from European tweeds and Australian Merino wool to carefully selected technical fabrics. Each piece combines sculptural silhouettes with warmth, protection, breathability, and the freedom to move.</p>",
+            "text_size": "std"
+          }
+        },
+        "button_home_2": {
+          "type": "button",
+          "settings": {
+            "btn_txt": "Explore the Collection",
+            "btn_link": "shopify://collections/shop-all-ski",
+            "button_colour": "primary-colour",
+            "btn_style": "outline",
+            "button_width_mobile": "default"
+          }
+        }
+      },
+      "block_order": [
+        "caption_home_2",
+        "heading_home_2",
+        "text_home_2",
+        "button_home_2"
+      ],
+      "name": "Mini About Us 2",
+      "settings": {
+        "section_size": "flexible",
+        "card_spacing": 0,
+        "content_width": "page-width-full-grid",
+        "video_url": "shopify://files/videos/红色黑色毛毛.mov",
+        "image_ratio": "portrait",
+        "autoplay": true,
+        "enable_video_looping": true,
+        "secondary_image_scale": "small",
+        "dt_image_width": 50,
+        "video_alignment": "right",
+        "txt_alignment": "left",
+        "txt_vertical_alignment": "middle",
+        "txt_padding_top_mobile": 20,
+        "txt_padding_bottom_mobile": 20,
+        "txt_vertical_padding": 40,
+        "text_width": "medium",
+        "text_horizontal_position": "center",
+        "text_color": "fg-body",
+        "bg_color": "bg-body",
+        "top_padding": 20,
+        "bottom_padding": 40,
         "border_vertical": false,
         "top_border": false,
         "bottom_border": false,
@@ -1269,7 +1306,8 @@
     "image_banner_YKgCbG",
     "section_media_collage_NNF9Qn",
     "featured_collection",
-    "image_with_text_home",
+    "video_with_text_home_1",
+    "video_with_text_home_2",
     "collection_cards",
     "image_with_hotspots_9z3H4A",
     "collection_list_pBf6he",
