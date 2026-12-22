@@ -13,13 +13,12 @@
   "sections": {
     "announcement-bar": {
       "type": "announcement-bar",
-      "disabled": true,
       "blocks": {
         "announcement_l01": {
           "type": "announcement",
           "settings": {
-            "text": "Enjoy 10% off your first order | Sign up for our newsletter >",
-            "link": ""
+            "text": "HOLIDAY SALE — 20% OFF SITEWIDE · Celebrate the season in style.",
+            "link": "shopify://collections/shop-all-ski"
           }
         }
       },
