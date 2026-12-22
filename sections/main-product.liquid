@@ -393,12 +393,49 @@
             {% endif %}
 
             {%- when 'upsell_products' -%}
-            {% if product.metafields.custom.upsell_products != blank %}
-              
+            {%- liquid
+              assign prod_limit = block.settings.product_limit | default: 2
+              assign upsell_source = 'mapping'
+              assign ctl_handles = ''
+              if product.metafields.custom.upsell_products != blank and product.metafields.custom.upsell_products.value != blank
+                assign upsell_source = 'metafield'
+              else
+                capture ctl_handles
+                  render 'product-complete-the-look', product: product
+                endcapture
+                assign ctl_handles = ctl_handles | strip
+              endif
+
+              assign ctl_valid_count = 0
+              if upsell_source == 'metafield'
+                for upsell_product in product.metafields.custom.upsell_products.value
+                  if ctl_valid_count >= prod_limit
+                    break
+                  endif
+                  if upsell_product != blank and upsell_product.id != product.id
+                    assign ctl_valid_count = ctl_valid_count | plus: 1
+                  endif
+                endfor
+              elsif ctl_handles != blank
+                assign ctl_handle_list = ctl_handles | split: ','
+                for ctl_handle_raw in ctl_handle_list
+                  if ctl_valid_count >= prod_limit
+                    break
+                  endif
+                  assign ctl_handle = ctl_handle_raw | strip
+                  if ctl_handle != blank
+                    assign upsell_product = all_products[ctl_handle]
+                    if upsell_product != blank and upsell_product.id != product.id
+                      assign ctl_valid_count = ctl_valid_count | plus: 1
+                    endif
+                  endif
+                endfor
+              endif
+            -%}
+            {% if ctl_valid_count > 0 %}
             {% assign card_padding = block.settings.card_padding %}
             {% assign card_padding_factor = block.settings.card_padding | times: 0.8 | round: 0 %}
             {% assign card_media_aspect_ratio = settings.card_img_aspect_ratio %}
-            {% assign prod_limit = block.settings.product_limit %}
             {{ 'component-card.css' | asset_url | stylesheet_tag }}
             {% if block.settings.enable_quick_add %}
             {{ 'quick-add.css' | asset_url | stylesheet_tag }}
@@ -418,14 +455,14 @@
             <style>
             .product-upsell-block-list .card-product--image img {
               border-radius: {{ block.settings.card_radius | minus: card_padding_factor | at_least: 0 }}px 0 0 {{ block.settings.card_radius | minus: card_padding_factor | at_least: 0 }}px;
-            }              
+            }
             </style>
             {% endif %}
             {% if card_padding == 0 and block.settings.card_radius > 2 and block.settings.card_border_opacity > 0 %}
             <style>
             .product-upsell-block-list .card-product--image img {
               border-radius: {{ block.settings.card_radius | minus: 1 }}px 0 0 {{ block.settings.card_radius | minus: 1 }}px;
-            }              
+            }
             </style>
             {% endif %}
             {% if card_padding == 0 and block.settings.card_border_opacity > 0 %}
@@ -436,18 +473,24 @@
             .product-upsell-block-list.add-position--below .card-product--text-section {
               padding-top: 12px !important;
             }
-            </style>  
+            </style>
             {% endif %}
-            
-            <div class="product__upsell-products quick-add-hidden" {{ block.shopify_attributes }}>
+
+            <div class="product__upsell-products product__complete-the-look quick-add-hidden" {{ block.shopify_attributes }}>
               {% if block.settings.heading != blank %}
               <div class="product-upsell-block-list-heading">{{ block.settings.heading }}</div>
               {% endif %}
               <ul class="product-upsell-block-list card-media-size--{{ block.settings.card_media_size }} add-position--{{ block.settings.quick_add_button_position }}">
-              {%- for product in product.metafields.custom.upsell_products.value limit: prod_limit -%}
+              {%- assign ctl_rendered = 0 -%}
+              {%- if upsell_source == 'metafield' -%}
+                {%- for upsell_product in product.metafields.custom.upsell_products.value -%}
+                  {%- if ctl_rendered >= prod_limit -%}
+                    {%- break -%}
+                  {%- endif -%}
+                  {%- if upsell_product != blank and upsell_product.id != product.id -%}
                 <li class="grid__item">
                   {% render 'card-product-basic',
-                      card_product: product,
+                      card_product: upsell_product,
                       media_aspect_ratio: card_media_aspect_ratio,
                       show_secondary_image: false,
                       show_swiping_images: false,
@@ -464,10 +507,47 @@
                       placeholder: false
                     %}
                 </li>
-              {%- endfor -%}
+                    {%- assign ctl_rendered = ctl_rendered | plus: 1 -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                {%- assign ctl_handle_list = ctl_handles | split: ',' -%}
+                {%- for ctl_handle_raw in ctl_handle_list -%}
+                  {%- if ctl_rendered >= prod_limit -%}
+                    {%- break -%}
+                  {%- endif -%}
+                  {%- assign ctl_handle = ctl_handle_raw | strip -%}
+                  {%- if ctl_handle != blank -%}
+                    {%- assign upsell_product = all_products[ctl_handle] -%}
+                    {%- if upsell_product != blank and upsell_product.id != product.id -%}
+                <li class="grid__item">
+                  {% render 'card-product-basic',
+                      card_product: upsell_product,
+                      media_aspect_ratio: card_media_aspect_ratio,
+                      show_secondary_image: false,
+                      show_swiping_images: false,
+                      pagination_color_scheme: 'body',
+                      show_price: block.settings.show_price,
+                      price_position: settings.card_price_position,
+                      show_sale_badges: false,
+                      show_vendor: block.settings.show_vendor,
+                      show_vendor_inline: settings.card_show_vendor_inline,
+                      lazy_load: true,
+                      section_id: section.id,
+                      show_quick_add: block.settings.enable_quick_add,
+                      quick_add_button_style: block.settings.quick_add_button_style,
+                      placeholder: false
+                    %}
+                </li>
+                      {%- assign ctl_rendered = ctl_rendered | plus: 1 -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
               </ul>
             </div>
             {% endif %}
+
             
             {%- when 'cross_links' -%}
             {% if product.metafields.custom.cross_links != blank %}
@@ -1980,7 +2060,8 @@
         {
           "type": "text",
           "id": "heading",
-          "label": "t:sections.all.heading"
+          "label": "t:sections.all.heading",
+          "default": "COMPLETE THE LOOK"
         },
         {
           "type": "range",
@@ -1988,7 +2069,7 @@
           "min": 1,
           "max": 4,
           "step": 1,
-          "default": 3,
+          "default": 2,
           "label": "t:sections.main-product.blocks.upsell_products.settings.product_limit.label"
         },
         {

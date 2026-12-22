@@ -137,6 +137,22 @@
             "icon_six_label": ""
           }
         },
+        "upsell_products_ctl": {
+          "type": "upsell_products",
+          "settings": {
+            "heading": "COMPLETE THE LOOK",
+            "product_limit": 2,
+            "card_media_size": "medium",
+            "card_border_opacity": 20,
+            "card_radius": 0,
+            "card_padding": 12,
+            "show_vendor": false,
+            "show_price": true,
+            "enable_quick_add": true,
+            "quick_add_button_position": "right",
+            "quick_add_button_style": "button-outline"
+          }
+        },
         "cross_links_VBJVii": {
           "type": "cross_links",
           "settings": {
@@ -268,6 +284,7 @@
         "inventory_zeVG83",
         "buy_buttons",
         "icon_grid_6dazna",
+        "upsell_products_ctl",
         "cross_links_VBJVii",
         "product_specifications_7DHjUE",
         "5c65d55b-9f21-4d69-b50a-6219b616bb68",
