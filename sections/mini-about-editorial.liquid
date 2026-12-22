@@ -156,7 +156,8 @@
   }
 {%- endstyle -%}
 
-<div class="mini-about-editorial">
+<div class="section-{{ section.id }}">
+  <div class="mini-about-editorial">
   <div class="page-width">
     {%- if section.settings.eyebrow != blank -%}
       <p class="mini-about-editorial__eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -209,6 +210,7 @@
         </article>
       {%- endfor -%}
     </div>
+  </div>
   </div>
 </div>
 
