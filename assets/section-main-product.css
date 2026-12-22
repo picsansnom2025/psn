@@ -3927,3 +3927,17 @@ a.product__text {
     border: none;
   }
 }
+
+.product-media-image.media-fit--contain,
+.modal-content .product-media-image.media-fit--contain {
+  background: #ffffff;
+}
+
+.product-media-image.media-fit--contain img,
+.modal-content .product-media-image.media-fit--contain img,
+.gallery-mega-zoom .product-media--image.media-fit--contain img {
+  object-fit: contain !important;
+  object-position: center center;
+  padding: 12px;
+  box-sizing: border-box;
+}

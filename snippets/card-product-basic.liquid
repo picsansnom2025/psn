@@ -18,6 +18,13 @@
 {% endcomment %}
 
 {% assign media_size = 280 %}
+{% liquid
+  assign hard_gear_type = card_product.type | downcase
+  assign hard_gear_media = false
+  if hard_gear_type == 'skis' or hard_gear_type contains 'ski pole' or hard_gear_type contains 'poles' or hard_gear_type contains 'snowboard board' or card_product.handle contains 'all-mountain-ski'
+    assign hard_gear_media = true
+  endif
+%}
 
 <div class="card card-product card-ratio-{{ media_aspect_ratio }}">
 <div class="card-media">
@@ -25,7 +32,7 @@
 
 <div class="card-product-image-outer">
   <div class="card-product--image">
-  <div class="card-product--image-wrapper card-product--single-image-wrapper">
+  <div class="card-product--image-wrapper card-product--single-image-wrapper{% render 'media-fit-contain', media: card_product.featured_media, hard_gear: hard_gear_media %}">
   {% if card_product.featured_media %}
   {% if lazy_load %}
   {{ card_product.featured_media | image_url: width: media_size | image_tag: loading: 'lazy' }}

@@ -59,6 +59,13 @@
 {% assign size_names = 'Size,Größe,Maat,Rozmiar,Taille,Tamaño,Dimensión,Dimensione,Misurare,Tamanho,Størrelse,Veličina,Размер' | split: ',' %}
 
 {% assign media_size = 800 %}
+{% liquid
+  assign hard_gear_type = card_product.type | downcase
+  assign hard_gear_media = false
+  if hard_gear_type == 'skis' or hard_gear_type contains 'ski pole' or hard_gear_type contains 'poles' or hard_gear_type contains 'snowboard board' or card_product.handle contains 'all-mountain-ski'
+    assign hard_gear_media = true
+  endif
+%}
 
 {% assign static_images = true %}
 {% if show_swiping_images or show_secondary_image %}
@@ -157,7 +164,7 @@
 <div class="pc-image-browse">
 <div class="card-product--image product-card--image-browsing-main-images">
   {% if card_product.featured_media %}
-  <div class="card-product--variant-main-image card-product--default-media">
+  <div class="card-product--variant-main-image card-product--default-media{% render 'media-fit-contain', media: card_product.featured_media, hard_gear: hard_gear_media %}">
     {% if lazy_load %}
       {{ card_product.featured_media | image_url: width: media_size | image_tag: loading: 'lazy' }}
     {% else %}
@@ -170,7 +177,7 @@
     {% for value in option.values %}
       {% if value.variant.featured_media %}
         {% if forloop.index <= swatch_limit %}
-      <div data-variant-index="{{ forloop.index }}" class="card-product--variant-main-image{% unless available %} card-product--variant-unavailable{% endunless %}">
+      <div data-variant-index="{{ forloop.index }}" class="card-product--variant-main-image{% render 'media-fit-contain', media: value.variant.featured_media, hard_gear: hard_gear_media %}{% unless available %} card-product--variant-unavailable{% endunless %}">
       {{ value.variant.featured_media | image_url: width: media_size | image_tag: loading: 'lazy' }}
       </div>
       {% endif %}
@@ -186,7 +193,7 @@
     {% endif %}
   {% endfor %}
   {% if hover_image %}
-  <div class="card-product--card-hover-image">
+  <div class="card-product--card-hover-image{% render 'media-fit-contain', media: hover_image, hard_gear: hard_gear_media %}">
     {{ hover_image | image_url: width: media_size | image_tag: loading: 'lazy' }}
   </div>
   {% endif %}
@@ -210,7 +217,7 @@
       <div class="card-product--image-swipe-track">
         {% for image in images limit: 4 %}
           <div class="card-product--image card-product--image-slide" data-value="{{ forloop.index }}">
-            <div class="card-product--image-wrapper">
+            <div class="card-product--image-wrapper{% render 'media-fit-contain', media: image, hard_gear: hard_gear_media %}">
               {% if lazy_load %}
                 {{ image | image_url: width: media_size | image_tag: loading: 'lazy' }}
               {% else %}
@@ -228,14 +235,14 @@
 <div class="card-product-image-outer">
   <div class="card-product--image">
   <div class="card-product--image-wrapper">
-    <div class="product-card-default-image product-card-fade-out-image">
+    <div class="product-card-default-image product-card-fade-out-image{% render 'media-fit-contain', media: card_product.featured_media, hard_gear: hard_gear_media %}">
     {% if lazy_load %}
     {{ card_product.featured_media | image_url: width: media_size | image_tag: loading: 'lazy' }}
     {% else %}
     {{ card_product.featured_media | image_url: width: media_size | image_tag }}
     {% endif %}
     </div>
-    <div class="product-card-reveal-image">
+    <div class="product-card-reveal-image{% render 'media-fit-contain', media: image, hard_gear: hard_gear_media %}">
     {% for image in images %}
       {% if image != card_product.featured_media %}
         {{ image | image_url: width: media_size | image_tag: loading: 'lazy' }}
@@ -251,7 +258,7 @@
 {% if images.size < 2 or static_images %}
 <div class="card-product-image-outer">
   <div class="card-product--image">
-  <div class="card-product--image-wrapper card-product--single-image-wrapper">
+  <div class="card-product--image-wrapper card-product--single-image-wrapper{% render 'media-fit-contain', media: card_product.featured_media, hard_gear: hard_gear_media %}">
   {% if card_product.featured_media %}
   {% if lazy_load %}
   {{ card_product.featured_media | image_url: width: media_size | image_tag: loading: 'lazy' }}

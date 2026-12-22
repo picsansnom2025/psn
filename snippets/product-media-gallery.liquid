@@ -5,6 +5,13 @@
   Keep the admin media order. Choosing a color scrolls to that image instead of moving it to the front.
 {% endcomment %}
 {% assign featured_media = nil %}
+{% liquid
+  assign hard_gear_type = product.type | downcase
+  assign hard_gear_media = false
+  if hard_gear_type == 'skis' or hard_gear_type contains 'ski pole' or hard_gear_type contains 'poles' or hard_gear_type contains 'snowboard board' or product.handle contains 'all-mountain-ski'
+    assign hard_gear_media = true
+  endif
+%}
 
 {% if video_autoplay %}
   {% assign autoplay = true %}
@@ -72,7 +79,7 @@
   {% else %}
     {% assign featimagerendersize = featured_media.preview_image.width %}
   {% endif %}
-  <div class="product-media-image product-featured-media-item" data-media-id="{{ media.id }}" data-slide-index="1">
+  <div class="product-media-image product-featured-media-item{% render 'media-fit-contain', media: featured_media, hard_gear: hard_gear_media %}" data-media-id="{{ media.id }}" data-slide-index="1">
     <button onclick="openModal();currentSlide(1)" class="magnify-icon" aria-label="{{ 'products.product.media.open_media' | t: index: accessibility_index }}">{% render 'icon-zoom' %}</button>
     {{ featured_media | image_url: width: featimagerendersize | image_tag: loading: 'eager', fetchpriority: 'high' }}
   </div>
@@ -95,7 +102,7 @@
     {% endif %}
 
     {% assign accessibility_index = forloop.index | plus: plus %}
-    <div class="product-media-image" data-media-id="{{ media.id }}" data-slide-index="{{ forloop.index | plus: plus }}">
+    <div class="product-media-image{% render 'media-fit-contain', media: media, hard_gear: hard_gear_media %}" data-media-id="{{ media.id }}" data-slide-index="{{ forloop.index | plus: plus }}">
       <button onclick="openModal();currentSlide({{ forloop.index | plus: plus }})" class="magnify-icon" aria-label="{{ 'products.product.media.open_media' | t: index: accessibility_index }}">{% render 'icon-zoom' %}</button>
       {% if forloop.first and plus == 0 %}
       {{ media | image_url: width: imagerendersize | image_tag: loading: 'eager', fetchpriority: 'high' }}
@@ -259,7 +266,7 @@
       {% else %}
         {% assign imagerendersize = featured_media.preview_image.width %}
       {% endif %}       
-    <div class="product-media-image product-media--image galSlides" data-slide-index="{{ forloop.index | plus: plus }}">
+    <div class="product-media-image product-media--image galSlides{% render 'media-fit-contain', media: featured_media, hard_gear: hard_gear_media %}" data-slide-index="{{ forloop.index | plus: plus }}">
       {{ featured_media | image_url: width: imagerendersize | image_tag: loading: 'lazy' }}
     </div>
     
@@ -307,7 +314,7 @@
       {% else %}
         {% assign imagerendersize = media.preview_image.width %}
       {% endif %}        
-      <div class="product-media-image product-media--image galSlides" data-media-id="{{ media.id }}" data-slide-index="{{ forloop.index | plus: plus }}">{{ media | image_url: width: imagerendersize | image_tag: loading: 'lazy' }}</div>
+      <div class="product-media-image product-media--image galSlides{% render 'media-fit-contain', media: media, hard_gear: hard_gear_media %}" data-media-id="{{ media.id }}" data-slide-index="{{ forloop.index | plus: plus }}">{{ media | image_url: width: imagerendersize | image_tag: loading: 'lazy' }}</div>
       
       {% when 'video' %}
       <div class="product-media-image product-media-image-video galSlides{% if autoplay == true %} autoplaying-video product-video-is-autoplay{% endif %}{% if autoplay == false %} product-video-not-autoplay{% endif %}" data-media-id="{{ media.id }}" data-slide-index="{{ forloop.index | plus: plus }}">

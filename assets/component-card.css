@@ -1279,3 +1279,14 @@ h3 .vendor--style-faded {
     padding-left: 0;
   }
 }
+
+.card-product .media-fit--contain {
+  background: #ffffff !important;
+}
+
+.card-product .media-fit--contain img {
+  object-fit: contain !important;
+  object-position: center center;
+  padding: 12px;
+  box-sizing: border-box;
+}
