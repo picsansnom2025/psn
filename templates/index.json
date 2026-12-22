@@ -332,146 +332,6 @@
         "border_color": "dark"
       }
     },
-    "video_with_text_home_1": {
-      "type": "video-with-text",
-      "blocks": {
-        "caption_home_1": {
-          "type": "caption",
-          "settings": {
-            "caption": "OUR PHILOSOPHY"
-          }
-        },
-        "heading_home_1": {
-          "type": "heading",
-          "settings": {
-            "heading": "Beyond Definition",
-            "heading_size": "h2"
-          }
-        },
-        "text_home_1": {
-          "type": "text",
-          "settings": {
-            "description": "<p>Named after an unnamed peak in the French Alps, PIC SANS NOM reflects a spirit beyond definition, created for women who embrace individuality and define elegance, strength, and femininity on their own terms.</p>",
-            "text_size": "std"
-          }
-        },
-        "button_home_1": {
-          "type": "button",
-          "settings": {
-            "btn_txt": "Our Story",
-            "btn_link": "shopify://pages/about-us",
-            "button_colour": "primary-colour",
-            "btn_style": "outline",
-            "button_width_mobile": "default"
-          }
-        }
-      },
-      "block_order": [
-        "caption_home_1",
-        "heading_home_1",
-        "text_home_1",
-        "button_home_1"
-      ],
-      "name": "Mini About Us 1",
-      "settings": {
-        "section_size": "flexible",
-        "card_spacing": 40,
-        "content_width": "page-width",
-        "video_url": "shopify://files/videos/10.2launching发布.mov",
-        "image_ratio": "square",
-        "autoplay": true,
-        "enable_video_looping": true,
-        "secondary_image_scale": "small",
-        "dt_image_width": 40,
-        "video_alignment": "left",
-        "txt_alignment": "left",
-        "txt_vertical_alignment": "middle",
-        "txt_padding_top_mobile": 20,
-        "txt_padding_bottom_mobile": 20,
-        "txt_vertical_padding": 40,
-        "text_width": "medium",
-        "text_horizontal_position": "center",
-        "text_color": "fg-body",
-        "bg_color": "bg-body",
-        "top_padding": 40,
-        "bottom_padding": 20,
-        "border_vertical": false,
-        "top_border": false,
-        "bottom_border": false,
-        "border_width": "normal",
-        "border_color": "dark"
-      }
-    },
-    "video_with_text_home_2": {
-      "type": "video-with-text",
-      "blocks": {
-        "caption_home_2": {
-          "type": "caption",
-          "settings": {
-            "caption": "OUR MATERIALS"
-          }
-        },
-        "heading_home_2": {
-          "type": "heading",
-          "settings": {
-            "heading": "The Art of Alpine Dressing",
-            "heading_size": "h2"
-          }
-        },
-        "text_home_2": {
-          "type": "text",
-          "settings": {
-            "description": "<p>PSN brings the refinement of luxury womenswear to alpine dressing through exceptional materials, from European tweeds and Australian Merino wool to carefully selected technical fabrics. Each piece combines sculptural silhouettes with warmth, protection, breathability, and the freedom to move.</p>",
-            "text_size": "std"
-          }
-        },
-        "button_home_2": {
-          "type": "button",
-          "settings": {
-            "btn_txt": "Explore the Collection",
-            "btn_link": "shopify://collections/shop-all-ski",
-            "button_colour": "primary-colour",
-            "btn_style": "outline",
-            "button_width_mobile": "default"
-          }
-        }
-      },
-      "block_order": [
-        "caption_home_2",
-        "heading_home_2",
-        "text_home_2",
-        "button_home_2"
-      ],
-      "name": "Mini About Us 2",
-      "settings": {
-        "section_size": "flexible",
-        "card_spacing": 40,
-        "content_width": "page-width",
-        "video_url": "shopify://files/videos/红色黑色毛毛.mov",
-        "image_ratio": "square",
-        "autoplay": true,
-        "enable_video_looping": true,
-        "secondary_image_scale": "small",
-        "dt_image_width": 40,
-        "video_alignment": "right",
-        "txt_alignment": "left",
-        "txt_vertical_alignment": "middle",
-        "txt_padding_top_mobile": 20,
-        "txt_padding_bottom_mobile": 20,
-        "txt_vertical_padding": 40,
-        "text_width": "medium",
-        "text_horizontal_position": "center",
-        "text_color": "fg-body",
-        "bg_color": "bg-body",
-        "top_padding": 20,
-        "bottom_padding": 60,
-        "border_vertical": false,
-        "top_border": false,
-        "bottom_border": false,
-        "border_width": "normal",
-        "border_color": "dark"
-      }
-    },
     "collection_cards": {
       "type": "collection-cards",
       "blocks": {
@@ -1297,6 +1157,43 @@
       "disabled": true,
       "name": "about us",
       "settings": {}
+    },
+    "mini_about_editorial": {
+      "type": "mini-about-editorial",
+      "blocks": {
+        "story_philosophy": {
+          "type": "story",
+          "settings": {
+            "video": "shopify://files/videos/10.2launching发布.mov",
+            "caption": "OUR PHILOSOPHY",
+            "heading": "Beyond Definition",
+            "description": "<p>Named after an unnamed peak in the French Alps, PIC SANS NOM reflects a spirit beyond definition, created for women who embrace individuality and define elegance, strength, and femininity on their own terms.</p>",
+            "button_label": "Our Story",
+            "button_link": "shopify://pages/about-us"
+          }
+        },
+        "story_materials": {
+          "type": "story",
+          "settings": {
+            "video": "shopify://files/videos/红色黑色毛毛.mov",
+            "caption": "OUR MATERIALS",
+            "heading": "The Art of Alpine Dressing",
+            "description": "<p>PSN brings the refinement of luxury womenswear to alpine dressing through exceptional materials, from European tweeds and Australian Merino wool to carefully selected technical fabrics. Each piece combines sculptural silhouettes with warmth, protection, breathability, and the freedom to move.</p>",
+            "button_label": "Explore the Collection",
+            "button_link": "shopify://collections/shop-all-ski"
+          }
+        }
+      },
+      "block_order": [
+        "story_philosophy",
+        "story_materials"
+      ],
+      "name": "Mini About Us",
+      "settings": {
+        "eyebrow": "THE WORLD OF PSN",
+        "padding_top": 64,
+        "padding_bottom": 80
+      }
     }
   },
   "order": [
@@ -1306,8 +1203,7 @@
     "image_banner_YKgCbG",
     "section_media_collage_NNF9Qn",
     "featured_collection",
-    "video_with_text_home_1",
-    "video_with_text_home_2",
+    "mini_about_editorial",
     "collection_cards",
     "image_with_hotspots_9z3H4A",
     "collection_list_pBf6he",

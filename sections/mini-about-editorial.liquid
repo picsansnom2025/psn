@@ -1,0 +1,312 @@
+{%- style -%}
+  .section-{{ section.id }} .mini-about-editorial {
+    padding: 40px 0 56px;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__eyebrow {
+    margin: 0 0 28px;
+    color: #666666;
+    font-family: var(--font-body-family);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    background: #faf9f7;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #faf9f7;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__media video,
+  .section-{{ section.id }} .mini-about-editorial__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px 20px 26px;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__caption {
+    margin: 0 0 10px;
+    color: #666666;
+    font-family: var(--font-body-family);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__heading {
+    margin: 0 0 12px;
+    color: #111111;
+    font-family: var(--font-heading-family);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__text {
+    margin: 0;
+    color: #333333;
+    font-family: var(--font-body-family);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__text p {
+    margin: 0;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__text p + p {
+    margin-top: 0.75em;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__actions {
+    margin-top: auto;
+    padding-top: 22px;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid #111111;
+    background: transparent;
+    color: #111111;
+    font-family: var(--font-body-family);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease, opacity 280ms ease;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__button:hover,
+  .section-{{ section.id }} .mini-about-editorial__button:focus-visible {
+    background: #111111;
+    color: #ffffff;
+  }
+
+  .section-{{ section.id }} .mini-about-editorial__button:active {
+    opacity: 0.82;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }} .mini-about-editorial {
+      padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    }
+
+    .section-{{ section.id }} .mini-about-editorial__eyebrow {
+      margin-bottom: 36px;
+      font-size: 12px;
+    }
+
+    .section-{{ section.id }} .mini-about-editorial__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .section-{{ section.id }} .mini-about-editorial__body {
+      padding: 28px 32px 32px;
+    }
+
+    .section-{{ section.id }} .mini-about-editorial__heading {
+      font-size: 26px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .section-{{ section.id }} .mini-about-editorial__button {
+      transition: none;
+    }
+  }
+{%- endstyle -%}
+
+<div class="mini-about-editorial">
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="mini-about-editorial__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+
+    <div class="mini-about-editorial__grid">
+      {%- for block in section.blocks -%}
+        <article class="mini-about-editorial__card" {{ block.shopify_attributes }}>
+          <div class="mini-about-editorial__media">
+            {%- if block.settings.video != blank -%}
+              {{
+                block.settings.video
+                | video_tag:
+                  image_size: '1000x',
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  controls: false
+              }}
+            {%- endif -%}
+          </div>
+
+          <div class="mini-about-editorial__body">
+            {%- if block.settings.caption != blank -%}
+              <p class="mini-about-editorial__caption">{{ block.settings.caption | escape }}</p>
+            {%- endif -%}
+
+            {%- if block.settings.heading != blank -%}
+              <h3 class="mini-about-editorial__heading">{{ block.settings.heading | escape }}</h3>
+            {%- endif -%}
+
+            {%- if block.settings.description != blank -%}
+              <div class="mini-about-editorial__text rte">{{ block.settings.description }}</div>
+            {%- endif -%}
+
+            {%- if block.settings.button_label != blank -%}
+              <div class="mini-about-editorial__actions">
+                <a
+                  class="mini-about-editorial__button"
+                  href="{{ block.settings.button_link | default: '#' }}"
+                  {% if block.settings.button_link == blank %}
+                    role="link" aria-disabled="true"
+                  {% endif %}
+                >
+                  {{ block.settings.button_label | escape }}
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Mini About Us",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE WORLD OF PSN"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop bottom padding",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story card",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "OUR PHILOSOPHY"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Beyond Definition"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Named after an unnamed peak in the French Alps, PIC SANS NOM reflects a spirit beyond definition.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Our Story"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mini About Us",
+      "blocks": [
+        {
+          "type": "story"
+        },
+        {
+          "type": "story",
+          "settings": {
+            "caption": "OUR MATERIALS",
+            "heading": "The Art of Alpine Dressing",
+            "button_label": "Explore the Collection"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
