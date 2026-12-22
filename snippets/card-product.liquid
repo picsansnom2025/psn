@@ -242,13 +242,16 @@
     {{ card_product.featured_media | image_url: width: media_size | image_tag }}
     {% endif %}
     </div>
-    <div class="product-card-reveal-image{% render 'media-fit-contain', media: image, hard_gear: hard_gear_media %}">
+    {% assign hover_media = nil %}
     {% for image in images %}
-      {% if image != card_product.featured_media %}
-        {{ image | image_url: width: media_size | image_tag: loading: 'lazy' }}
-        {% break %}
+      {% if hover_media == nil and image != card_product.featured_media %}
+        {% assign hover_media = image %}
       {% endif %}
     {% endfor %}
+    <div class="product-card-reveal-image{% render 'media-fit-contain', media: hover_media, hard_gear: hard_gear_media %}">
+    {% if hover_media %}
+      {{ hover_media | image_url: width: media_size | image_tag: loading: 'lazy' }}
+    {% endif %}
     </div>
   </div>
   </div>
