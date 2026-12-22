@@ -301,6 +301,7 @@
         "description": "",
         "btn_enable": true,
         "btn_label": "Shop All",
+        "btn_link": "shopify://collections/shop-all-ski",
         "btn_style": "solid",
         "btn_position_mobile": "bottom",
         "btn_position_desktop": "bottom",

@@ -55,6 +55,7 @@
 {% assign image_resolution = 'high' %}
 {% endif %}
 
+{% assign featured_btn_link = section.settings.btn_link | default: section.settings.collection.url %}
 {% assign featured_qty = section.settings.collection.products.size %}
 {% if section.settings.product_source == 'manual' %}
   {% assign featured_qty = 0 %}
@@ -102,13 +103,13 @@
 {% if section.settings.btn_position_desktop contains 'top' or section.settings.btn_position_mobile contains 'top' %}
 <div class="section-footer section-footer--within-header button-color-scheme--{{ section.settings.btn_color_scheme }}{% if section.settings.btn_label.size > 10 %} button-sft-wide{% endif %}">
     {% if section.settings.btn_style == 'solid' %}
-  <a href="{{ section.settings.collection.url }}" role="link" class="button button--solid">{{ section.settings.btn_label }}</a>
+  <a href="{{ featured_btn_link }}" role="link" class="button button--solid">{{ section.settings.btn_label }}</a>
     {% endif %}
     {% if section.settings.btn_style == 'outline' %}
-  <a href="{{ section.settings.collection.url }}" role="link" class="button button--outline">{{ section.settings.btn_label }}</a>
+  <a href="{{ featured_btn_link }}" role="link" class="button button--outline">{{ section.settings.btn_label }}</a>
     {% endif %}
     {% if section.settings.btn_style == 'link' %}
-  <a href="{{ section.settings.collection.url }}" role="link" class="link--underlined">{{ section.settings.btn_label }}</a>
+  <a href="{{ featured_btn_link }}" role="link" class="link--underlined">{{ section.settings.btn_label }}</a>
     {% endif %}
 </div>
 {% endif %}
@@ -248,13 +249,13 @@
 {% unless section.settings.btn_position_desktop contains 'top' and section.settings.btn_position_mobile contains 'top' %}
 <div class="section-footer page-width sf-position-mobile--{{ section.settings.btn_position_mobile }} sf-position-desktop--{{ section.settings.btn_position_desktop }} text-align-{{ section.settings.content_alignment }} button-color-scheme--{{ section.settings.btn_color_scheme }}">
     {% if section.settings.btn_style == 'solid' %}
-  <a href="{{ section.settings.collection.url }}" role="link" class="button button--solid">{{ section.settings.btn_label }}</a>
+  <a href="{{ featured_btn_link }}" role="link" class="button button--solid">{{ section.settings.btn_label }}</a>
     {% endif %}
     {% if section.settings.btn_style == 'outline' %}
-  <a href="{{ section.settings.collection.url }}" role="link" class="button button--outline">{{ section.settings.btn_label }}</a>
+  <a href="{{ featured_btn_link }}" role="link" class="button button--outline">{{ section.settings.btn_label }}</a>
     {% endif %}
     {% if section.settings.btn_style == 'link' %}
-  <a href="{{ section.settings.collection.url }}" role="link" class="link--underlined">{{ section.settings.btn_label }}</a>
+  <a href="{{ featured_btn_link }}" role="link" class="link--underlined">{{ section.settings.btn_label }}</a>
     {% endif %}
 </div>
 {% endunless %}
@@ -357,6 +358,11 @@
       "type": "text",
       "id": "btn_label",
       "label": "t:sections.all.buttons.button_label"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "t:sections.all.buttons.button_link"
     },
     {
       "type": "select",
