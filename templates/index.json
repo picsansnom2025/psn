@@ -293,7 +293,7 @@
       "type": "featured-collection",
       "custom_css": [],
       "settings": {
-        "collection": "ski-jackets",
+        "collection": "homepage-featured",
         "content_alignment": "center",
         "section_label": "",
         "heading": "New Arrivals",
@@ -308,7 +308,7 @@
         "products_layout": "grid",
         "arrow_style": "solid-inverted",
         "content_width": "page-width",
-        "no_items": 8,
+        "no_items": 12,
         "mobile_grid": "2",
         "tablet_grid": "3",
         "dt_grid": "4",
