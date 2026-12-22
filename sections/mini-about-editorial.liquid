@@ -33,7 +33,7 @@
 
   .section-{{ section.id }} .mini-about-editorial__media {
     position: relative;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     background: #faf9f7;
   }
@@ -44,7 +44,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center center;
+    object-position: center 20%;
   }
 
   .section-{{ section.id }} .mini-about-editorial__body {
@@ -127,25 +127,52 @@
 
   @media screen and (min-width: 750px) {
     .section-{{ section.id }} .mini-about-editorial {
-      padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+      padding: 40px 0 48px;
+    }
+
+    .section-{{ section.id }} .mini-about-editorial .page-width {
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-left: 0;
+      padding-right: 0;
+      width: min(1120px, calc(100% - 48px));
     }
 
     .section-{{ section.id }} .mini-about-editorial__eyebrow {
-      margin-bottom: 36px;
+      margin-bottom: 18px;
       font-size: 12px;
     }
 
     .section-{{ section.id }} .mini-about-editorial__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 32px;
+      gap: 24px;
+    }
+
+    .section-{{ section.id }} .mini-about-editorial__media {
+      aspect-ratio: 16 / 10;
+      max-height: 360px;
     }
 
     .section-{{ section.id }} .mini-about-editorial__body {
-      padding: 28px 32px 32px;
+      padding: 20px 24px 24px;
     }
 
     .section-{{ section.id }} .mini-about-editorial__heading {
-      font-size: 26px;
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .section-{{ section.id }} .mini-about-editorial__caption {
+      margin-bottom: 8px;
+    }
+
+    .section-{{ section.id }} .mini-about-editorial__text {
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .section-{{ section.id }} .mini-about-editorial__actions {
+      padding-top: 16px;
     }
   }
 
@@ -237,7 +264,7 @@
       "step": 4,
       "unit": "px",
       "label": "Desktop top padding",
-      "default": 64
+      "default": 40
     },
     {
       "type": "range",
@@ -247,7 +274,7 @@
       "step": 4,
       "unit": "px",
       "label": "Desktop bottom padding",
-      "default": 80
+      "default": 48
     }
   ],
   "blocks": [

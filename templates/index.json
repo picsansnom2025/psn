@@ -1191,8 +1191,8 @@
       "name": "Mini About Us",
       "settings": {
         "eyebrow": "THE WORLD OF PSN",
-        "padding_top": 64,
-        "padding_bottom": 80
+        "padding_top": 40,
+        "padding_bottom": 48
       }
     }
   },
