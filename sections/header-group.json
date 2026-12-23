@@ -120,7 +120,7 @@
         "header_drawer_margin": 16,
         "header_drawer_margin_desktop": 30,
         "header_drawer_list_borders": true,
-        "menu_viewall_mobile": false,
+        "menu_viewall_mobile": true,
         "menu_viewall_mobile_label": "Shop All",
         "menu_viewall_mobile_position": "first",
         "dd_icon": "arrow",
