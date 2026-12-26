@@ -46,6 +46,7 @@
     height: 100%;
     object-fit: cover;
     object-position: center center;
+    background: #faf9f7;
   }
 
   .section-{{ section.id }} .mini-about-editorial__body {
@@ -193,15 +194,23 @@
         <article class="mini-about-editorial__card" {{ block.shopify_attributes }}>
           <div class="mini-about-editorial__media">
             {%- if block.settings.video != blank -%}
-              {{
-                block.settings.video
-                | video_tag:
-                  image_size: '1000x',
-                  autoplay: true,
-                  loop: true,
-                  muted: true,
-                  controls: false
-              }}
+              {%- assign about_poster = block.settings.video.preview_image | image_url: width: 1000 -%}
+              <video
+                class="mini-about-editorial__video"
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="{{ about_poster }}"
+                data-mini-about-video
+                {% if request.design_mode %}
+                  data-design-mode="true"
+                {% endif %}
+              >
+                {%- for source in block.settings.video.sources -%}
+                  <source data-src="{{ source.url }}" type="{{ source.mime_type }}">
+                {%- endfor -%}
+              </video>
             {%- endif -%}
           </div>
 
@@ -238,6 +247,81 @@
   </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.section-{{ section.id }}');
+    if (!root || root.dataset.miniAboutReady === 'true') return;
+    root.dataset.miniAboutReady = 'true';
+
+    var videos = root.querySelectorAll('video[data-mini-about-video]');
+    if (!videos.length) return;
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var designMode = (window.Shopify && Shopify.designMode) || root.querySelector('[data-design-mode="true"]');
+
+    function attachSources(video) {
+      if (video.dataset.loaded === 'true') return;
+      var sources = video.querySelectorAll('source[data-src]');
+      for (var i = 0; i < sources.length; i++) {
+        var source = sources[i];
+        if (!source.getAttribute('src')) {
+          source.setAttribute('src', source.getAttribute('data-src'));
+        }
+      }
+      video.dataset.loaded = 'true';
+      video.load();
+    }
+
+    function playVideo(video) {
+      attachSources(video);
+      if (reduceMotion) return;
+      video.muted = true;
+      var playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function () {});
+      }
+    }
+
+    function pauseVideo(video) {
+      if (!video.paused) video.pause();
+    }
+
+    if (designMode) {
+      for (var d = 0; d < videos.length; d++) playVideo(videos[d]);
+      return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      for (var f = 0; f < videos.length; f++) playVideo(videos[f]);
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          var entry = entries[i];
+          if (entry.isIntersecting) {
+            playVideo(entry.target);
+          } else {
+            pauseVideo(entry.target);
+          }
+        }
+      },
+      { rootMargin: '250px 0px', threshold: 0.01 }
+    );
+
+    for (var v = 0; v < videos.length; v++) observer.observe(videos[v]);
+
+    document.addEventListener('shopify:section:load', function (event) {
+      if (!event.detail || event.detail.sectionId !== '{{ section.id }}') return;
+      var nextRoot = document.querySelector('.section-{{ section.id }}');
+      if (!nextRoot) return;
+      var nextVideos = nextRoot.querySelectorAll('video[data-mini-about-video]');
+      for (var n = 0; n < nextVideos.length; n++) playVideo(nextVideos[n]);
+    });
+  })();
+</script>
 
 {% schema %}
 {

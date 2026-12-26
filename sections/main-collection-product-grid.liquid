@@ -150,8 +150,10 @@
             >
               {%- for product in collection.products -%}
                 {% assign lazy_load = false %}
+                {% assign card_fetchpriority = 'high' %}
                 {%- if forloop.index > 2 -%}
                   {%- assign lazy_load = true -%}
+                  {%- assign card_fetchpriority = 'auto' -%}
                 {%- endif -%}
                 {% if product.tags contains 'product-card-full-width' or product.tags contains 'product-card-double-width' and section.settings.enable_creative_layouts and no_filters_applied %}
                   {% assign image_resolution = 'high' %}
@@ -222,6 +224,7 @@
                       show_vendor: section.settings.show_vendor,
                       show_vendor_inline: settings.card_show_vendor_inline,
                       lazy_load: lazy_load,
+                      fetchpriority: card_fetchpriority,
                       image_resolution: image_resolution,
                       show_quick_add: section.settings.enable_quick_add,
                       show_swatches: section.settings.show_swatches,

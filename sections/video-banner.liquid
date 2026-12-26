@@ -1,3 +1,22 @@
+{%- liquid
+  assign hero_lcp_image = section.settings.video_poster
+  if hero_lcp_image == blank
+    if section.settings.video_mob_url != blank
+      assign hero_lcp_image = section.settings.video_mob_url.preview_image
+    elsif section.settings.video_url != blank
+      assign hero_lcp_image = section.settings.video_url.preview_image
+    endif
+  endif
+  assign hero_lcp_width = 1800
+  if section.settings.video_mob_url != blank and section.settings.video_poster == blank
+    assign hero_lcp_width = 1080
+  endif
+-%}
+{%- if section.index == 1 and hero_lcp_image != blank -%}
+  {%- assign hero_lcp_src = hero_lcp_image | image_url: width: hero_lcp_width -%}
+  <link rel="preload" as="image" href="{{ hero_lcp_src }}" fetchpriority="high">
+{%- endif -%}
+
 {{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
 {{ 'section-video-banner.css' | asset_url | stylesheet_tag }}
 
@@ -223,7 +242,11 @@
 
 <div class="{{ section.id }}-video-banner-poster-only video-banner-poster-only">
 {% if section.settings.video_poster %}
-  {{ section.settings.video_poster | image_url: width: 1080 | image_tag: loading: 'lazy' }}
+  {% if section.index == 1 %}
+    {{ section.settings.video_poster | image_url: width: 1080 | image_tag: loading: 'eager', fetchpriority: 'high' }}
+  {% else %}
+    {{ section.settings.video_poster | image_url: width: 1080 | image_tag: loading: 'lazy' }}
+  {% endif %}
 {% endif %}
 </div>
 

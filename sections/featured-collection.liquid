@@ -129,8 +129,10 @@
         {% if shown_products <= prod_limit %}
           {% assign product = block.settings.product %}
           {% assign lazy_load = false %}
+          {% assign card_fetchpriority = 'high' %}
           {%- if shown_products > 2 -%}
             {%- assign lazy_load = true -%}
+            {%- assign card_fetchpriority = 'auto' -%}
           {%- endif -%}
           <li class="grid__item featured-collection-grid-item{% if section.settings.rollover_titles %} fc-card-rollover-title{% endif %}" {{ block.shopify_attributes }}>
             {% render 'card-product',
@@ -150,6 +152,7 @@
               show_swatches: section.settings.show_swatches,
               show_color_count: section.settings.show_color_count,
               lazy_load: lazy_load,
+              fetchpriority: card_fetchpriority,
               image_resolution: image_resolution,
               section_id: section.id
             %}
@@ -162,8 +165,10 @@
     
     {% for product in section.settings.collection.products limit: prod_limit %}
     {% assign lazy_load = false %}
+    {% assign card_fetchpriority = 'high' %}
     {%- if forloop.index > 2 -%}
       {%- assign lazy_load = true -%}
+      {%- assign card_fetchpriority = 'auto' -%}
     {%- endif -%}
     <li class="grid__item featured-collection-grid-item{% if section.settings.rollover_titles %} fc-card-rollover-title{% endif %}">
       {% render 'card-product',
@@ -183,6 +188,7 @@
         show_swatches: section.settings.show_swatches,
         show_color_count: section.settings.show_color_count,
         lazy_load: lazy_load,
+        fetchpriority: card_fetchpriority,
         image_resolution: image_resolution,
         section_id: section.id
       %}
