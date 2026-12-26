@@ -13,7 +13,12 @@
   endif
 -%}
 {%- if section.index == 1 and hero_lcp_image != blank -%}
-  {%- assign hero_lcp_src = hero_lcp_image | image_url: width: hero_lcp_width -%}
+  {%- if section.settings.video_poster != blank -%}
+    {%- assign hero_lcp_src = hero_lcp_image | image_url: width: hero_lcp_width -%}
+  {%- else -%}
+    {%- assign hero_lcp_size = hero_lcp_width | append: 'x' -%}
+    {%- assign hero_lcp_src = hero_lcp_image | img_url: hero_lcp_size -%}
+  {%- endif -%}
   <link rel="preload" as="image" href="{{ hero_lcp_src }}" fetchpriority="high">
 {%- endif -%}
 

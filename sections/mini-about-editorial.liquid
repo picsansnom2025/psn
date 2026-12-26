@@ -275,17 +275,34 @@
       video.load();
     }
 
-    function playVideo(video) {
-      attachSources(video);
-      if (reduceMotion) return;
+    function tryPlay(video) {
+      if (reduceMotion || video.dataset.inView !== 'true') return;
       video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
       var playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(function () {});
       }
     }
 
+    function playVideo(video) {
+      video.dataset.inView = 'true';
+      attachSources(video);
+      if (reduceMotion) return;
+      video.autoplay = true;
+      if (video.dataset.playBound !== 'true') {
+        video.dataset.playBound = 'true';
+        video.addEventListener('canplay', function () {
+          tryPlay(video);
+        });
+      }
+      tryPlay(video);
+    }
+
     function pauseVideo(video) {
+      video.dataset.inView = 'false';
       if (!video.paused) video.pause();
     }
 
