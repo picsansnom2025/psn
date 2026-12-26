@@ -44,7 +44,7 @@
         "video_margin_mobile": 0,
         "video_margin_desktop": 0,
         "enable_playback_pause": true,
-        "enable_audio": true,
+        "enable_audio": false,
         "txt_position": "bottom_left",
         "txt_alignment": "left",
         "content_width": 100,
