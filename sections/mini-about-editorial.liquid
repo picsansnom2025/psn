@@ -208,7 +208,9 @@
                 {% endif %}
               >
                 {%- for source in block.settings.video.sources -%}
-                  <source data-src="{{ source.url }}" type="{{ source.mime_type }}">
+                  {%- if source.mime_type == 'video/mp4' or source.format == 'mp4' -%}
+                    <source data-src="{{ source.url }}" type="video/mp4">
+                  {%- endif -%}
                 {%- endfor -%}
               </video>
             {%- endif -%}
