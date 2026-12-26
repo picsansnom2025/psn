@@ -37,7 +37,7 @@
       ],
       "settings": {
         "banner_size": "banner-style-large",
-        "video_url": "shopify://files/videos/topbanner.mov",
+        "video_url": "shopify://files/videos/psn-home-hero-720p.mp4",
         "overlay_level": 0,
         "video_size": "100",
         "video_position": "center",
@@ -1164,7 +1164,7 @@
         "story_philosophy": {
           "type": "story",
           "settings": {
-            "video": "shopify://files/videos/10.2launching发布.mov",
+            "video": "shopify://files/videos/psn-home-mini-about-left-720p.mp4",
             "caption": "OUR PHILOSOPHY",
             "heading": "Beyond Definition",
             "description": "<p>Named after an unnamed peak in the French Alps, PIC SANS NOM reflects a spirit beyond definition, created for women who embrace individuality and define elegance, strength, and femininity on their own terms.</p>",
@@ -1175,7 +1175,7 @@
         "story_materials": {
           "type": "story",
           "settings": {
-            "video": "shopify://files/videos/红色黑色毛毛.mov",
+            "video": "shopify://files/videos/psn-home-mini-about-right-720p.mp4",
             "caption": "OUR MATERIALS",
             "heading": "The Art of Alpine Dressing",
             "description": "<p>PSN brings the refinement of luxury womenswear to alpine dressing through exceptional materials, from European tweeds and Australian Merino wool to carefully selected technical fabrics. Each piece combines sculptural silhouettes with warmth, protection, breathability, and the freedom to move.</p>",
