@@ -240,6 +240,13 @@
     object-fit: cover;
     object-position: left center;
   }
+  .footer-logo-block img.footer-logo-mark--svg {
+    width: 190px;
+    height: auto;
+    max-width: 100%;
+    display: block;
+    object-fit: contain;
+  }
 </style>
 {% endunless %}
 <style>
@@ -266,8 +273,15 @@
   {% else %}
   {% assign logo_full_width_render_size = block.settings.logo.width %}  
   {% endif %}
+  {% assign footer_logo_src = block.settings.logo.src | default: '' %}
+  {% assign use_footer_mark_svg = false %}
+  {% if block.settings.logo_full_width == false and block.settings.logo.aspect_ratio > 3 and footer_logo_src contains 'PSN_LOGO' %}
+    {% assign use_footer_mark_svg = true %}
+  {% endif %}
   <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
-  {% if block.settings.logo_full_width %}
+  {% if use_footer_mark_svg %}
+    <img src="{{ 'psn-footer-mark.svg' | asset_url }}" alt="{{ logo_alt | escape }}" width="190" height="189" loading="lazy" decoding="async" class="footer-logo-mark footer-logo-mark--svg">
+  {% elsif block.settings.logo_full_width %}
     {{ block.settings.logo | image_url: width: logo_full_width_render_size | image_tag: loading: 'lazy', alt: logo_alt, class: logo_class }}
   {% else %}
     {{ block.settings.logo | image_url: width: logo_render_size | image_tag: loading: 'lazy', alt: logo_alt, class: logo_class }}
