@@ -421,7 +421,118 @@
       "address2": "地址第 2 行",
       "city": "城市",
       "country": "國家／地區",
-      "province": "省份"
+      "province": "省份",
+      "zip": "郵遞區號",
+      "phone": "電話",
+      "set_default": "設為預設地址",
+      "add": "新增地址",
+      "update": "更新地址",
+      "cancel": "取消",
+      "edit": "編輯",
+      "delete": "刪除",
+      "delete_confirm": "確定要刪除此地址嗎？"
+    },
+    "log_in": "登入",
+    "log_out": "登出",
+    "login_page": {
+      "cancel": "取消",
+      "create_account": "建立帳戶",
+      "email": "電子郵件",
+      "forgot_password": "忘記密碼？",
+      "guest_continue": "繼續",
+      "guest_title": "以訪客身分繼續",
+      "password": "密碼",
+      "title": "登入",
+      "sign_in": "登入",
+      "submit": "提交"
+    },
+    "order": {
+      "title": "訂單 {{ name }}",
+      "view_order": "查看或管理",
+      "date_html": "訂購日期：{{ date }}",
+      "cancelled_html": "訂單已於 {{ date }} 取消",
+      "cancelled_reason": "原因：{{ reason }}",
+      "billing_address": "帳單地址",
+      "payment_status": "付款狀態",
+      "shipping_address": "收件地址",
+      "fulfillment_status": "出貨狀態",
+      "discount": "折扣",
+      "shipping": "運費",
+      "tax": "稅費",
+      "product": "商品",
+      "sku": "商品編號",
+      "price": "價格",
+      "quantity": "數量",
+      "total": "總計",
+      "total_refunded": "已退款",
+      "fulfilled_at_html": "已於 {{ date }} 出貨",
+      "track_shipment": "追蹤配送進度",
+      "tracking_url": "追蹤連結",
+      "tracking_company": "承運商",
+      "tracking_number": "追蹤號碼",
+      "subtotal": "小計",
+      "total_duties": "關稅"
+    },
+    "orders": {
+      "title": "訂單紀錄",
+      "order_number": "訂單",
+      "order_number_link": "訂單編號 {{ number }}",
+      "date": "日期",
+      "payment_status": "付款狀態",
+      "fulfillment_status": "出貨狀態",
+      "total": "總計",
+      "none": "您尚未下過訂單。"
+    },
+    "recover_password": {
+      "title": "重設您的密碼",
+      "subtext": "我們將寄送重設密碼的電子郵件給您。",
+      "success": "我們已寄出附有更新密碼連結的電子郵件。"
+    },
+    "register": {
+      "title": "建立帳戶",
+      "first_name": "名字",
+      "last_name": "姓氏",
+      "email": "電子郵件",
+      "password": "密碼",
+      "submit": "建立"
+    },
+    "reset_password": {
+      "title": "重設帳戶密碼",
+      "subtext": "輸入新密碼",
+      "password": "密碼",
+      "password_confirm": "確認密碼",
+      "submit": "重設密碼"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "how_to_use_gift_card": "線上購物請輸入禮品卡代碼，到店消費請出示 QR 碼。",
+      "title": "您在 {{ shop }} 的禮品卡餘額為 {{ value }}。",
+      "subtext": "您的禮品卡",
+      "gift_card_code": "禮品卡代碼",
+      "shop_link": "前往網上商店",
+      "add_to_apple_wallet": "加入 Apple 錢包",
+      "qr_image_alt": "掃描 QR 碼兌換禮品卡",
+      "copy_code": "複製禮品卡代碼",
+      "expiration_date": "到期日：{{ expires_on }}",
+      "copy_code_success": "代碼已複製",
+      "expired": "已到期"
+    }
+  },
+  "recipient": {
+    "form": {
+      "checkbox": "我要將此商品當作禮物送出",
+      "expanded": "已展開禮品卡收件人表格",
+      "collapsed": "已收合禮品卡收件人表格",
+      "email_label": "收件人電子郵件",
+      "email_label_optional_for_no_js_behavior": "收件人電子郵件（選填）",
+      "email": "電子郵件",
+      "name_label": "收件人姓名（選填）",
+      "name": "姓名",
+      "message_label": "留言（選填）",
+      "message": "訊息",
+      "max_characters": "最多 {{ max_chars }} 個字元",
+      "send_on_label": "寄送日期（選填）"
     }
   }
 }
