@@ -157,7 +157,271 @@
     },
     "cart": {
       "view": "查看購物袋",
-      "view_empty_cart": "查看購物袋"
+      "view_empty_cart": "查看購物袋",
+      "item_added": "商品已加入購物袋"
+    }
+  },
+  "newsletter": {
+    "label": "電子郵件",
+    "success": "感謝您訂閱",
+    "button_label": "訂閱"
+  },
+  "accessibility": {
+    "skip_to_text": "跳至主要內容",
+    "products": "商品",
+    "forward": "向前",
+    "back": "返回",
+    "left": "向左",
+    "right": "向右",
+    "play": "播放",
+    "open": "開啟",
+    "close": "關閉",
+    "unit_price_separator": "每",
+    "vendor": "品牌：",
+    "error": "錯誤",
+    "refresh_page": "選取選項後，整個頁面將重新載入。",
+    "link_messages": {
+      "new_window": "在新視窗開啟。",
+      "external": "開啟外部網站。"
+    },
+    "loading": "載入中…",
+    "skip_to_product_info": "跳至商品資訊",
+    "total_reviews": "則評價",
+    "star_reviews_info": "{{ rating_value }} 星，滿分 {{ rating_max }} 星",
+    "collapsible_content_title": "可展開的內容",
+    "complementary_products": "推薦搭配商品"
+  },
+  "blogs": {
+    "article": {
+      "blog": "網誌",
+      "read_more_title": "閱讀更多",
+      "comments": {
+        "one": "{{ count }} 則留言",
+        "other": "{{ count }} 則留言",
+        "many": "{{ count }} 則留言"
+      },
+      "moderated": "請注意，留言須經審核後才會公開。",
+      "comment_form_title": "留下評論",
+      "name": "姓名",
+      "email": "電子郵件",
+      "message": "留言",
+      "post": "發佈留言",
+      "back_to_blog": "返回網誌",
+      "share": "分享此文章",
+      "success": "留言已發佈，謝謝您。",
+      "success_moderated": "留言已送出，我們將於審核通過後發佈。"
+    }
+  },
+  "onboarding": {
+    "product_title": "商品標題範例",
+    "collection_title": "您的系列名稱"
+  },
+  "products": {
+    "product": {
+      "add": "加入",
+      "add_to_cart": "加入購物袋",
+      "pre_order": "預購",
+      "color": "顏色",
+      "colors": "顏色",
+      "choose_options": "選擇規格",
+      "choose_product_options": "選擇 {{ product_name }} 的規格",
+      "description": "商品說明",
+      "read_more": "閱讀更多",
+      "read_less": "收合",
+      "inventory_in_stock": "有現貨",
+      "inventory_in_stock_show_count": "尚有 {{ quantity }} 件",
+      "inventory_low_stock": "庫存不多",
+      "inventory_low_stock_show_count": "庫存不多，僅剩 {{ quantity }} 件",
+      "inventory_out_of_stock": "缺貨",
+      "inventory_out_of_stock_continue_selling": "有現貨",
+      "sku": "商品編號",
+      "on_sale": "特價",
+      "product_variants": "商品款式",
+      "media": {
+        "gallery_viewer": "商品媒體瀏覽器",
+        "load_image": "在圖庫中載入圖片 {{ index }}",
+        "load_model": "在圖庫中載入 3D 模型 {{ index }}",
+        "load_video": "在圖庫中播放影片 {{ index }}",
+        "image_available": "現在可在圖庫中查看圖片 {{ index }}",
+        "open_media": "在彈出視窗開啟媒體 {{ index }}",
+        "play_model": "開啟 3D 檢視器",
+        "play_video": "播放影片"
+      },
+      "quantity": {
+        "label": "數量：",
+        "input_label": "{{ product }} 的數量",
+        "increase": "增加 {{ product }} 的數量",
+        "decrease": "減少 {{ product }} 的數量",
+        "minimum_of": "最少 {{ quantity }} 件",
+        "maximum_of": "最多 {{ quantity }} 件",
+        "multiples_of": "每次增加 {{ quantity }} 件",
+        "in_cart_html": "購物袋內有 <span class=\"quantity-cart\">{{ quantity }}</span> 件",
+        "note": "查看數量限制"
+      },
+      "volume_pricing": {
+        "title": "大量購買優惠",
+        "note": "可享大量購買優惠",
+        "price_at_each": "每件 {{ price }}"
+      },
+      "pickup_availability": {
+        "view_store_info": "查看店舖資訊",
+        "check_other_stores": "查詢其他店舖的庫存",
+        "title": "到店取貨",
+        "pick_up_available": "可到店取貨",
+        "pick_up_unavailable": "不提供到店取貨",
+        "pick_up_available_at_html": "可於 <span>{{ location_name }}</span> 取貨",
+        "pick_up_unavailable_at_html": "<span>{{ location_name }}</span> 目前不提供取貨服務",
+        "unavailable": "無法載入取貨資訊",
+        "refresh": "重新整理"
+      },
+      "price": {
+        "from_price_html": "{{ price }} 起",
+        "regular_price": "原價",
+        "sale_price": "特價",
+        "unit_price": "單價",
+        "save": "節省"
+      },
+      "share": "分享",
+      "sold_out": "缺貨",
+      "unavailable": "暫不提供",
+      "reviews": "顧客評價",
+      "vendor": "品牌",
+      "value_unavailable": "{{ option_value }} - 暫不提供",
+      "variant_sold_out_or_unavailable": "暫不提供",
+      "video_exit_message": "{{ title }} 將在目前視窗以全螢幕播放。",
+      "view_full_details": "查看完整詳情",
+      "xr_button": "在您的空間中查看",
+      "xr_button_label": "在您的空間中查看，將於擴增實境視窗載入商品",
+      "include_taxes": "已含稅。",
+      "shipping_policy_html": "<a href=\"{{ link }}\">運費</a>於結帳時計算。"
+    },
+    "modal": {
+      "label": "商品圖庫"
+    },
+    "facets": {
+      "filter_and_operator_subtitle": "符合所有條件",
+      "apply": "套用",
+      "clear": "清除",
+      "clear_all": "全部清除",
+      "from": "最低",
+      "filter": "篩選",
+      "filter_and_sort": "篩選與排序",
+      "filter_by_label": "篩選：",
+      "filter_button": "篩選",
+      "filters_selected": {
+        "one": "已選取 {{ count }} 項",
+        "other": "已選取 {{ count }} 項",
+        "many": "已選取 {{ count }} 項"
+      },
+      "show_more": "顯示更多",
+      "show_less": "收合",
+      "filter_selected_accessibility": "{{ type }}（已選取 {{ count }} 個篩選條件）",
+      "max_price": "最高價格為 {{ price }}",
+      "product": "商品",
+      "products": "商品",
+      "reset": "重設",
+      "sort_button": "排序",
+      "sort_by_label": "排序方式：",
+      "to": "最高",
+      "clear_filter": "移除篩選條件"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "找不到頁面"
+    },
+    "home_page": {
+      "home_page": "首頁"
+    },
+    "search": {
+      "no_results": "找不到符合「{{ terms }}」的結果。請檢查拼字或改用其他關鍵字。",
+      "results_pages_with_count": {
+        "one": "{{ count }} 個頁面",
+        "other": "{{ count }} 個頁面",
+        "many": "{{ count }} 個頁面"
+      },
+      "results_suggestions_with_count": {
+        "one": "{{ count }} 項建議",
+        "other": "{{ count }} 項建議",
+        "many": "{{ count }} 項建議"
+      },
+      "results_products_with_count": {
+        "one": "{{ count }} 件商品",
+        "other": "{{ count }} 件商品",
+        "many": "{{ count }} 件商品"
+      },
+      "results_with_count": {
+        "one": "{{ count }} 項結果",
+        "other": "{{ count }} 項結果",
+        "many": "{{ count }} 項結果"
+      },
+      "results_with_count_and_term": {
+        "one": "找到 {{ count }} 項符合「{{ terms }}」的結果",
+        "other": "找到 {{ count }} 項符合「{{ terms }}」的結果",
+        "many": "找到 {{ count }} 項符合「{{ terms }}」的結果"
+      },
+      "articles": "文章",
+      "page": "頁面",
+      "products": "商品",
+      "collections": "系列",
+      "result": "結果",
+      "results": "結果",
+      "title": "搜尋結果",
+      "search_for": "搜尋「{{ terms }}」",
+      "suggestions": "建議",
+      "pages": "頁面"
+    },
+    "cart": {
+      "cart": "購物袋"
+    },
+    "contact": {
+      "form": {
+        "title": "聯絡表格",
+        "name": "姓名",
+        "email": "電子郵件",
+        "phone": "電話號碼",
+        "comment": "訊息",
+        "send": "傳送",
+        "post_success": "感謝您的來信，我們會盡快回覆。",
+        "error_heading": "請修改以下項目："
+      }
+    }
+  },
+  "localization": {
+    "country_label": "國家／地區",
+    "language_label": "語言",
+    "update_language": "更新語言",
+    "update_country": "更新國家／地區"
+  },
+  "customer": {
+    "account": {
+      "title": "帳戶",
+      "details": "帳戶資料",
+      "view_addresses": "查看地址",
+      "return": "返回帳戶首頁"
+    },
+    "account_fallback": "帳戶",
+    "activate_account": {
+      "title": "啟用帳戶",
+      "subtext": "請設定密碼以啟用帳戶。",
+      "password": "密碼",
+      "password_confirm": "確認密碼",
+      "submit": "啟用帳戶",
+      "cancel": "拒絕邀請"
+    },
+    "addresses": {
+      "title": "地址",
+      "default": "預設",
+      "add_new": "新增地址",
+      "edit_address": "編輯地址",
+      "first_name": "名字",
+      "last_name": "姓氏",
+      "company": "公司",
+      "address1": "地址第 1 行",
+      "address2": "地址第 2 行",
+      "city": "城市",
+      "country": "國家／地區",
+      "province": "省份"
     }
   }
 }
