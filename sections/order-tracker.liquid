@@ -82,6 +82,18 @@
     opacity: 0.6;
   }
 
+  /* Keep localized form controls clear of the floating offer tab. */
+  @media screen and (max-width: 480px) {
+    .order-tracker-{{ section.id }} [data-order-tracker-root] main:not(:lang(en)) .bt-query-card {
+      padding-inline: 38px !important;
+    }
+
+    .order-tracker-{{ section.id }} [data-order-tracker-root] main:not(:lang(en)) [role="tab"] {
+      font-size: clamp(12px, 3.6vw, 15px) !important;
+      hyphens: auto;
+    }
+  }
+
   @media screen and (min-width: 750px) {
     .order-tracker-{{ section.id }} {
       padding-top: {{ section.settings.padding_top }}px;
@@ -145,6 +157,137 @@
     var timer = 0;
     var watch = null;
 
+    // Only this page's copy of the widget uses the storefront language.
+    var locale = ({{ request.locale.iso_code | json }} || 'en').toLowerCase().split('-')[0];
+    var labels = {
+      fr: {
+        tracking: 'Numéro de suivi', order: 'Numéro de commande', email: 'Adresse e-mail', submit: 'Suivre ma commande',
+        method: 'Mode de suivi', progress: 'Suivi de la livraison', states: ['terminé', 'en cours', 'à venir'],
+        missing: 'Saisissez votre numéro de suivi.', both: 'Saisissez votre numéro de commande et votre adresse e-mail.',
+        notFound: 'Commande introuvable.'
+      },
+      it: {
+        tracking: 'Codice di tracciamento', order: 'Numero ordine', email: 'Indirizzo e-mail', submit: 'Traccia il tuo ordine',
+        method: 'Metodo di ricerca', progress: 'Stato della spedizione', states: ['completato', 'in corso', 'in arrivo'],
+        missing: 'Inserisci il codice di tracciamento.', both: 'Inserisci il numero dell’ordine e il tuo indirizzo e-mail.',
+        notFound: 'Ordine non trovato.'
+      },
+      de: {
+        tracking: 'Sendungsnummer', order: 'Bestellnummer', email: 'E-Mail-Adresse', submit: 'Bestellung verfolgen',
+        method: 'Suchmethode', progress: 'Lieferfortschritt', states: ['abgeschlossen', 'aktuell', 'ausstehend'],
+        missing: 'Bitte gib deine Sendungsnummer ein.', both: 'Bitte gib deine Bestellnummer und deine E-Mail-Adresse ein.',
+        notFound: 'Bestellung nicht gefunden.'
+      },
+      es: {
+        tracking: 'Número de seguimiento', order: 'Número de pedido', email: 'Correo electrónico', submit: 'Seguir mi pedido',
+        method: 'Método de seguimiento', progress: 'Estado del envío', states: ['completado', 'actual', 'pendiente'],
+        missing: 'Introduce tu número de seguimiento.', both: 'Introduce tu número de pedido y tu correo electrónico.',
+        notFound: 'No se ha encontrado el pedido.'
+      },
+      ru: {
+        tracking: 'Трек-номер', order: 'Номер заказа', email: 'Электронная почта', submit: 'Отследить заказ',
+        method: 'Способ отслеживания', progress: 'Статус доставки', states: ['завершено', 'текущий этап', 'предстоит'],
+        missing: 'Введите трек-номер.', both: 'Введите номер заказа и адрес электронной почты.',
+        notFound: 'Заказ не найден.'
+      },
+      th: {
+        tracking: 'เลขพัสดุ', order: 'หมายเลขคำสั่งซื้อ', email: 'อีเมล', submit: 'ติดตามคำสั่งซื้อ',
+        method: 'วิธีติดตาม', progress: 'สถานะการจัดส่ง', states: ['เสร็จสิ้น', 'ขั้นตอนปัจจุบัน', 'ขั้นตอนถัดไป'],
+        missing: 'กรุณากรอกเลขพัสดุ', both: 'กรุณากรอกหมายเลขคำสั่งซื้อและอีเมล',
+        notFound: 'ไม่พบคำสั่งซื้อ'
+      }
+    }[locale];
+
+    function setInitialLanguage() {
+      // BestTrack reads lang at startup. Do not override subsequent menu choices.
+      if (!labels && locale !== 'en') return;
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', locale === 'ru' ? 'EN' : locale.toUpperCase());
+        window.history.replaceState(window.history.state, '', url.href);
+      } catch (error) { /* Fall back to the widget's own language selection. */ }
+    }
+
+    function localQueryConfig(raw) {
+      if (!labels) return raw;
+      try {
+        var data = JSON.parse(raw);
+        var blocks = (data.document || data).blocks;
+        blocks.forEach(function (block) {
+          if (block.type !== 'besttrack.ready-to-go.query' || !block.props) return;
+          Object.assign(block.props, {
+            trackingTabLabel: labels.tracking, defaultTrackingNumber: labels.tracking,
+            orderTabLabel: labels.order, defaultOrderNumber: labels.order,
+            emailPlaceholder: labels.email, submitLabel: labels.submit
+          });
+        });
+        return JSON.stringify(data);
+      } catch (error) { return raw; }
+    }
+
+    // Russian is not a BestTrack event language. Only translate known UI strings;
+    // never rewrite shipment events, identifiers, carrier names or product data.
+    var russian = {
+      'Ordered': 'Заказ оформлен', 'Order Ready': 'Готов к отправке', 'In Transit': 'В пути',
+      'Out for Delivery': 'Передан курьеру', 'Delivered': 'Доставлен',
+      'Shipping Details': 'Детали доставки', 'Package Contents': 'Содержимое посылки',
+      'Carrier': 'Перевозчик', 'Shipping events': 'История доставки', 'Shipment progress': 'Статус доставки',
+      'Translate updates': 'Перевести события', 'Translate': 'Перевести', 'Searching...': 'Поиск…',
+      'Est. Delivery': 'Ожидаемая доставка',
+      'Estimated time may update as tracking progresses.': 'Срок доставки может измениться.',
+      'Shipment progress is temporarily unavailable.': 'Статус доставки временно недоступен.',
+      'Delivery details are temporarily unavailable.': 'Детали доставки временно недоступны.',
+      'Shipping events will appear when the carrier publishes them.': 'История доставки появится после обновления данных перевозчиком.',
+      'Package contents are not available for this shipment.': 'Нет данных о содержимом посылки.'
+    };
+
+    function translateNode(node, dictionary) {
+      if (!node || node.nodeType !== 3) return;
+      var key = node.nodeValue.trim();
+      if (Object.prototype.hasOwnProperty.call(dictionary, key) && dictionary[key] !== key) {
+        node.nodeValue = node.nodeValue.replace(key, dictionary[key]);
+      }
+    }
+
+    function localizeWidget() {
+      if (!labels) return;
+      var main = root.querySelector('main');
+      if (main && main.lang !== locale) main.lang = locale;
+      var copy = {
+        'Ready-to-go tracking query': labels.submit, 'Tracking method': labels.method,
+        'Tracking number': labels.tracking, 'Order number': labels.order, 'Email': labels.email,
+        'Please enter your tracking number': labels.missing,
+        'Please enter your order number and email address': labels.both,
+        'Order not found': labels.notFound, 'Can not find order': labels.notFound,
+        'Delivery progress': labels.progress
+      };
+      root.querySelectorAll('form label, [role="alert"], section[role="status"] > p').forEach(function (el) {
+        translateNode(el.firstChild, copy);
+      });
+      var useRussian = locale === 'ru' && new URLSearchParams(window.location.search).get('lang') === 'EN';
+      if (useRussian) {
+        Object.assign(copy, russian);
+        root.querySelectorAll('.bt-progress-result > h2, .bt-progress__label, .bt-delivery-columns h3, ' +
+          '.bt-translate-updates__full, .bt-translate-updates__short, .bt-edd-card > p, [role="status"] p, ' +
+          '.bt-progress-content > p, .bt-delivery-columns > div:first-child > p, .bt-delivery-columns h3 + p').forEach(function (el) {
+          translateNode(el.firstChild, russian);
+        });
+        var identity = root.querySelector('.bt-progress-identity__label > p');
+        if (identity) translateNode(identity.firstChild, { Tracking: labels.tracking, Order: labels.order });
+      }
+      root.querySelectorAll('.bt-query-card, section[aria-label], [role="tablist"], form input, .bt-progress, .bt-progress__icon, ' +
+        '.bt-progress-identity__menu [aria-label], .bt-edd-card, .bt-delivery-columns > div:first-child > [aria-label], [role="status"][aria-label]').forEach(function (el) {
+        var name = el.getAttribute('aria-label');
+        if (!name) return;
+        if (Object.prototype.hasOwnProperty.call(copy, name)) el.setAttribute('aria-label', copy[name]);
+        if (!el.classList.contains('bt-progress__icon')) return;
+        var step = name.match(/^(.+) (complete|current|upcoming)$/);
+        if (!step) return;
+        var title = useRussian && russian[step[1]] || step[1];
+        el.setAttribute('aria-label', title + ' — ' + labels.states[['complete', 'current', 'upcoming'].indexOf(step[2])]);
+      });
+    }
+
     function hideLoader() {
       if (!loader || loader.hidden || loader.classList.contains('is-hiding')) return;
       loader.classList.add('is-hiding');
@@ -198,7 +341,7 @@
       var el = document.createElement('script');
       el.type = 'application/json';
       el.id = id;
-      el.textContent = node.textContent;
+      el.textContent = id === 'besttrack-published-document' ? localQueryConfig(node.textContent) : node.textContent;
       document.body.appendChild(el);
       return true;
     }
@@ -233,11 +376,12 @@
     }
 
     watch = new MutationObserver(function () {
+      localizeWidget();
       hideCredit();
       hideAppRecommendations();
       if (!settled && isMounted()) markReady();
     });
-    watch.observe(root, { childList: true, subtree: true });
+    watch.observe(root, { childList: true, subtree: true, characterData: !!labels });
     if (isMounted()) markReady();
 
     timer = window.setTimeout(showFallback, 12000);
@@ -251,6 +395,7 @@
         var doc = new DOMParser().parseFromString(html, 'text/html');
         var ready = copyConfig(doc, 'besttrack-published-document') && copyConfig(doc, 'besttrack-page-bootstrap');
         if (!ready) throw new Error('unavailable');
+        setInitialLanguage();
         var script = document.createElement('script');
         script.src = 'https://platform.bestrack.com/storefront/tracking-page.js';
         script.onerror = showFallback;
