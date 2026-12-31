@@ -1,0 +1,122 @@
+{%- comment -%}PSN display copy only. Keep original option names for form/variant logic. Unmatched and editor-translated strings pass through.{%- endcomment -%}
+{%- liquid
+  assign code = request.locale.iso_code | downcase
+  assign codes = 'fr|de|it|ja|ko|zh-tw|ru|es|th|vi|ms|ar|zh-cn' | split: '|'
+  assign label = text
+  if codes contains code
+    case code
+      when 'fr'
+        assign pos = 0
+      when 'de'
+        assign pos = 1
+      when 'it'
+        assign pos = 2
+      when 'ja'
+        assign pos = 3
+      when 'ko'
+        assign pos = 4
+      when 'zh-tw'
+        assign pos = 5
+      when 'ru'
+        assign pos = 6
+      when 'es'
+        assign pos = 7
+      when 'th'
+        assign pos = 8
+      when 'vi'
+        assign pos = 9
+      when 'ms'
+        assign pos = 10
+      when 'ar'
+        assign pos = 11
+      when 'zh-cn'
+        assign pos = 12
+    endcase
+    case text
+      when "Color"
+        assign words = 'Couleur|Farbe|Colore|カラー|색상|顏色|Цвет|Color|สี|Màu sắc|Warna|اللون|颜色' | split: '|'
+      when "Product"
+        assign words = 'Produit|Produkt|Prodotto|商品|상품|商品|Товар|Producto|สินค้า|Sản phẩm|Produk|المنتج|商品' | split: '|'
+      when "Gender"
+        assign words = 'Genre|Geschlecht|Genere|対象|성별|性別|Пол|Género|เพศ|Giới tính|Jantina|الفئة|性别' | split: '|'
+      when "Men's"
+        assign words = 'Homme|Herren|Uomo|メンズ|남성용|男款|Мужские|Hombre|ผู้ชาย|Nam|Lelaki|رجالي|男款' | split: '|'
+      when "Women's"
+        assign words = 'Femme|Damen|Donna|ウィメンズ|여성용|女款|Женские|Mujer|ผู้หญิง|Nữ|Wanita|نسائي|女款' | split: '|'
+      when "Switch to @"
+        assign words = 'Passer à la gamme @|Zu @ wechseln|Passa a @|@に切り替える|@ 전환|切換至@|Перейти к разделу «@»|Cambiar a @|เปลี่ยนเป็น @|Chuyển sang @|Tukar kepada @|التبديل إلى @|切换至@' | split: '|'
+      when "Order Details"
+        assign words = 'Détails de la commande|Bestelldetails|Dettagli ordine|注文の詳細|주문 상세 정보|訂單詳情|Детали заказа|Detalles del pedido|รายละเอียดคำสั่งซื้อ|Chi tiết đơn hàng|Butiran pesanan|تفاصيل الطلب|订单详情' | split: '|'
+      when "Loading order tracker..."
+        assign words = 'Chargement du suivi…|Sendungsverfolgung wird geladen…|Caricamento del tracciamento…|配送状況を読み込んでいます…|배송 정보 불러오는 중…|正在載入訂單追蹤資訊…|Загружаем данные о доставке…|Cargando el seguimiento…|กำลังโหลดข้อมูลติดตามพัสดุ…|Đang tải thông tin theo dõi…|Memuatkan penjejakan…|جارٍ تحميل التتبّع…|正在加载订单追踪信息…' | split: '|'
+      when "CONTINUE SHOPPING"
+        assign words = 'Continuer mes achats|Weiter einkaufen|Continua lo shopping|買い物を続ける|쇼핑 계속하기|繼續購物|Продолжить покупки|Seguir comprando|เลือกซื้อต่อ|Tiếp tục mua sắm|Teruskan membeli-belah|متابعة التسوّق|继续购物' | split: '|'
+      when "You’ve unlocked complimentary shipping"
+        assign words = 'Vous bénéficiez de la livraison offerte|Ihr Versand ist kostenlos|Hai ottenuto la spedizione gratuita|送料無料が適用されました|무료 배송이 적용되었습니다|已享免運費優惠|Вам доступна бесплатная доставка|Ya tienes envío gratis|คุณได้รับสิทธิ์จัดส่งฟรีแล้ว|Bạn đã được miễn phí vận chuyển|Anda layak mendapat penghantaran percuma|طلبكِ مؤهل للشحن المجاني|已享免运费优惠' | split: '|'
+      when "Add @ more for complimentary shipping"
+        assign words = 'Plus que @ pour bénéficier de la livraison offerte|Noch @ bis zum kostenlosen Versand|Aggiungi altri @ per la spedizione gratuita|あと@で送料無料|@ 더 구매하면 무료 배송|再消費 @ 即享免運費|До бесплатной доставки осталось @|Añade @ más para conseguir envío gratis|ซื้อเพิ่มอีก @ เพื่อรับสิทธิ์จัดส่งฟรี|Mua thêm @ để được miễn phí vận chuyển|Tambah @ lagi untuk penghantaran percuma|أضيفي @ للحصول على شحن مجاني|再消费 @ 即享免运费' | split: '|'
+      when "US / UK / EU & garment measurements."
+        assign words = 'Tailles US, UK, EU et mesures du vêtement.|US-, UK- und EU-Größen sowie Kleidungsmaße.|Taglie US, UK, EU e misure del capo.|US・UK・EUサイズと製品寸法|미국·영국·유럽 사이즈 및 제품 실측|美／英／歐碼與成衣尺寸|Размеры США, Великобритании, ЕС и мерки изделия.|Tallas de EE. UU., Reino Unido y UE y medidas de la prenda.|ไซซ์สหรัฐฯ อังกฤษ ยุโรป และขนาดเสื้อผ้า|Cỡ Mỹ, Anh, EU và số đo trang phục.|Saiz AS, UK, EU dan ukuran pakaian.|مقاسات أمريكية وبريطانية وأوروبية وقياسات القطعة.|美／英／欧码与成衣尺寸' | split: '|'
+      when "FIND MY SIZE"
+        assign words = 'Trouver ma taille|Meine Größe finden|Trova la mia taglia|サイズを選ぶ|내 사이즈 찾기|尋找我的尺寸|Подобрать размер|Encontrar mi talla|ค้นหาไซซ์ของฉัน|Tìm cỡ của tôi|Cari saiz saya|اعثري على مقاسكِ|寻找我的尺码' | split: '|'
+      when "Quick fit recommendation tool."
+        assign words = 'Une taille conseillée en quelques instants.|Schnelle Größenempfehlung.|Un consiglio rapido sulla taglia.|ぴったりのサイズをすぐにご提案|간편한 사이즈 추천|快速推薦合適尺寸|Быстрая рекомендация размера.|Recomendación rápida de talla.|เครื่องมือแนะนำไซซ์อย่างรวดเร็ว|Gợi ý cỡ nhanh.|Cadangan saiz pantas.|أداة سريعة لاقتراح المقاس.|快速推荐合适尺码' | split: '|'
+      when "Unsure about sizing? Contact us for fit advice."
+        assign words = 'Un doute sur la taille ? Contactez-nous.|Unsicher bei der Größe? Wir beraten Sie gerne.|Dubbi sulla taglia? Contattaci per un consiglio.|サイズ選びに迷ったらご相談ください。|사이즈가 고민되시나요? 상담을 요청하세요.|不確定尺寸？請聯絡我們尋求建議。|Сомневаетесь в размере? Обратитесь к нам за советом.|¿Dudas con la talla? Pídenos consejo.|ไม่แน่ใจเรื่องไซซ์ใช่ไหม ติดต่อเราเพื่อขอคำแนะนำ|Chưa chắc về cỡ? Liên hệ để được tư vấn.|Tidak pasti saiz? Hubungi kami untuk nasihat.|غير متأكدة من المقاس؟ تواصلي معنا للمساعدة.|不确定尺码？请联系我们寻求建议。' | split: '|'
+      when "INTERNATIONAL SIZE CONVERSION"
+        assign words = 'Correspondance internationale des tailles|Internationale Größenübersicht|Conversione internazionale delle taglie|海外サイズ換算表|국가별 사이즈 비교표|國際尺寸對照表|Международная таблица размеров|Equivalencias internacionales|ตารางเทียบไซซ์สากล|Quy đổi cỡ quốc tế|Penukaran saiz antarabangsa|تحويل المقاسات الدولية|国际尺码对照表' | split: '|'
+      when "PSN SIZE"
+        assign words = 'Taille PSN|PSN-Größe|Taglia PSN|PSNサイズ|PSN 사이즈|PSN 尺寸|Размер PSN|Talla PSN|ไซซ์ PSN|Cỡ PSN|Saiz PSN|مقاس PSN|PSN 尺码' | split: '|'
+      when "Still unsure?"
+        assign words = 'Encore un doute ?|Noch unsicher?|Hai ancora dubbi?|まだ迷っていますか？|아직 고민되시나요?|仍不確定嗎？|Ещё сомневаетесь?|¿Aún tienes dudas?|ยังไม่แน่ใจใช่ไหม|Bạn vẫn chưa chắc?|Masih ragu-ragu?|هل ما زلتِ متردّدة؟|还不确定吗？' | split: '|'
+      when "Measurement units"
+        assign words = 'Unités de mesure|Maßeinheiten|Unità di misura|測定単位|측정 단위|量度單位|Единицы измерения|Unidades de medida|หน่วยวัด|Đơn vị đo|Unit ukuran|وحدات القياس|测量单位' | split: '|'
+      when "GARMENT MEASUREMENTS"
+        assign words = 'Mesures du vêtement|Kleidungsmaße|Misure del capo|製品寸法|제품 실측|成衣尺寸|Мерки изделия|Medidas de la prenda|ขนาดเสื้อผ้า|Số đo trang phục|Ukuran pakaian|قياسات القطعة|成衣尺寸' | split: '|'
+      when "HEIGHT & WEIGHT GUIDE"
+        assign words = 'Guide selon la stature et le poids|Größen nach Körpergröße und Gewicht|Guida per altezza e peso|身長・体重別サイズ表|키와 체중별 사이즈 안내|身高與體重對照表|Подбор по росту и весу|Guía de estatura y peso|ตารางส่วนสูงและน้ำหนัก|Hướng dẫn theo chiều cao và cân nặng|Panduan ketinggian dan berat|دليل الطول والوزن|身高与体重对照表' | split: '|'
+      when "Flat-laid garment measurements. Manual measurements may vary by 1–3 cm (0.5–1 in)."
+        assign words = 'Vêtement mesuré à plat. Les mesures manuelles peuvent varier de 1 à 3 cm (0,5 à 1 po).|Flach liegend von Hand gemessen. Abweichungen von 1–3 cm (0,5–1 Zoll) sind möglich.|Capo misurato in piano. Le misure manuali possono variare di 1–3 cm (0,5–1 pollice).|製品を平置きで採寸しています。手作業のため1〜3 cm（0.5〜1インチ）の誤差が生じる場合があります。|옷을 평평하게 놓고 잰 치수입니다. 손으로 측정해 1~3cm(0.5~1인치) 오차가 있을 수 있습니다.|成衣平放量度。手工量度可能有 1–3 公分（0.5–1 英吋）誤差。|Изделие измерено в разложенном виде. При ручном измерении возможна погрешность 1–3 см (0,5–1 дюйм).|Medidas en plano. La medición manual puede variar 1–3 cm (0,5–1 pulg.).|วัดเสื้อผ้าเมื่อวางราบ การวัดด้วยมืออาจคลาดเคลื่อน 1–3 ซม. (0.5–1 นิ้ว)|Đo khi trải phẳng. Đo thủ công có thể lệch 1–3 cm (0,5–1 inch).|Diukur rata dengan tangan. Perbezaan mungkin 1–3 cm (0.5–1 inci).|تُقاس القطعة مفرودة. قد تختلف القياسات اليدوية بمقدار 1–3 سم (0.5–1 بوصة).|成衣平放测量。手工测量可能有 1–3 厘米（0.5–1 英寸）误差。' | split: '|'
+      when "Sleeve (cm)"
+        assign words = 'Manche (cm)|Ärmellänge (cm)|Manica (cm)|袖丈 (cm)|소매 길이 (cm)|袖長 (cm)|Рукав (cm)|Manga (cm)|ความยาวแขน (ซม.)|Dài tay (cm)|Lengan (cm)|طول الكم (سم)|袖长 (cm)' | split: '|'
+      when "Shoulder (cm)"
+        assign words = 'Carrure (cm)|Schulterbreite (cm)|Spalle (cm)|肩幅 (cm)|어깨너비 (cm)|肩寬 (cm)|Ширина плеч (cm)|Hombros (cm)|ความกว้างไหล่ (ซม.)|Rộng vai (cm)|Bahu (cm)|عرض الكتفين (سم)|肩宽 (cm)' | split: '|'
+      when "Loading size recommendations…"
+        assign words = 'Calcul de votre taille…|Größenempfehlung wird geladen…|Calcolo della taglia…|おすすめサイズを読み込んでいます…|추천 사이즈 불러오는 중…|正在載入尺寸建議…|Подбираем размер…|Cargando recomendaciones…|กำลังโหลดคำแนะนำไซซ์…|Đang tải gợi ý cỡ…|Memuatkan cadangan saiz…|جارٍ تحميل المقاسات المقترحة…|正在加载尺码建议…' | split: '|'
+      when "Size guide diagram"
+        assign words = 'Schéma des mesures|Maßskizze|Schema delle misure|採寸図|사이즈 측정 그림|尺寸量度示意圖|Схема измерений|Diagrama de medidas|ภาพแสดงวิธีวัดขนาด|Sơ đồ đo cỡ|Rajah ukuran|رسم توضيحي للقياسات|尺码测量示意图' | split: '|'
+      when "Size Guide"
+        assign words = 'Guide des tailles|Größentabelle|Guida alle taglie|サイズガイド|사이즈 가이드|尺寸指南|Таблица размеров|Guía de tallas|ตารางไซซ์|Hướng dẫn chọn cỡ|Panduan saiz|دليل المقاسات|尺码指南' | split: '|'
+      when "Size"
+        assign words = 'Taille|Größe|Taglia|サイズ|사이즈|尺寸|Размер|Talla|ไซซ์|Kích cỡ|Saiz|المقاس|尺码' | split: '|'
+      when "Hips (cm)"
+        assign words = 'Tour de hanches (cm)|Hüftumfang (cm)|Fianchi (cm)|ヒップ (cm)|엉덩이둘레 (cm)|臀圍 (cm)|Обхват бёдер (cm)|Cadera (cm)|รอบสะโพก (ซม.)|Vòng hông (cm)|Pinggul (cm)|محيط الورك (سم)|臀围 (cm)' | split: '|'
+      when "Waist (cm)"
+        assign words = 'Tour de taille (cm)|Taillenumfang (cm)|Vita (cm)|ウエスト (cm)|허리둘레 (cm)|腰圍 (cm)|Обхват талии (cm)|Cintura (cm)|รอบเอว (ซม.)|Vòng eo (cm)|Pinggang (cm)|محيط الخصر (سم)|腰围 (cm)' | split: '|'
+      when "Bust (cm)"
+        assign words = 'Tour de poitrine (cm)|Brustumfang (cm)|Busto (cm)|バスト (cm)|가슴둘레 (cm)|胸圍 (cm)|Обхват груди (cm)|Pecho (cm)|รอบอก (ซม.)|Vòng ngực (cm)|Dada (cm)|محيط الصدر (سم)|胸围 (cm)' | split: '|'
+      when "Thigh (cm)"
+        assign words = 'Tour de cuisse (cm)|Oberschenkelumfang (cm)|Coscia (cm)|太もも周り (cm)|허벅지둘레 (cm)|大腿圍 (cm)|Обхват бедра (cm)|Muslo (cm)|รอบต้นขา (ซม.)|Vòng đùi (cm)|Paha (cm)|محيط الفخذ (سم)|大腿围 (cm)' | split: '|'
+      when "Length (cm)"
+        assign words = 'Longueur (cm)|Länge (cm)|Lunghezza (cm)|丈 (cm)|총장 (cm)|長度 (cm)|Длина (cm)|Largo (cm)|ความยาว (ซม.)|Chiều dài (cm)|Panjang (cm)|الطول (سم)|长度 (cm)' | split: '|'
+      when "Height (cm)"
+        assign words = 'Stature (cm)|Körpergröße (cm)|Altezza (cm)|身長 (cm)|키 (cm)|身高 (cm)|Рост (cm)|Estatura (cm)|ส่วนสูง (ซม.)|Chiều cao (cm)|Ketinggian (cm)|طول الجسم (سم)|身高 (cm)' | split: '|'
+      when "Weight (kg)"
+        assign words = 'Poids (kg)|Gewicht (kg)|Peso (kg)|体重 (kg)|체중 (kg)|體重 (kg)|Вес (kg)|Peso (kg)|น้ำหนัก (กก.)|Cân nặng (kg)|Berat (kg)|الوزن (كغ)|体重 (kg)' | split: '|'
+      when "SIZE GUIDE"
+        assign words = 'Guide des tailles|Größentabelle|Guida alle taglie|サイズガイド|사이즈 가이드|尺寸指南|Таблица размеров|Guía de tallas|ตารางไซซ์|Hướng dẫn chọn cỡ|Panduan saiz|دليل المقاسات|尺码指南' | split: '|'
+      when "Colour"
+        assign words = 'Couleur|Farbe|Colore|カラー|색상|顏色|Цвет|Color|สี|Màu sắc|Warna|اللون|颜色' | split: '|'
+      when "Find my size →"
+        assign words = 'Trouver ma taille →|Meine Größe finden →|Trova la mia taglia →|サイズを選ぶ →|내 사이즈 찾기 →|尋找我的尺寸 →|Подобрать размер →|Encontrar mi talla →|ค้นหาไซซ์ของฉัน →|Tìm cỡ của tôi →|Cari saiz saya →|اعثري على مقاسكِ ←|寻找我的尺码 →' | split: '|'
+      when "Bust* (cm)"
+        assign words = 'Tour de poitrine* (cm)|Brustumfang* (cm)|Busto* (cm)|バスト* (cm)|가슴둘레* (cm)|胸圍* (cm)|Обхват груди* (cm)|Pecho* (cm)|รอบอก* (ซม.)|Vòng ngực* (cm)|Dada* (cm)|محيط الصدر* (سم)|胸围* (cm)' | split: '|'
+      when "*Adjustable bust range (min–max). Flat-laid garment measurements; manual measurements may vary by 1–3 cm (0.5–1 in)."
+        assign words = '*Tour de poitrine réglable (min.–max.). Vêtement mesuré à plat. Les mesures manuelles peuvent varier de 1 à 3 cm (0,5 à 1 po).|*Verstellbarer Brustumfang (Min.–Max.). Flach liegend von Hand gemessen. Abweichungen von 1–3 cm (0,5–1 Zoll) sind möglich.|*Busto regolabile (min–max). Capo misurato in piano. Le misure manuali possono variare di 1–3 cm (0,5–1 pollice).|*バストの調節範囲（最小〜最大）。 製品を平置きで採寸しています。手作業のため1〜3 cm（0.5〜1インチ）の誤差が生じる場合があります。|*가슴둘레 조절 범위(최소~최대). 옷을 평평하게 놓고 잰 치수입니다. 손으로 측정해 1~3cm(0.5~1인치) 오차가 있을 수 있습니다.|*胸圍可調節範圍（最小至最大）。 成衣平放量度。手工量度可能有 1–3 公分（0.5–1 英吋）誤差。|*Регулируемый обхват груди (мин.–макс.). Изделие измерено в разложенном виде. При ручном измерении возможна погрешность 1–3 см (0,5–1 дюйм).|*Contorno de pecho ajustable (mín.–máx.). Medidas en plano. La medición manual puede variar 1–3 cm (0,5–1 pulg.).|*ช่วงรอบอกปรับได้ (ต่ำสุด–สูงสุด) วัดเสื้อผ้าเมื่อวางราบ การวัดด้วยมืออาจคลาดเคลื่อน 1–3 ซม. (0.5–1 นิ้ว)|*Vòng ngực điều chỉnh (nhỏ nhất–lớn nhất). Đo khi trải phẳng. Đo thủ công có thể lệch 1–3 cm (0,5–1 inch).|*Julat dada boleh laras (min.–maks.). Diukur rata dengan tangan. Perbezaan mungkin 1–3 cm (0.5–1 inci).|*نطاق الصدر القابل للضبط (الأدنى–الأقصى). تُقاس القطعة مفرودة. قد تختلف القياسات اليدوية بمقدار 1–3 سم (0.5–1 بوصة).|*胸围可调节范围（最小至最大）。 成衣平放测量。手工测量可能有 1–3 厘米（0.5–1 英寸）误差。' | split: '|'
+      when "Unsure about sizing? Contact us for fit advice"
+        assign words = 'Un doute sur la taille ? Contactez-nous.|Unsicher bei der Größe? Wir beraten Sie gerne.|Dubbi sulla taglia? Contattaci per un consiglio.|サイズ選びに迷ったらご相談ください。|사이즈가 고민되시나요? 상담을 요청하세요.|不確定尺寸？請聯絡我們尋求建議。|Сомневаетесь в размере? Обратитесь к нам за советом.|¿Dudas con la talla? Pídenos consejo.|ไม่แน่ใจเรื่องไซซ์ใช่ไหม ติดต่อเราเพื่อขอคำแนะนำ|Chưa chắc về cỡ? Liên hệ để được tư vấn.|Tidak pasti saiz? Hubungi kami untuk nasihat.|غير متأكدة من المقاس؟ تواصلي معنا للمساعدة.|不确定尺码？请联系我们寻求建议。' | split: '|'
+    endcase
+    assign label = words[pos] | default: text
+  endif
+  echo label | escape
+-%}
