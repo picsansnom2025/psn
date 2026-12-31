@@ -63,7 +63,7 @@
 
 {%- if block.settings.picker_type == 'button' or block.settings.picker_type == 'minimal' -%}
     <fieldset class="js product-form__input product-form__input--pill{% if is_color_option %} product-form__input--color-option{% endif %}{% if hide_single_color %} visually-hidden{% endif %}">
-      <legend class="form__label{% if labels == false %} visually-hidden{% endif %}">{{ option.name }}{% if visual_variants contains option.name and swatch_state == true and swatch_label_position == 'inline' %}:{% elsif block.settings.show_puncuation %}:{% endif %}
+      <legend class="form__label{% if labels == false %} visually-hidden{% endif %}">{% render 'psn-copy', text: option.name %}{% if visual_variants contains option.name and swatch_state == true and swatch_label_position == 'inline' %}:{% elsif block.settings.show_puncuation %}:{% endif %}
         {% if thumbnail_variants contains option.name and show_variant_images and swatch_label_position == 'inline' %}
           <span class="caption product-color-swatch-label">{{ option.selected_value }}</span>
         {% endif %}
@@ -116,7 +116,7 @@
       <div class="radio-options-drawer ro-display-type--{{ optionsdisplaytype }}">
         {% if optionsdisplaytype == 'drawer' %}
         <div class="rod--drawer-header">
-          <div class="rod--drawer-title dialog-title drawer__title">{{  option.name }}</div>
+          <div class="rod--drawer-title dialog-title drawer__title">{% render 'psn-copy', text: option.name %}</div>
           <button class="rod--drawer-close" aria-label="{{ 'accessibility.close' | t }}">{% render 'icon-close' %}</button>
         </div>
         {% endif %}
@@ -160,7 +160,7 @@
 {%- if block.settings.picker_type == 'dropdown' -%}
     <div class="product-form__input product-form__input--dropdown{% if is_color_option %} product-form__input--color-option{% endif %}{% if hide_single_color %} visually-hidden{% endif %}">
       <label class="form__label{% if labels == false %} visually-hidden{% endif %}" for="Option-{{ section.id }}-{{ forloop.index0 }}">
-        {{ option.name }}{% if block.settings.show_puncuation %}:{% endif %}
+        {% render 'psn-copy', text: option.name %}{% if block.settings.show_puncuation %}:{% endif %}
         {% liquid
           assign size_guide_rows = section.blocks | where: 'type', 'size_guide_measure'
           assign size_guide_fit_rows = section.blocks | where: 'type', 'size_guide_fit'
@@ -190,6 +190,7 @@
         <select
           id="Option-{{ section.id }}-{{ forloop.index0 }}"
           class="select__select"
+          data-psn-option="{{ option.name | escape }}"
           name="options[{{ option.name | escape }}]"
           form="{{ product_form_id }}"
         >

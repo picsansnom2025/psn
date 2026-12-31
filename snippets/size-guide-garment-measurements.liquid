@@ -50,16 +50,16 @@
   {{- garment_chart -}}
 {%- elsif garment_chart == 'courchevel' or garment_chart == 'aspen' -%}
   <div class="size-guide-modal__garment">
-    <p class="size-guide-modal__garment-heading">{{ garment_heading | escape }}</p>
+    <p class="size-guide-modal__garment-heading">{% render 'psn-copy', text: garment_heading %}</p>
     <div class="size-guide-modal__measurements size-guide-modal__measurements--garment size-guide-modal__measurements--garment-5" data-size-guide-chart="garment">
       <table>
         <thead>
           <tr>
-            <th>Size</th>
-            <th data-sg-unit="label-cm" data-metric="Bust (cm)">Bust (cm)</th>
-            <th data-sg-unit="label-cm" data-metric="Sleeve (cm)">Sleeve (cm)</th>
-            <th data-sg-unit="label-cm" data-metric="Length (cm)">Length (cm)</th>
-            <th data-sg-unit="label-cm" data-metric="Shoulder (cm)">Shoulder (cm)</th>
+            <th>{% render 'psn-copy', text: "Size" %}</th>
+            <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: "Bust (cm)" %}">{% render 'psn-copy', text: "Bust (cm)" %}</th>
+            <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: "Sleeve (cm)" %}">{% render 'psn-copy', text: "Sleeve (cm)" %}</th>
+            <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: "Length (cm)" %}">{% render 'psn-copy', text: "Length (cm)" %}</th>
+            <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: "Shoulder (cm)" %}">{% render 'psn-copy', text: "Shoulder (cm)" %}</th>
           </tr>
         </thead>
         <tbody>
@@ -125,21 +125,21 @@
         </tbody>
       </table>
     </div>
-    <p class="size-guide-modal__garment-note">{{ garment_note_jacket | escape }}</p>
+    <p class="size-guide-modal__garment-note">{% render 'psn-copy', text: garment_note_jacket %}</p>
   </div>
 {%- elsif garment_chart == 'jumpsuit' -%}
   <div class="size-guide-modal__garment">
-    <p class="size-guide-modal__garment-heading">{{ garment_heading | escape }}</p>
+    <p class="size-guide-modal__garment-heading">{% render 'psn-copy', text: garment_heading %}</p>
     <div class="size-guide-modal__measurements size-guide-modal__measurements--garment size-guide-modal__measurements--garment-6" data-size-guide-chart="garment">
       <table>
         <thead>
           <tr>
-            <th>Size</th>
-            <th data-sg-unit="label-cm" data-metric="Hips (cm)">Hips (cm)</th>
-            <th data-sg-unit="label-cm" data-metric="Waist (cm)">Waist (cm)</th>
-            <th data-sg-unit="label-cm" data-metric="Bust* (cm)">Bust* (cm)</th>
-            <th data-sg-unit="label-cm" data-metric="Thigh (cm)">Thigh (cm)</th>
-            <th data-sg-unit="label-cm" data-metric="Length (cm)">Length (cm)</th>
+            <th>{% render 'psn-copy', text: "Size" %}</th>
+            <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: "Hips (cm)" %}">{% render 'psn-copy', text: "Hips (cm)" %}</th>
+            <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: "Waist (cm)" %}">{% render 'psn-copy', text: "Waist (cm)" %}</th>
+            <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: "Bust* (cm)" %}">{% render 'psn-copy', text: "Bust* (cm)" %}</th>
+            <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: "Thigh (cm)" %}">{% render 'psn-copy', text: "Thigh (cm)" %}</th>
+            <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: "Length (cm)" %}">{% render 'psn-copy', text: "Length (cm)" %}</th>
           </tr>
         </thead>
         <tbody>
@@ -178,6 +178,6 @@
         </tbody>
       </table>
     </div>
-    <p class="size-guide-modal__garment-note">{{ garment_note_jumpsuit | escape }}</p>
+    <p class="size-guide-modal__garment-note">{% render 'psn-copy', text: garment_note_jumpsuit %}</p>
   </div>
 {%- endif -%}

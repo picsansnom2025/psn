@@ -18,7 +18,7 @@
           {%- unless item.product.has_only_default_variant -%}
             {%- for option in item.options_with_values -%}
               <div class="product-option text-small">
-                <dt>{{ option.name }}:</dt>
+                <dt>{% render 'psn-copy', text: option.name %}:</dt>
                 <dd>{{ option.value }}</dd>
               </div>
             {%- endfor -%}

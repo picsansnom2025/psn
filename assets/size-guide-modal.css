@@ -38,7 +38,7 @@
   background: #fff;
   color: var(--color-foreground);
   font-family: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
@@ -73,6 +73,8 @@
 
 .size-tools__title {
   display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -154,7 +156,7 @@
 
 .size-tools__contact-tip {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   bottom: calc(100% + 8px);
   z-index: 3;
   width: max-content;
@@ -167,7 +169,7 @@
   font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1.4;
-  text-align: left;
+  text-align: start;
   white-space: normal;
   pointer-events: none;
   opacity: 0;
@@ -241,7 +243,6 @@
   .size-tools__title {
     font-size: 11px;
     letter-spacing: 0.04em;
-    white-space: nowrap;
   }
 
   .size-tools__subtitle {

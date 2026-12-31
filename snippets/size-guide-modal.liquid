@@ -25,7 +25,7 @@
     {% assign size_guide_title = section.settings.size_guide_heading %}
   {% endif %}
 {% elsif size_guide.product_type.value != blank %}
-  {% assign size_guide_title = size_guide.product_type.value | append: ' Size Guide' %}
+  {% if request.locale.iso_code == 'en' %}{% assign size_guide_title = size_guide.product_type.value | append: ' Size Guide' %}{% endif %}
 {% endif %}
 {% if measure_blocks.size > 0 or fit_blocks.size > 0 or show_garment_measurements or size_guide.measurements.value.headers or size_guide.womens_measurements.value.headers %}
 {%- liquid
@@ -38,7 +38,7 @@
     assign size_finder_category_resolved = size_finder_category_setting
   else
     assign template_suffix_down = template.suffix | default: '' | downcase
-    assign product_title_down = product.title | downcase
+    assign product_title_down = product.handle | append: ' ' | append: product.title | downcase
     assign product_type_down = product.type | downcase
     if template_suffix_down contains 'glove'
       assign size_finder_category_resolved = 'glove'
@@ -104,12 +104,12 @@
 <script src="{{ 'size-finder.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'size-guide-units.js' | asset_url }}" defer="defer"></script>
 <modal-dialog id="SizeGuideModal" class="product-popup-modal size-guide-modal" data-country="{{ localization.country.iso_code | escape }}" data-size-finder-category="{{ size_finder_category_resolved | escape }}">
-  <div role="dialog" aria-label="{{ size_guide_title }}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
+  <div role="dialog" aria-label="{% render 'psn-copy', text: size_guide_title %}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
     <div class="modal-header">
       <button id="ModalClose-SizeGuide" type="button" class="product-popup-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">
         {% render 'icon-close' %}
       </button>
-      <span class="dialog-title">{{ size_guide_title }}</span>
+      <span class="dialog-title">{% render 'psn-copy', text: size_guide_title %}</span>
     </div>
     {% if size_guide.fit_description.value %}
       <p class="size-guide-modal__fit-description">{{ size_guide.fit_description.value }}</p>
@@ -117,18 +117,18 @@
     <div class="product-popup-modal__content-info size-guide-modal__body">
       {% if size_guide.silhouette_image.value %}
         <div class="size-guide-modal__image">
-          {% assign sg_alt = size_guide.product_type.value | append: ' size guide diagram' %}
+          {% capture sg_alt %}{% render 'psn-copy', text: "Size guide diagram" %}{% endcapture %}
           {{ size_guide.silhouette_image.value | image_url: width: 800 | image_tag: loading: 'lazy', alt: sg_alt }}
         </div>
       {% endif %}
       {% if size_finder_category_resolved != 'glove' %}
         <div class="size-guide-modal__conversion">
-          <p class="size-guide-modal__conversion-heading">{{ size_guide_conversion_heading | escape }}</p>
+          <p class="size-guide-modal__conversion-heading">{% render 'psn-copy', text: size_guide_conversion_heading %}</p>
           <div class="size-guide-modal__measurements size-guide-modal__measurements--conversion">
             <table>
               <thead>
                 <tr>
-                  <th>{{ size_guide_conversion_psn | escape }}</th>
+                  <th>{% render 'psn-copy', text: size_guide_conversion_psn %}</th>
                   <th>{{ size_guide_conversion_xs | escape }}</th>
                   <th>{{ size_guide_conversion_s | escape }}</th>
                   <th>{{ size_guide_conversion_m | escape }}</th>
@@ -175,7 +175,7 @@
       {% endif %}
 
       <div class="size-guide-modal__toolbar">
-        <div class="size-guide-modal__units" role="group" aria-label="Measurement units">
+        <div class="size-guide-modal__units" role="group" aria-label="{% render 'psn-copy', text: "Measurement units" %}">
           <button type="button" class="size-guide-modal__unit is-active" data-size-guide-unit="metric" aria-pressed="true">{{ size_guide_unit_metric | escape }}</button>
           <button type="button" class="size-guide-modal__unit" data-size-guide-unit="imperial" aria-pressed="false">{{ size_guide_unit_imperial | escape }}</button>
         </div>
@@ -196,12 +196,12 @@
                   data-tab="mens" type="button" role="tab"
                   aria-selected="{% if womens_active %}false{% else %}true{% endif %}"
                   aria-controls="sg-panel-mens"
-                  id="sg-tab-mens">Men's</button>
+                  id="sg-tab-mens">{% render 'psn-copy', text: "Men's" %}</button>
           <button class="size-guide-modal__tab{% if womens_active %} size-guide-modal__tab--active{% endif %}"
                   data-tab="womens" type="button" role="tab"
                   aria-selected="{% if womens_active %}true{% else %}false{% endif %}"
                   aria-controls="sg-panel-womens"
-                  id="sg-tab-womens">Women's</button>
+                  id="sg-tab-womens">{% render 'psn-copy', text: "Women's" %}</button>
         </div>
         <div class="size-guide-modal__tab-panel" data-panel="mens"
              role="tabpanel" id="sg-panel-mens" aria-labelledby="sg-tab-mens"
@@ -212,9 +212,9 @@
                 <tr>
                   {% for header in measurements.headers %}
                     {% if forloop.first %}
-                      <th>{{ header }}</th>
+                      <th>{% render 'psn-copy', text: header %}</th>
                     {% else %}
-                      <th data-sg-unit="label-cm" data-metric="{{ header | escape }}">{{ header }}</th>
+                      <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: header %}">{% render 'psn-copy', text: header %}</th>
                     {% endif %}
                   {% endfor %}
                 </tr>
@@ -244,9 +244,9 @@
                 <tr>
                   {% for header in womens_measurements.headers %}
                     {% if forloop.first %}
-                      <th>{{ header }}</th>
+                      <th>{% render 'psn-copy', text: header %}</th>
                     {% else %}
-                      <th data-sg-unit="label-cm" data-metric="{{ header | escape }}">{{ header }}</th>
+                      <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: header %}">{% render 'psn-copy', text: header %}</th>
                     {% endif %}
                   {% endfor %}
                 </tr>
@@ -276,9 +276,9 @@
               <tr>
                 {% for header in measurements.headers %}
                   {% if forloop.first %}
-                    <th>{{ header }}</th>
+                    <th>{% render 'psn-copy', text: header %}</th>
                   {% else %}
-                    <th data-sg-unit="label-cm" data-metric="{{ header | escape }}">{{ header }}</th>
+                    <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: header %}">{% render 'psn-copy', text: header %}</th>
                   {% endif %}
                 {% endfor %}
               </tr>
@@ -306,9 +306,9 @@
               <tr>
                 {% for header in womens_measurements.headers %}
                   {% if forloop.first %}
-                    <th>{{ header }}</th>
+                    <th>{% render 'psn-copy', text: header %}</th>
                   {% else %}
-                    <th data-sg-unit="label-cm" data-metric="{{ header | escape }}">{{ header }}</th>
+                    <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: header %}">{% render 'psn-copy', text: header %}</th>
                   {% endif %}
                 {% endfor %}
               </tr>
@@ -334,17 +334,17 @@
             <table>
               <thead>
                 <tr {% if measure_head %}{{ measure_head.shopify_attributes }}{% endif %}>
-                  <th>{% if measure_head %}{{ measure_head.settings.size }}{% else %}{{ section.settings.size_guide_col_size | default: 'Size' }}{% endif %}</th>
+                  <th>{% if measure_head %}{% render 'psn-copy', text: measure_head.settings.size %}{% else %}{% assign default_size_label = section.settings.size_guide_col_size | default: 'Size' %}{% render 'psn-copy', text: default_size_label %}{% endif %}</th>
                   {% capture measure_hips %}{% if measure_head %}{{ measure_head.settings.hips }}{% else %}{{ section.settings.size_guide_col_hips | default: 'Hips (cm)' }}{% endif %}{% endcapture %}
                   {% capture measure_waist %}{% if measure_head %}{{ measure_head.settings.waist }}{% else %}{{ section.settings.size_guide_col_waist | default: 'Waist (cm)' }}{% endif %}{% endcapture %}
                   {% capture measure_bust %}{% if measure_head %}{{ measure_head.settings.bust }}{% else %}{{ section.settings.size_guide_col_bust | default: 'Bust (cm)' }}{% endif %}{% endcapture %}
                   {% capture measure_thigh %}{% if measure_head %}{{ measure_head.settings.thigh }}{% else %}{{ section.settings.size_guide_col_thigh | default: 'Thigh (cm)' }}{% endif %}{% endcapture %}
                   {% capture measure_length %}{% if measure_head %}{{ measure_head.settings.length }}{% else %}{{ section.settings.size_guide_col_length | default: 'Length (cm)' }}{% endif %}{% endcapture %}
-                  <th data-sg-unit="label-cm" data-metric="{{ measure_hips | strip | escape }}">{{ measure_hips | strip }}</th>
-                  <th data-sg-unit="label-cm" data-metric="{{ measure_waist | strip | escape }}">{{ measure_waist | strip }}</th>
-                  <th data-sg-unit="label-cm" data-metric="{{ measure_bust | strip | escape }}">{{ measure_bust | strip }}</th>
-                  <th data-sg-unit="label-cm" data-metric="{{ measure_thigh | strip | escape }}">{{ measure_thigh | strip }}</th>
-                  <th data-sg-unit="label-cm" data-metric="{{ measure_length | strip | escape }}">{{ measure_length | strip }}</th>
+                  <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: measure_hips %}">{% render 'psn-copy', text: measure_hips %}</th>
+                  <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: measure_waist %}">{% render 'psn-copy', text: measure_waist %}</th>
+                  <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: measure_bust %}">{% render 'psn-copy', text: measure_bust %}</th>
+                  <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: measure_thigh %}">{% render 'psn-copy', text: measure_thigh %}</th>
+                  <th data-sg-unit="label-cm" data-metric="{% render 'psn-copy', text: measure_length %}">{% render 'psn-copy', text: measure_length %}</th>
                 </tr>
               </thead>
               <tbody>
@@ -365,13 +365,13 @@
         {% if fit_blocks.size > 0 %}
           {% if show_garment_measurements %}
             {% assign size_guide_fit_heading = section.settings.size_guide_fit_heading | default: 'HEIGHT & WEIGHT GUIDE' %}
-            <p class="size-guide-modal__fit-heading">{{ size_guide_fit_heading | escape }}</p>
+            <p class="size-guide-modal__fit-heading">{% render 'psn-copy', text: size_guide_fit_heading %}</p>
           {% endif %}
           {% capture fit_axis_height %}{% if fit_head %}{{ fit_head.settings.label }}{% else %}{{ section.settings.size_guide_height_label | default: 'Height (cm)' }}{% endif %}{% endcapture %}
           {% capture fit_axis_weight %}{% if fit_head %}{{ fit_head.settings.weight }}{% else %}{{ section.settings.size_guide_weight_label | default: 'Weight (kg)' }}{% endif %}{% endcapture %}
           <div class="size-guide-modal__measurements" data-size-guide-chart="fit">
             {% unless section.settings.size_guide_corner_axis %}
-              <p class="size-guide-modal__chart-label" data-sg-unit="label-height" data-metric="{{ fit_axis_height | strip | escape }}">{{ fit_axis_height | strip }}</p>
+              <p class="size-guide-modal__chart-label" data-sg-unit="label-height" data-metric="{% render 'psn-copy', text: fit_axis_height %}">{% render 'psn-copy', text: fit_axis_height %}</p>
             {% endunless %}
             <table>
               <thead>
@@ -382,11 +382,11 @@
                         <svg class="size-guide-modal__corner-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                           <line x1="0" y1="0" x2="100" y2="100"></line>
                         </svg>
-                        <span class="size-guide-modal__corner-height" data-sg-unit="label-height" data-metric="{{ fit_axis_height | strip | escape }}">{{ fit_axis_height | strip }}</span>
-                        <span class="size-guide-modal__corner-weight" data-sg-unit="label-weight" data-metric="{{ fit_axis_weight | strip | escape }}">{{ fit_axis_weight | strip }}</span>
+                        <span class="size-guide-modal__corner-height" data-sg-unit="label-height" data-metric="{% render 'psn-copy', text: fit_axis_height %}">{% render 'psn-copy', text: fit_axis_height %}</span>
+                        <span class="size-guide-modal__corner-weight" data-sg-unit="label-weight" data-metric="{% render 'psn-copy', text: fit_axis_weight %}">{% render 'psn-copy', text: fit_axis_weight %}</span>
                       </span>
                     {% else %}
-                      <span data-sg-unit="label-weight" data-metric="{{ fit_axis_weight | strip | escape }}">{{ fit_axis_weight | strip }}</span>
+                      <span data-sg-unit="label-weight" data-metric="{% render 'psn-copy', text: fit_axis_weight %}">{% render 'psn-copy', text: fit_axis_weight %}</span>
                     {% endif %}
                   </th>
                   {% capture fit_col_1 %}{% if fit_head %}{{ fit_head.settings.col_1 }}{% else %}{{ section.settings.size_guide_height_1 }}{% endif %}{% endcapture %}
@@ -421,19 +421,19 @@
         <div class="size-guide-modal__note">{{ section.settings.size_guide_note | newline_to_br }}</div>
       {% endif %}
       <div class="size-guide-modal__finder">
-        <span class="size-guide-modal__finder-prompt">{{ size_guide_finder_prompt | escape }}</span>
-        <button type="button" class="size-guide-modal__finder-link" data-size-guide-open-finder>{{ size_guide_finder_link | escape }}</button>
+        <span class="size-guide-modal__finder-prompt">{% render 'psn-copy', text: size_guide_finder_prompt %}</span>
+        <button type="button" class="size-guide-modal__finder-link" data-size-guide-open-finder>{% render 'psn-copy', text: size_guide_finder_link %}</button>
       </div>
     </div>
   </div>
 </modal-dialog>
 <modal-dialog id="SizeFinderModal" class="product-popup-modal size-guide-modal size-finder-modal" data-size-guide-modal="#SizeGuideModal" data-model-url="{{ size_finder_model_url }}">
-  <div role="dialog" aria-label="{{ size_finder_heading | escape }}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
+  <div role="dialog" aria-label="{% render 'psn-copy', text: size_finder_heading %}" aria-modal="true" class="product-popup-modal__content" tabindex="-1">
     <div class="modal-header">
       <button id="ModalClose-SizeFinder" type="button" class="product-popup-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">
         {% render 'icon-close' %}
       </button>
-      <span class="dialog-title">{{ size_finder_heading | escape }}</span>
+      <span class="dialog-title">{% render 'psn-copy', text: size_finder_heading %}</span>
     </div>
     <div class="product-popup-modal__content-info size-finder-modal__body">
       <div
@@ -445,7 +445,7 @@
         data-country="{{ localization.country.iso_code | escape }}"
         data-available-sizes="{{ size_finder_sizes_json | strip | escape }}"
       >
-        <p class="size-finder-modal__status">Loading size recommendations…</p>
+        <p class="size-finder-modal__status">{% render 'psn-copy', text: "Loading size recommendations…" %}</p>
       </div>
     </div>
   </div>

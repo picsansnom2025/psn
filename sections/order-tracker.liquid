@@ -122,7 +122,7 @@
     <div id="besttrack-tracking-page-root" class="order-tracker__root" data-order-tracker-root></div>
     <div class="order-tracker__loader" role="status" aria-live="polite" data-order-tracker-loader>
       <span class="order-tracker__spinner" aria-hidden="true"></span>
-      <p class="order-tracker__loading-text">{{ section.settings.loading_text }}</p>
+      <p class="order-tracker__loading-text">{% render 'psn-copy', text: section.settings.loading_text %}</p>
     </div>
     <p class="order-tracker__fallback" hidden>
       {{ section.settings.unavailable_text }}

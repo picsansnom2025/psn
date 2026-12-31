@@ -1012,7 +1012,7 @@
             -%}
             {%- if colorway_valid_count >= 2 -%}
               <fieldset class="colorway-swatches-block-wrapper product-form__input" {{ block.shopify_attributes }}>
-                <legend class="form__label">Color: <span class="caption product-color-swatch-label">{{ current_color_name }}</span></legend>
+                <legend class="form__label">{% render 'psn-copy', text: "Color" %}: <span class="caption product-color-swatch-label">{{ current_color_name }}</span></legend>
                 <div class="colorway-swatches-block">
                   {%- for cw_product in colorway_products -%}
                     {%- if cw_product != blank and cw_product.id != blank -%}
@@ -1056,10 +1056,10 @@
                 {%- assign inactive_label = "Women's" -%}
               {%- endif -%}
               <fieldset class="gender-toggle product-form__input" {{ block.shopify_attributes }}>
-                <legend class="form__label">Gender</legend>
+                <legend class="form__label">{% render 'psn-copy', text: "Gender" %}</legend>
                 <div class="gender-toggle__pills">
-                  <span class="gender-toggle__pill gender-toggle__pill--active" aria-current="true">{{ active_label }}</span>
-                  <a href="{{ counterpart.url }}" class="gender-toggle__pill" data-gender-swap-url="{{ counterpart.url }}" aria-label="Switch to {{ inactive_label }}">{{ inactive_label }}</a>
+                  <span class="gender-toggle__pill gender-toggle__pill--active" aria-current="true">{% render 'psn-copy', text: active_label %}</span>
+                  <a href="{{ counterpart.url }}" class="gender-toggle__pill" data-gender-swap-url="{{ counterpart.url }}" {% capture switch_template %}{% render 'psn-copy', text: "Switch to @" %}{% endcapture %}{% capture gender_text %}{% render 'psn-copy', text: inactive_label %}{% endcapture %}aria-label="{{ switch_template | replace: '@', gender_text }}">{% render 'psn-copy', text: inactive_label %}</a>
                 </div>
               </fieldset>
               <script src="{{ 'gender-toggle.js' | asset_url }}" defer="defer"></script>

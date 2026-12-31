@@ -30,8 +30,12 @@
   assign bar_context = context | default: 'drawer'
 -%}
 {%- if cart != empty and threshold_cents > 0 -%}
+  {%- capture free_label -%}{% render 'psn-copy', text: "You’ve unlocked complimentary shipping" %}{%- endcapture -%}
+  {%- capture more_label -%}{% render 'psn-copy', text: "Add @ more for complimentary shipping" %}{%- endcapture -%}
+  {%- capture amount_html -%}<strong>{{ remaining_cents | money }}</strong>{%- endcapture -%}
   <div
     class="cart-free-shipping cart-free-shipping--{{ bar_context }}{% unless same_currency %} is-pending{% endunless %}"
+    data-psn-free="{{ free_label }}" data-psn-more="{{ more_label }}"
     data-cart-free-shipping
     data-threshold-usd-cents="{{ threshold_cents }}"
     data-cart-total-cents="{{ cart_total }}"
@@ -45,9 +49,9 @@
           <svg class="cart-free-shipping__check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
             <path d="M1.5 6.2 4.4 9.1 10.5 2.8" fill="none" stroke="currentColor" stroke-width="1"></path>
           </svg>
-          You&rsquo;ve unlocked <strong>complimentary shipping</strong>
+          <strong>{{ free_label }}</strong>
         {%- else -%}
-          Add <strong>{{ remaining_cents | money }}</strong> more for complimentary shipping
+          {{ more_label | replace: '@', amount_html }}
         {%- endif -%}
       {%- endif -%}
     </p>

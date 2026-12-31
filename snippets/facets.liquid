@@ -43,6 +43,22 @@
   endif
 -%}
 
+{%- capture psn_count_label -%}
+  {%- if template == 'search' -%}
+    {%- if request.locale.iso_code == 'ru' -%}
+      {{ 'templates.search.results_with_count' | t: count: search.results_count }}
+    {%- else -%}
+      {{ search.results_count }} {% if search.results_count > 1 or search.results_count == 0 %}{{ 'templates.search.results' | t }}{% else %}{{ 'templates.search.result' | t }}{% endif %}
+    {%- endif -%}
+  {%- else -%}
+    {%- if request.locale.iso_code == 'ru' -%}
+      {{ 'templates.search.results_products_with_count' | t: count: collection.products_count }}
+    {%- else -%}
+      {{ collection.products_count }} {% if collection.products_count > 1 or collection.products_count == 0 %}{{ 'products.facets.products' | t }}{% else %}{{ 'products.facets.product' | t }}{% endif %}
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+
 {% assign filter_count = 0 %}
 {% assign total_filter_character_count = 0 %}
 {% for filter in results.filters %}
@@ -134,11 +150,7 @@
   <div class="product-count{% if filter_type != 'drawer' and enable_filtering %} desktop-hide{% endif %}" role="status">
     <span class="product-count__text">
       <span id="ProductCount">
-      {%- if template == 'search' -%}
-      {{ search.results_count }} {% if search.results_count > 1 or search.results_count == 0 %}{{ 'templates.search.results' | t }}{% else %}{{ 'templates.search.result' | t }}{% endif %}
-      {%- else -%}
-      {{ collection.products_count }} {% if collection.products_count > 1 or collection.products_count == 0 %}{{ 'products.facets.products' | t }}{% else %}{{ 'products.facets.product' | t }}{% endif %}
-      {%- endif -%}
+      {{ psn_count_label }}
       </span>
     </span>
     {%- render 'loading-spinner' -%}
@@ -161,11 +173,7 @@
             <div class="product-count" role="status">
             <span class="product-count__text">
               <span id="ProductCountDesktop">
-                {%- if template == 'search' -%}
-                {{ search.results_count }} {% if search.results_count > 1 or search.results_count == 0 %}{{ 'templates.search.results' | t }}{% else %}{{ 'templates.search.result' | t }}{% endif %}
-                {%- else -%}
-                {{ collection.products_count }} {% if collection.products_count > 1 or collection.products_count == 0 %}{{ 'products.facets.products' | t }}{% else %}{{ 'products.facets.product' | t }}{% endif %}
-                {%- endif -%}
+                {{ psn_count_label }}
               </span>
             </span>
             {%- render 'loading-spinner' -%}
@@ -311,11 +319,7 @@
                                   {{- value.label | escape }}</span
                                 >
                                 <span class="visually-hidden">
-                                  {% if template == 'search' %}
-                                  {{ search.results_count }} {% if search.results_count > 1 or search.results_count == 0 %}{{ 'templates.search.results' | t }}{% else %}{{ 'templates.search.result' | t }}{% endif %}
-                                  {% else %}
-                                  {{ collection.products_count }} {% if collection.products_count > 1 or collection.products_count == 0 %}{{ 'products.facets.products' | t }}{% else %}{{ 'products.facets.product' | t }}{% endif %}
-                                  {% endif %}
+                                  {{ psn_count_label }}
                                 </span>
                               </label>
                             </li>
@@ -358,11 +362,7 @@
 
                                 <span aria-hidden="true">{{ value.label | escape }}</span>
                                 <span class="visually-hidden">
-                                  {% if template == 'search' %}
-                                  {{ search.results_count }} {% if search.results_count > 1 or search.results_count == 0 %}{{ 'templates.search.results' | t }}{% else %}{{ 'templates.search.result' | t }}{% endif %}
-                                  {% else %}
-                                  {{ collection.products_count }} {% if collection.products_count > 1 or collection.products_count == 0 %}{{ 'products.facets.products' | t }}{% else %}{{ 'products.facets.product' | t }}{% endif %}
-                                  {% endif %}
+                                  {{ psn_count_label }}
                                 </span>
                               </label>
                             </li>
@@ -761,11 +761,7 @@
                                   {{- value.label | escape }}</span
                                 >
                                 <span class="visually-hidden">
-                                  {% if template == 'search' %}
-                                  {{ search.results_count }} {% if search.results_count > 1 or search.results_count == 0 %}{{ 'templates.search.results' | t }}{% else %}{{ 'templates.search.result' | t }}{% endif %}
-                                  {% else %}
-                                  {{ collection.products_count }} {% if collection.products_count > 1 or collection.products_count == 0 %}{{ 'products.facets.products' | t }}{% else %}{{ 'products.facets.product' | t }}{% endif %}
-                                  {% endif %}
+                                  {{ psn_count_label }}
                                 </span
                                 >
                               </label>

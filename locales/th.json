@@ -1,0 +1,601 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "regions": {
+      "north_america": "อเมริกาเหนือ",
+      "central_america": "อเมริกากลาง",
+      "south_america": "อเมริกาใต้",
+      "europe": "ยุโรป",
+      "middle_east": "ตะวันออกกลาง",
+      "africa": "แอฟริกา",
+      "asia": "เอเชีย",
+      "oceania": "โอเชียเนีย"
+    },
+    "password_page": {
+      "login_form_heading": "เข้าร้านด้วยรหัสผ่าน:",
+      "login_password_button": "เข้าด้วยรหัสผ่าน",
+      "login_form_password_label": "รหัสผ่าน",
+      "login_form_password_placeholder": "รหัสผ่านของคุณ",
+      "login_form_error": "รหัสผ่านไม่ถูกต้อง",
+      "login_form_submit": "เข้า",
+      "admin_link_html": "คุณเป็นเจ้าของร้านใช่ไหม <a href=\"/admin\" class=\"link underlined-link\">เข้าสู่ระบบที่นี่</a>",
+      "powered_by_shopify_html": "ร้านนี้จะใช้ระบบของ {{ shopify }}"
+    },
+    "social": {
+      "alt_text": {
+        "share_on_facebook": "แชร์บน Facebook",
+        "share_on_twitter": "ทวีตบน Twitter",
+        "share_on_pinterest": "ปักหมุดบน Pinterest",
+        "share_on_linkedin": "แชร์บน LinkedIn",
+        "share_on_whatsapp": "แชร์บน WhatsApp"
+      },
+      "links": {
+        "twitter": "Twitter",
+        "facebook": "Facebook",
+        "pinterest": "Pinterest",
+        "instagram": "Instagram",
+        "linkedin": "LinkedIn",
+        "tumblr": "Tumblr",
+        "snapchat": "Snapchat",
+        "youtube": "YouTube",
+        "vimeo": "Vimeo",
+        "spotify": "Spotify",
+        "strava": "Strava",
+        "tiktok": "TikTok"
+      }
+    },
+    "continue_shopping": "เลือกซื้อสินค้าต่อ",
+    "pagination": {
+      "label": "การแบ่งหน้า",
+      "all": "ทั้งหมด",
+      "page": "หน้า {{ number }}",
+      "next": "หน้าถัดไป",
+      "previous": "หน้าก่อนหน้า"
+    },
+    "search": {
+      "search": "ค้นหา",
+      "reset": "ล้างคำค้นหา"
+    },
+    "cart": {
+      "view": "ดูถุงช้อปปิ้ง",
+      "view_empty_cart": "ดูถุงช้อปปิ้ง",
+      "item_added": "เพิ่มสินค้าลงในถุงช้อปปิ้งแล้ว"
+    }
+  },
+  "newsletter": {
+    "label": "อีเมล",
+    "success": "ขอบคุณที่สมัครรับข่าวสาร",
+    "button_label": "สมัครรับข่าวสาร"
+  },
+  "accessibility": {
+    "skip_to_text": "ข้ามไปยังเนื้อหา",
+    "products": "สินค้า",
+    "forward": "ไปข้างหน้า",
+    "back": "ย้อนกลับ",
+    "left": "ซ้าย",
+    "right": "ขวา",
+    "play": "เล่น",
+    "open": "เปิด",
+    "close": "ปิด",
+    "unit_price_separator": "ต่อ",
+    "vendor": "แบรนด์:",
+    "error": "ข้อผิดพลาด",
+    "refresh_page": "เมื่อเลือกตัวเลือก ระบบจะโหลดหน้าเว็บใหม่ทั้งหมด",
+    "link_messages": {
+      "new_window": "เปิดในหน้าต่างใหม่",
+      "external": "เปิดเว็บไซต์ภายนอก"
+    },
+    "loading": "กำลังโหลด...",
+    "skip_to_product_info": "ข้ามไปยังข้อมูลสินค้า",
+    "total_reviews": "รีวิวทั้งหมด",
+    "star_reviews_info": "{{ rating_value }} จาก {{ rating_max }} ดาว",
+    "collapsible_content_title": "เนื้อหาที่พับได้",
+    "complementary_products": "สินค้าที่เข้ากัน"
+  },
+  "blogs": {
+    "article": {
+      "blog": "บล็อก",
+      "read_more_title": "อ่านเพิ่มเติม",
+      "comments": {
+        "one": "{{ count }} ความคิดเห็น",
+        "other": "{{ count }} ความคิดเห็น",
+        "many": "{{ count }} ความคิดเห็น"
+      },
+      "moderated": "ความคิดเห็นต้องได้รับการอนุมัติก่อนเผยแพร่",
+      "comment_form_title": "แสดงความคิดเห็น",
+      "name": "ชื่อ",
+      "email": "อีเมล",
+      "message": "ความคิดเห็น",
+      "post": "ส่งความคิดเห็น",
+      "back_to_blog": "กลับไปที่บล็อก",
+      "share": "แชร์บทความนี้",
+      "success": "โพสต์ความคิดเห็นสำเร็จแล้ว ขอบคุณ",
+      "success_moderated": "ส่งความคิดเห็นสำเร็จแล้ว เราจะเผยแพร่หลังตรวจสอบ"
+    }
+  },
+  "onboarding": {
+    "product_title": "ตัวอย่างชื่อสินค้า",
+    "collection_title": "ชื่อคอลเลกชันของคุณ"
+  },
+  "products": {
+    "product": {
+      "add": "เพิ่ม",
+      "add_to_cart": "เพิ่มลงในถุงช้อปปิ้ง",
+      "pre_order": "สั่งซื้อล่วงหน้า",
+      "color": "สี",
+      "colors": "สี",
+      "choose_options": "เลือกตัวเลือก",
+      "choose_product_options": "เลือกตัวเลือกสำหรับ {{ product_name }}",
+      "description": "รายละเอียด",
+      "read_more": "อ่านเพิ่มเติม",
+      "read_less": "แสดงน้อยลง",
+      "inventory_in_stock": "มีสินค้า",
+      "inventory_in_stock_show_count": "มีสินค้า {{ quantity }} ชิ้น",
+      "inventory_low_stock": "สินค้าใกล้หมด",
+      "inventory_low_stock_show_count": "สินค้าใกล้หมด เหลือ {{ quantity }} ชิ้น",
+      "inventory_out_of_stock": "สินค้าหมด",
+      "inventory_out_of_stock_continue_selling": "มีสินค้า",
+      "sku": "รหัสสินค้า",
+      "on_sale": "ลดราคา",
+      "product_variants": "ตัวเลือกสินค้า",
+      "media": {
+        "gallery_viewer": "ตัวแสดงแกลเลอรี",
+        "load_image": "โหลดรูปที่ {{ index }} ในแกลเลอรี",
+        "load_model": "โหลดโมเดล 3 มิติที่ {{ index }} ในแกลเลอรี",
+        "load_video": "เล่นวิดีโอที่ {{ index }} ในแกลเลอรี",
+        "image_available": "ดูรูปที่ {{ index }} ในแกลเลอรีได้แล้ว",
+        "open_media": "เปิดสื่อที่ {{ index }} ในหน้าต่างป๊อปอัป",
+        "play_model": "เปิดตัวแสดงภาพ 3 มิติ",
+        "play_video": "เล่นวิดีโอ"
+      },
+      "quantity": {
+        "label": "จำนวน:",
+        "input_label": "จำนวนสำหรับ {{ product }}",
+        "increase": "เพิ่มจำนวน {{ product }}",
+        "decrease": "ลดจำนวน {{ product }}",
+        "minimum_of": "ขั้นต่ำ {{ quantity }}",
+        "maximum_of": "สูงสุด {{ quantity }}",
+        "multiples_of": "เพิ่มครั้งละ {{ quantity }}",
+        "in_cart_html": "ในถุงช้อปปิ้ง <span class=\"quantity-cart\">{{ quantity }}</span> ชิ้น",
+        "note": "ดูเงื่อนไขจำนวนสินค้า"
+      },
+      "volume_pricing": {
+        "title": "ราคาตามจำนวน",
+        "note": "มีราคาพิเศษตามจำนวน",
+        "minimum": "{{ quantity }}+",
+        "price_at_each": "ราคา {{ price }}/ชิ้น",
+        "price_range": "{{ minimum }} - {{ maximum }}"
+      },
+      "pickup_availability": {
+        "view_store_info": "ดูข้อมูลร้านค้า",
+        "check_other_stores": "ตรวจสอบสินค้าที่ร้านอื่น",
+        "title": "รับที่ร้าน",
+        "pick_up_available": "รับที่ร้านได้",
+        "pick_up_unavailable": "ไม่สามารถรับที่ร้านได้",
+        "pick_up_available_at_html": "รับสินค้าได้ที่ <span>{{ location_name }}</span>",
+        "pick_up_unavailable_at_html": "ขณะนี้ไม่สามารถรับสินค้าได้ที่ <span>{{ location_name }}</span>",
+        "unavailable": "ไม่สามารถโหลดข้อมูลการรับสินค้าได้",
+        "refresh": "รีเฟรช"
+      },
+      "price": {
+        "from_price_html": "เริ่มต้นที่ {{ price }}",
+        "regular_price": "ราคาปกติ",
+        "sale_price": "ราคาลด",
+        "unit_price": "ราคาต่อหน่วย",
+        "save": "ประหยัด"
+      },
+      "share": "แชร์",
+      "sold_out": "สินค้าหมด",
+      "unavailable": "ไม่พร้อมจำหน่าย",
+      "reviews": "รีวิว",
+      "vendor": "แบรนด์",
+      "value_unavailable": "{{ option_value }} - ไม่พร้อมจำหน่าย",
+      "variant_sold_out_or_unavailable": "ไม่พร้อมจำหน่าย",
+      "video_exit_message": "{{ title }} จะเปิดวิดีโอเต็มจอในหน้าต่างเดิม",
+      "view_full_details": "ดูรายละเอียดทั้งหมด",
+      "xr_button": "ดูในพื้นที่ของคุณ",
+      "xr_button_label": "ดูในพื้นที่ของคุณ เปิดสินค้าในหน้าต่างความจริงเสริม",
+      "include_taxes": "รวมภาษีแล้ว",
+      "shipping_policy_html": "คำนวณ<a href=\"{{ link }}\">ค่าจัดส่ง</a>เมื่อชำระเงิน"
+    },
+    "modal": {
+      "label": "แกลเลอรีสื่อ"
+    },
+    "facets": {
+      "filter_and_operator_subtitle": "ตรงกับทุกเงื่อนไข",
+      "apply": "ใช้",
+      "clear": "ล้าง",
+      "clear_all": "ล้างทั้งหมด",
+      "from": "จาก",
+      "filter": "กรอง",
+      "filter_and_sort": "กรองและจัดเรียง",
+      "filter_by_label": "กรอง:",
+      "filter_button": "กรอง",
+      "filters_selected": {
+        "one": "เลือกแล้ว {{ count }} รายการ",
+        "other": "เลือกแล้ว {{ count }} รายการ",
+        "many": "เลือกแล้ว {{ count }} รายการ"
+      },
+      "show_more": "ดูเพิ่มเติม",
+      "show_less": "แสดงน้อยลง",
+      "filter_selected_accessibility": "{{ type }} (เลือกตัวกรองไว้ {{ count }} ตัว)",
+      "max_price": "ราคาสูงสุดคือ {{ price }}",
+      "product": "สินค้า",
+      "products": "สินค้า",
+      "reset": "รีเซ็ต",
+      "sort_button": "จัดเรียง",
+      "sort_by_label": "จัดเรียงตาม:",
+      "to": "ถึง",
+      "clear_filter": "นำตัวกรองออก"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "ไม่พบหน้า",
+      "subtext": "404"
+    },
+    "home_page": {
+      "home_page": "หน้าหลัก"
+    },
+    "search": {
+      "no_results": "ไม่พบผลลัพธ์สำหรับ “{{ terms }}” โปรดตรวจสอบการสะกดหรือลองใช้คำหรือวลีอื่น",
+      "results_pages_with_count": {
+        "one": "{{ count }} หน้า",
+        "other": "{{ count }} หน้า",
+        "many": "{{ count }} หน้า"
+      },
+      "results_suggestions_with_count": {
+        "one": "{{ count }} คำแนะนำ",
+        "other": "{{ count }} คำแนะนำ",
+        "many": "{{ count }} คำแนะนำ"
+      },
+      "results_products_with_count": {
+        "one": "สินค้า {{ count }} รายการ",
+        "other": "สินค้า {{ count }} รายการ",
+        "many": "สินค้า {{ count }} รายการ"
+      },
+      "results_with_count": {
+        "one": "{{ count }} ผลลัพธ์",
+        "other": "{{ count }} ผลลัพธ์",
+        "many": "{{ count }} ผลลัพธ์"
+      },
+      "results_with_count_and_term": {
+        "one": "พบ {{ count }} ผลลัพธ์สำหรับ “{{ terms }}”",
+        "other": "พบ {{ count }} ผลลัพธ์สำหรับ “{{ terms }}”",
+        "many": "พบ {{ count }} ผลลัพธ์สำหรับ “{{ terms }}”"
+      },
+      "articles": "บทความ",
+      "page": "หน้า",
+      "products": "สินค้า",
+      "collections": "คอลเลกชัน",
+      "result": "ผลลัพธ์",
+      "results": "ผลลัพธ์",
+      "title": "ผลการค้นหา",
+      "search_for": "ค้นหา “{{ terms }}”",
+      "suggestions": "คำแนะนำ",
+      "pages": "หน้า"
+    },
+    "cart": {
+      "cart": "ถุงช้อปปิ้ง"
+    },
+    "contact": {
+      "form": {
+        "title": "แบบฟอร์มติดต่อ",
+        "name": "ชื่อ",
+        "email": "อีเมล",
+        "phone": "หมายเลขโทรศัพท์",
+        "comment": "ข้อความ",
+        "send": "ส่ง",
+        "post_success": "ขอบคุณที่ติดต่อเรา เราจะตอบกลับโดยเร็วที่สุด",
+        "error_heading": "โปรดแก้ไขรายการต่อไปนี้:"
+      }
+    }
+  },
+  "sections": {
+    "announcements": {
+      "announcement": "ประกาศ",
+      "announcement_bar": "แถบประกาศ"
+    },
+    "header": {
+      "announcement": "ประกาศ",
+      "menu": "เมนู",
+      "cart_count": {
+        "one": "{{ count }} รายการ",
+        "other": "{{ count }} รายการ",
+        "many": "{{ count }} รายการ"
+      }
+    },
+    "cart": {
+      "title": "ถุงช้อปปิ้ง",
+      "summary_title": "สรุปคำสั่งซื้อ",
+      "caption": "สินค้าในถุงช้อปปิ้ง",
+      "remove_title": "นำออก",
+      "estimated_total": "ยอดรวมโดยประมาณ",
+      "new_estimated_total": "ยอดรวมโดยประมาณใหม่",
+      "note": "เพิ่มหมายเหตุสำหรับคำสั่งซื้อ",
+      "checkout": "ชำระเงิน",
+      "empty": "ถุงช้อปปิ้งของคุณว่างอยู่",
+      "empty_button_label": "เลือกซื้อเลย",
+      "cart_error": "เกิดข้อผิดพลาดในการอัปเดตถุงช้อปปิ้ง โปรดลองอีกครั้ง",
+      "cart_quantity_error_html": "คุณเพิ่มสินค้านี้ลงในถุงได้ไม่เกิน {{ quantity }} ชิ้น",
+      "taxes_and_shipping_policy_at_checkout_html": "ระบบจะคำนวณภาษี ส่วนลด และ<a href=\"{{ link }}\">ค่าจัดส่ง</a>เมื่อชำระเงิน",
+      "taxes_included_but_shipping_at_checkout": "รวมภาษีแล้ว ระบบจะคำนวณค่าจัดส่งและส่วนลดเมื่อชำระเงิน",
+      "taxes_included_and_shipping_policy_html": "รวมภาษีแล้ว ระบบจะคำนวณ<a href=\"{{ link }}\">ค่าจัดส่ง</a>และส่วนลดเมื่อชำระเงิน",
+      "taxes_and_shipping_at_checkout": "ระบบจะคำนวณภาษี ส่วนลด และค่าจัดส่งเมื่อชำระเงิน",
+      "headings": {
+        "product": "สินค้า",
+        "price": "ราคา",
+        "total": "ยอดรวม",
+        "subtotal": "ยอดรวมย่อย",
+        "discount": "ส่วนลด",
+        "quantity": "จำนวน",
+        "image": "รูปสินค้า"
+      },
+      "update": "อัปเดต",
+      "login": {
+        "title": "มีบัญชีอยู่แล้วใช่ไหม",
+        "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">เข้าสู่ระบบ</a>เพื่อชำระเงินได้เร็วขึ้น"
+      }
+    },
+    "footer": {
+      "payment": "วิธีชำระเงิน"
+    },
+    "featured_blog": {
+      "view_all": "ดูทั้งหมด",
+      "onboarding_title": "บทความในบล็อก",
+      "onboarding_content": "ใส่สรุปบทความในบล็อกให้ลูกค้าอ่าน"
+    },
+    "featured_product": {
+      "onboarding_shop_now": "เลือกซื้อเลย"
+    },
+    "featured_collection": {
+      "view_all": "ดูทั้งหมด"
+    },
+    "collection_list": {
+      "view_all": "ดูทั้งหมด"
+    },
+    "collection_template": {
+      "empty": "ไม่พบสินค้า",
+      "title": "คอลเลกชัน",
+      "use_fewer_filters_html": "ใช้ตัวกรองน้อยลงหรือ<a class=\"{{ class }}\" href=\"{{ link }}\">ล้างทั้งหมด</a>"
+    },
+    "video": {
+      "load_video": "โหลดวิดีโอ: {{ description }}"
+    },
+    "slideshow": {
+      "load_slide": "โหลดสไลด์",
+      "previous_slideshow": "สไลด์ก่อนหน้า",
+      "next_slideshow": "สไลด์ถัดไป",
+      "carousel": "สไลด์แบบหมุน",
+      "slide": "สไลด์"
+    },
+    "page": {
+      "title": "ชื่อหน้า"
+    },
+    "quick_order_list": {
+      "product_total": "ยอดรวมย่อยของสินค้า",
+      "view_cart": "ดูถุงช้อปปิ้ง",
+      "each": "{{ money }}/ชิ้น",
+      "product": "สินค้า",
+      "variant": "ตัวเลือกสินค้า",
+      "variant_total": "ยอดรวมสำหรับตัวเลือกนี้",
+      "items_added": {
+        "one": "เพิ่มแล้ว {{ quantity }} ชิ้น",
+        "other": "เพิ่มแล้ว {{ quantity }} ชิ้น",
+        "many": "เพิ่มแล้ว {{ quantity }} ชิ้น"
+      },
+      "items_removed": {
+        "one": "นำออกแล้ว {{ quantity }} ชิ้น",
+        "other": "นำออกแล้ว {{ quantity }} ชิ้น",
+        "many": "นำออกแล้ว {{ quantity }} ชิ้น"
+      },
+      "product_variants": "ตัวเลือกสินค้า",
+      "total_items": "จำนวนสินค้าทั้งหมด",
+      "remove_all_items_confirmation": "นำสินค้าทั้ง {{ quantity }} ชิ้นออกจากถุงช้อปปิ้งหรือไม่",
+      "remove_all": "นำออกทั้งหมด",
+      "cancel": "ยกเลิก"
+    }
+  },
+  "localization": {
+    "country_label": "ประเทศ/ภูมิภาค",
+    "language_label": "ภาษา",
+    "update_language": "อัปเดตภาษา",
+    "update_country": "อัปเดตประเทศ/ภูมิภาค"
+  },
+  "customer": {
+    "account": {
+      "title": "บัญชี",
+      "details": "รายละเอียดบัญชี",
+      "view_addresses": "ดูที่อยู่",
+      "return": "กลับไปหน้าหลักของบัญชี"
+    },
+    "account_fallback": "บัญชี",
+    "activate_account": {
+      "title": "เปิดใช้งานบัญชี",
+      "subtext": "สร้างรหัสผ่านเพื่อเปิดใช้งานบัญชีของคุณ",
+      "password": "รหัสผ่าน",
+      "password_confirm": "ยืนยันรหัสผ่าน",
+      "submit": "เปิดใช้งานบัญชี",
+      "cancel": "ปฏิเสธคำเชิญ"
+    },
+    "addresses": {
+      "title": "ที่อยู่",
+      "default": "ค่าเริ่มต้น",
+      "add_new": "เพิ่มที่อยู่ใหม่",
+      "edit_address": "แก้ไขที่อยู่",
+      "first_name": "ชื่อ",
+      "last_name": "นามสกุล",
+      "company": "บริษัท",
+      "address1": "ที่อยู่บรรทัดที่ 1",
+      "address2": "ที่อยู่บรรทัดที่ 2",
+      "city": "เมือง",
+      "country": "ประเทศ/ภูมิภาค",
+      "province": "จังหวัด",
+      "zip": "รหัสไปรษณีย์",
+      "phone": "โทรศัพท์",
+      "set_default": "ตั้งเป็นที่อยู่เริ่มต้น",
+      "add": "เพิ่มที่อยู่",
+      "update": "อัปเดตที่อยู่",
+      "cancel": "ยกเลิก",
+      "edit": "แก้ไข",
+      "delete": "ลบ",
+      "delete_confirm": "คุณแน่ใจหรือไม่ว่าต้องการลบที่อยู่นี้"
+    },
+    "log_in": "เข้าสู่ระบบ",
+    "log_out": "ออกจากระบบ",
+    "login_page": {
+      "cancel": "ยกเลิก",
+      "create_account": "สร้างบัญชี",
+      "email": "อีเมล",
+      "forgot_password": "ลืมรหัสผ่านใช่ไหม",
+      "guest_continue": "ดำเนินการต่อ",
+      "guest_title": "ดำเนินการต่อในฐานะผู้เยี่ยมชม",
+      "password": "รหัสผ่าน",
+      "title": "เข้าสู่ระบบ",
+      "sign_in": "เข้าสู่ระบบ",
+      "submit": "ส่ง"
+    },
+    "order": {
+      "title": "คำสั่งซื้อ {{ name }}",
+      "view_order": "ดูหรือจัดการ",
+      "date_html": "สั่งซื้อเมื่อ {{ date }}",
+      "cancelled_html": "ยกเลิกคำสั่งซื้อเมื่อ {{ date }}",
+      "cancelled_reason": "เหตุผล: {{ reason }}",
+      "billing_address": "ที่อยู่สำหรับเรียกเก็บเงิน",
+      "payment_status": "สถานะการชำระเงิน",
+      "shipping_address": "ที่อยู่สำหรับจัดส่ง",
+      "fulfillment_status": "สถานะการจัดการคำสั่งซื้อ",
+      "discount": "ส่วนลด",
+      "shipping": "ค่าจัดส่ง",
+      "tax": "ภาษี",
+      "product": "สินค้า",
+      "sku": "รหัสสินค้า",
+      "price": "ราคา",
+      "quantity": "จำนวน",
+      "total": "ยอดรวม",
+      "total_refunded": "คืนเงินแล้ว",
+      "fulfilled_at_html": "จัดการคำสั่งซื้อแล้วเมื่อ {{ date }}",
+      "track_shipment": "ติดตามพัสดุ",
+      "tracking_url": "ลิงก์ติดตามพัสดุ",
+      "tracking_company": "ผู้ให้บริการขนส่ง",
+      "tracking_number": "หมายเลขติดตามพัสดุ",
+      "subtotal": "ยอดรวมย่อย",
+      "total_duties": "อากรศุลกากร"
+    },
+    "orders": {
+      "title": "ประวัติคำสั่งซื้อ",
+      "order_number": "คำสั่งซื้อ",
+      "order_number_link": "หมายเลขคำสั่งซื้อ {{ number }}",
+      "date": "วันที่",
+      "payment_status": "สถานะการชำระเงิน",
+      "fulfillment_status": "สถานะการจัดการคำสั่งซื้อ",
+      "total": "ยอดรวม",
+      "none": "คุณยังไม่มีคำสั่งซื้อ"
+    },
+    "recover_password": {
+      "title": "รีเซ็ตรหัสผ่านของคุณ",
+      "subtext": "เราจะส่งอีเมลให้คุณเพื่อรีเซ็ตรหัสผ่าน",
+      "success": "เราส่งอีเมลพร้อมลิงก์สำหรับเปลี่ยนรหัสผ่านให้คุณแล้ว"
+    },
+    "register": {
+      "title": "สร้างบัญชี",
+      "first_name": "ชื่อ",
+      "last_name": "นามสกุล",
+      "email": "อีเมล",
+      "password": "รหัสผ่าน",
+      "submit": "สร้าง"
+    },
+    "reset_password": {
+      "title": "รีเซ็ตรหัสผ่านบัญชี",
+      "subtext": "ป้อนรหัสผ่านใหม่",
+      "password": "รหัสผ่าน",
+      "password_confirm": "ยืนยันรหัสผ่าน",
+      "submit": "รีเซ็ตรหัสผ่าน"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "how_to_use_gift_card": "ใช้รหัสบัตรของขวัญออนไลน์หรือใช้คิวอาร์โค้ดที่ร้าน",
+      "title": "ยอดคงเหลือในบัตรของขวัญของคุณคือ {{ value }} สำหรับ {{ shop }}",
+      "subtext": "บัตรของขวัญของคุณ",
+      "gift_card_code": "รหัสบัตรของขวัญ",
+      "shop_link": "ไปที่ร้านค้าออนไลน์",
+      "add_to_apple_wallet": "เพิ่มไปยัง Apple Wallet",
+      "qr_image_alt": "คิวอาร์โค้ด — สแกนเพื่อใช้บัตรของขวัญ",
+      "copy_code": "คัดลอกรหัสบัตรของขวัญ",
+      "expiration_date": "หมดอายุวันที่ {{ expires_on }}",
+      "copy_code_success": "คัดลอกรหัสแล้ว",
+      "expired": "หมดอายุแล้ว"
+    }
+  },
+  "recipient": {
+    "form": {
+      "checkbox": "ฉันต้องการส่งเป็นของขวัญ",
+      "expanded": "ขยายแบบฟอร์มผู้รับบัตรของขวัญแล้ว",
+      "collapsed": "ย่อแบบฟอร์มผู้รับบัตรของขวัญแล้ว",
+      "email_label": "อีเมลผู้รับ",
+      "email_label_optional_for_no_js_behavior": "อีเมลผู้รับ (ไม่บังคับ)",
+      "email": "อีเมล",
+      "name_label": "ชื่อผู้รับ (ไม่บังคับ)",
+      "name": "ชื่อ",
+      "message_label": "ข้อความ (ไม่บังคับ)",
+      "message": "ข้อความ",
+      "max_characters": "สูงสุด {{ max_chars }} อักขระ",
+      "send_on": "YYYY-MM-DD",
+      "send_on_label": "วันที่ส่ง (ไม่บังคับ)"
+    }
+  },
+  "pagefly": {
+    "products": {
+      "product": {
+        "regular_price": "ราคาปกติ",
+        "sold_out": "สินค้าหมด",
+        "unavailable": "ไม่พร้อมจำหน่าย",
+        "on_sale": "ลดราคา",
+        "quantity": "จำนวน",
+        "add_to_cart": "เพิ่มลงในตะกร้า",
+        "back_to_collection": "กลับไปที่ {{ title }}",
+        "view_details": "ดูรายละเอียด"
+      }
+    },
+    "article": {
+      "tags": "แท็ก:",
+      "all_topics": "ทุกหัวข้อ",
+      "by_author": "โดย {{ author }}",
+      "posted_in": "โพสต์ใน",
+      "read_more": "อ่านเพิ่มเติม",
+      "back_to_blog": "กลับไปที่ {{ title }}"
+    },
+    "comments": {
+      "title": "แสดงความคิดเห็น",
+      "name": "ชื่อ",
+      "email": "อีเมล",
+      "message": "ข้อความ",
+      "post": "ส่งความคิดเห็น",
+      "moderated": "ความคิดเห็นต้องได้รับการอนุมัติก่อนเผยแพร่",
+      "success_moderated": "ส่งความคิดเห็นสำเร็จแล้ว เนื่องจากบล็อกของเรามีการตรวจสอบความคิดเห็น เราจะเผยแพร่ในอีกสักครู่",
+      "success": "โพสต์ความคิดเห็นสำเร็จแล้ว ขอบคุณ",
+      "comments_with_count": {
+        "one": "{{ count }} ความคิดเห็น",
+        "other": "{{ count }} ความคิดเห็น"
+      }
+    },
+    "password_page": {
+      "login_form_message": "เข้าร้านด้วยรหัสผ่าน:",
+      "login_form_password_label": "รหัสผ่าน",
+      "login_form_password_placeholder": "รหัสผ่านของคุณ",
+      "login_form_submit": "เข้า",
+      "signup_form_email_label": "อีเมล",
+      "signup_form_success": "เราจะส่งอีเมลถึงคุณก่อนเปิดร้านไม่นาน",
+      "password_link": "เข้าด้วยรหัสผ่าน"
+    }
+  }
+}

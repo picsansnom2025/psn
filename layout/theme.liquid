@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="no-js" lang="{{ request.locale.iso_code }}">
+<html class="no-js" lang="{{ request.locale.iso_code }}"{% if request.locale.iso_code == 'ar' %} dir="rtl"{% endif %}>
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -16,23 +16,72 @@
     <link rel="preconnect" href="https://use.typekit.net" crossorigin>
     <link rel="stylesheet" href="https://use.typekit.net/rqp7rvj.css">
 
+    {%- if request.page_type == 'index' -%}
+      {%- liquid
+        assign psn_title = "PIC SANS NOM | Luxury Alpine Skiwear & Technical Couture"
+        assign psn_description = "Discover PIC SANS NOM (PSN Studio) luxury women's skiwear. Technical alpine ski jackets, tailored ski suits, merino layers & accessories engineered for 15,000mm performance. Complimentary shipping over $400."
+        assign psn_locale = request.locale.iso_code | downcase
+        case psn_locale
+          when "ar"
+            assign psn_title = "PIC SANS NOM | أزياء تزلج فاخرة بتقنيات متقدمة"
+            assign psn_description = "اكتشفي أزياء التزلج النسائية الفاخرة من PIC SANS NOM، من سترات بمقاومة للماء تصل إلى 15,000 مم وبدلات بقصّات أنيقة إلى طبقات من صوف الميرينو وإكسسوارات. شحن مجاني للطلبات بقيمة 400 دولار أمريكي أو أكثر."
+          when "de"
+            assign psn_title = "PIC SANS NOM | Luxus-Skimode & technische Couture"
+            assign psn_description = "Entdecken Sie exklusive Damen-Skimode von PIC SANS NOM: Skijacken mit 15.000 mm Wassersäule, taillierte Skianzüge, Merino-Layer und Accessoires. Kostenloser Versand ab 400 USD."
+          when "es"
+            assign psn_title = "PIC SANS NOM | Moda de esquí de lujo y alta costura técnica"
+            assign psn_description = "Descubre la moda de esquí para mujer de PIC SANS NOM: chaquetas con impermeabilidad de 15.000 mm, monos entallados, prendas de merino y accesorios. Envío gratis en pedidos de 400 USD o más."
+          when "fr"
+            assign psn_title = "PIC SANS NOM | Tenues de ski de luxe et couture technique"
+            assign psn_description = "Découvrez le ski au féminin avec PIC SANS NOM : vestes imperméables à 15 000 mm, combinaisons cintrées, vêtements en mérinos et accessoires. Livraison offerte dès 400 USD."
+          when "it"
+            assign psn_title = "PIC SANS NOM | Abbigliamento da sci di lusso e alta moda tecnica"
+            assign psn_description = "Scopri la moda da sci donna di PIC SANS NOM: giacche con impermeabilità di 15.000 mm, tute sagomate, capi in lana merino e accessori. Spedizione gratuita per ordini da 400 USD in su."
+          when "ja"
+            assign psn_title = "PIC SANS NOM | ラグジュアリースキーウェアと機能美"
+            assign psn_description = "PIC SANS NOM の上質なレディーススキーウェア。耐水圧15,000 mmのジャケット、美しいシルエットのスキースーツ、メリノウールのレイヤーやアクセサリーをご覧ください。400米ドル以上のご注文は送料無料。"
+          when "ko"
+            assign psn_title = "PIC SANS NOM | 럭셔리 스키웨어와 테크니컬 쿠튀르"
+            assign psn_description = "PIC SANS NOM의 프리미엄 여성 스키웨어를 만나보세요. 내수압 15,000mm의 재킷부터 몸에 맞게 재단한 스키 수트, 메리노 울 레이어와 액세서리까지. 미화 400달러 이상 주문 시 무료 배송됩니다."
+          when "ms"
+            assign psn_title = "PIC SANS NOM | Pakaian ski mewah dan adibusana teknikal"
+            assign psn_description = "Terokai koleksi ski wanita PIC SANS NOM: jaket kalis air 15,000 mm, sut ski berpotongan rapi, pakaian bulu merino dan aksesori. Penghantaran percuma untuk pesanan USD 400 ke atas."
+          when "ru"
+            assign psn_title = "PIC SANS NOM | Горнолыжная мода класса люкс и высокие технологии"
+            assign psn_description = "Женская горнолыжная одежда PIC SANS NOM: куртки с водостойкостью 15 000 мм, приталенные комбинезоны, одежда из шерсти мериноса и аксессуары. Бесплатная доставка при заказе от 400 долларов США."
+          when "th"
+            assign psn_title = "PIC SANS NOM | ชุดสกีหรูและแฟชั่นชั้นสูงเพื่อการใช้งานบนหิมะ"
+            assign psn_description = "ค้นพบชุดสกีผู้หญิงจาก PIC SANS NOM ทั้งแจ็กเก็ตกันน้ำระดับ 15,000 มม. ชุดสกีเข้ารูป เสื้อผ้าเมอริโนและเครื่องประดับ จัดส่งฟรีเมื่อสั่งซื้อครบ 400 ดอลลาร์สหรัฐ"
+          when "vi"
+            assign psn_title = "PIC SANS NOM | Thời trang trượt tuyết cao cấp và thiết kế kỹ thuật"
+            assign psn_description = "Khám phá bộ sưu tập trượt tuyết nữ của PIC SANS NOM: áo khoác chống nước 15.000 mm, bộ đồ ôm dáng, trang phục len merino và phụ kiện. Miễn phí vận chuyển cho đơn hàng từ 400 USD."
+          when "zh-cn"
+            assign psn_title = "PIC SANS NOM | 奢华滑雪服饰与高定机能设计"
+            assign psn_description = "探索 PIC SANS NOM 女士滑雪系列：防水指数达 15,000 mm 的滑雪外套、修身滑雪服、美利奴羊毛内搭及配饰。订单满 400 美元免运费。"
+          when "zh-tw"
+            assign psn_title = "PIC SANS NOM | 奢華滑雪服飾與高級訂製機能設計"
+            assign psn_description = "探索 PIC SANS NOM 女士滑雪系列：耐水壓達 15,000 mm 的滑雪外套、修身滑雪服、美麗諾羊毛內搭及配件。訂單滿 400 美元免運費。"
+        endcase
+      -%}
+    {%- endif -%}
+
     <title>
       {%- if request.page_type == 'index' and page_title == shop.name -%}
-        PIC SANS NOM | Luxury Alpine Skiwear & Technical Couture
+        {{ psn_title | escape }}
       {%- else -%}
         {%- if current_tags %}{{ current_tags | join: ', ' }} {% endif -%} {{ page_title }}
-        {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+        {%- if current_page != 1 %} &ndash; {% case request.locale.iso_code %}{% when 'fr', 'it', 'de', 'es', 'ru', 'th' %}{{ 'general.pagination.page' | t: number: current_page }}{% else %}Page {{ current_page }}{% endcase %}{% endif -%}
         {%- unless page_title contains shop.name or page_title contains 'PIC SANS NOM' %} | {{ shop.name }}{% endunless -%}
       {%- endif -%}
     </title>
 
     {%- if request.page_type == 'index' and page_description == blank -%}
-      <meta name="description" content="Discover PIC SANS NOM (PSN Studio) luxury women's skiwear. Technical alpine ski jackets, tailored ski suits, merino layers & accessories engineered for 15,000mm performance. Complimentary shipping over $400.">
+      <meta name="description" content="{{ psn_description | escape }}">
     {%- elsif page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
     {%- endif -%}
 
-    {% render 'meta-tags' %}
+    {% render 'meta-tags', psn_title: psn_title, psn_description: psn_description %}
     
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>

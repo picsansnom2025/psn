@@ -998,6 +998,15 @@ variant-selects > .product-color-swatch-label {
   width: 100%;
 }
 
+/* Keep single-option fields accessible without extending the viewport. */
+variant-selects > .product-form__input.visually-hidden {
+  width: 1px;
+  min-width: 0;
+  max-width: 1px;
+  height: 1px;
+  min-height: 0;
+}
+
 .product-form__input--color-option {
   order: -1;
 }

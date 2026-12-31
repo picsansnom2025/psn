@@ -84,7 +84,7 @@
     "right": "Верно",
     "play": "Играть",
     "open": "Открыть",
-    "close": "Закрывать",
+    "close": "Закрыть",
     "unit_price_separator": "за",
     "vendor": "Продавец:",
     "error": "Ошибка",
@@ -246,7 +246,7 @@
       "home_page": "Главная"
     },
     "search": {
-      "no_results": "По запросу «не найдено результатов»{{ terms }}». ",
+      "no_results": "По запросу «{{ terms }}» ничего не найдено.",
       "results_pages_with_count": {
         "one": "{{ count }} страница",
         "other": "{{ count }} страницы",
@@ -258,19 +258,22 @@
         "many": "{{ count }} предложения"
       },
       "results_products_with_count": {
-        "one": "{{ count }} продукт",
-        "other": "{{ count }} продукты",
-        "many": "{{ count }} продукты"
+        "one": "{{ count }} товар",
+        "few": "{{ count }} товара",
+        "many": "{{ count }} товаров",
+        "other": "{{ count }} товаров"
       },
       "results_with_count": {
         "one": "{{ count }} результат",
-        "other": "{{ count }} результаты",
-        "many": "{{ count }} результаты"
+        "few": "{{ count }} результата",
+        "many": "{{ count }} результатов",
+        "other": "{{ count }} результатов"
       },
       "results_with_count_and_term": {
-        "one": "{{ count }} результат найден для «{{ terms }}»",
-        "other": "{{ count }} результаты найдены для «{{ terms }}»",
-        "many": "{{ count }} результаты найдены для «{{ terms }}»"
+        "one": "По запросу «{{ terms }}»: {{ count }} результат",
+        "few": "По запросу «{{ terms }}»: {{ count }} результата",
+        "many": "По запросу «{{ terms }}»: {{ count }} результатов",
+        "other": "По запросу «{{ terms }}»: {{ count }} результатов"
       },
       "articles": "Статьи",
       "page": "Страница",
@@ -279,7 +282,7 @@
       "result": "Результат",
       "results": "Результаты",
       "title": "Результаты поиска",
-      "search_for": "Искать \"{{ terms }}»",
+      "search_for": "Искать «{{ terms }}»",
       "suggestions": "Предложения",
       "pages": "Страницы"
     },
@@ -314,18 +317,18 @@
       }
     },
     "cart": {
-      "title": "Ваша сумка",
+      "title": "Корзина",
       "summary_title": "Сводка заказа",
       "caption": "Товары в корзине",
       "remove_title": "Удалять",
       "estimated_total": "Предполагаемая общая сумма",
       "new_estimated_total": "Новая расчетная сумма",
       "note": "Добавить примечание к заказу",
-      "checkout": "Проверить",
-      "empty": "Ваша сумка пуста",
+      "checkout": "Оформить заказ",
+      "empty": "Ваша корзина пуста",
       "empty_button_label": "Купить сейчас",
-      "cart_error": "При обновлении сумки произошла ошибка. ",
-      "cart_quantity_error_html": "Вы можете только добавить {{ quantity }} этого товара в вашу сумку.",
+      "cart_error": "Не удалось обновить корзину. Попробуйте ещё раз.",
+      "cart_quantity_error_html": "В корзину можно добавить не более {{ quantity }} шт. этого товара.",
       "taxes_and_shipping_policy_at_checkout_html": "Налоги, скидки и <a href=\"{{ link }}\">перевозки</a> рассчитывается при оформлении заказа",
       "taxes_included_but_shipping_at_checkout": "Налоги включены, доставка и скидки рассчитываются при оформлении заказа.",
       "taxes_included_and_shipping_policy_html": "Налог включен. <a href=\"{{ link }}\">Перевозки</a> и скидки рассчитываются при оформлении заказа.",
@@ -412,12 +415,12 @@
   },
   "customer": {
     "account": {
-      "title": "Счет",
+      "title": "Личный кабинет",
       "details": "Детали аккаунта",
       "view_addresses": "Посмотреть адреса",
       "return": "Вернуться на главную страницу аккаунта"
     },
-    "account_fallback": "Счет",
+    "account_fallback": "Личный кабинет",
     "activate_account": {
       "title": "Активировать учетную запись",
       "subtext": "Создайте пароль, чтобы активировать свою учетную запись.",

@@ -2,7 +2,7 @@
   if (window.PSNCartFreeShipping) return;
   window.PSNCartFreeShipping = true;
 
-  var unlockedHtml = '<svg class="cart-free-shipping__check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.5 6.2 4.4 9.1 10.5 2.8" fill="none" stroke="currentColor" stroke-width="1"></path></svg>You\u2019ve unlocked <strong>complimentary shipping</strong>';
+  var unlockedHtml = '<svg class="cart-free-shipping__check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.5 6.2 4.4 9.1 10.5 2.8" fill="none" stroke="currentColor" stroke-width="1"></path></svg>';
 
   function formatMoney(cents, currency) {
     var amount = cents / 100;
@@ -37,9 +37,16 @@
 
     if (fill) fill.style.width = progress.toFixed(1) + '%';
     if (message) {
-      message.innerHTML = cartTotal >= threshold
-        ? unlockedHtml
-        : 'Add <strong>' + formatMoney(remaining, currency) + '</strong> more for complimentary shipping';
+      var strong = document.createElement('strong');
+      if (cartTotal >= threshold) {
+        message.innerHTML = unlockedHtml;
+        strong.textContent = el.dataset.psnFree || 'You’ve unlocked complimentary shipping';
+        message.append(strong);
+      } else {
+        var parts = (el.dataset.psnMore || 'Add @ more for complimentary shipping').split('@');
+        strong.textContent = formatMoney(remaining, currency);
+        message.replaceChildren(parts[0], strong, parts[1]);
+      }
     }
     el.classList.remove('is-pending');
   }

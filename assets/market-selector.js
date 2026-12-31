@@ -6,7 +6,7 @@ var langselectortoggleInDrawer = document.getElementById('langSelectorOpenerDraw
 var langselectortoggleInHeader = document.getElementById('langSelectorOpenerHeader');
 
 if(langselectortoggle) {
-  langselectortoggle.addEventListener('click', function() {
+  langselectortoggle.addEventListener('click', function(event) {
     langselectorpanel.classList.add('open');
     langselectorpanelbg.classList.add('open');
     event.preventDefault();
@@ -14,26 +14,26 @@ if(langselectortoggle) {
 }
 
 if(langselectortoggleInDrawer && langselectorpanel) {
-  langselectortoggleInDrawer.addEventListener('click', function() {
+  langselectortoggleInDrawer.addEventListener('click', function(event) {
     langselectorpanel.classList.add('open');
     langselectorpanelbg.classList.add('open');
   });  
 }
 
 if(langselectortoggleInHeader && langselectorpanel) {
-  langselectortoggleInHeader.addEventListener('click', function() {
+  langselectortoggleInHeader.addEventListener('click', function(event) {
     langselectorpanel.classList.add('open');
     langselectorpanelbg.classList.add('open');
   });  
 }
 
-langselectorclose.addEventListener('click', function() {
+langselectorclose.addEventListener('click', function(event) {
   langselectorpanel.classList.remove('open');
   langselectorpanelbg.classList.remove('open');
   event.preventDefault();
 });
 
-langselectorpanelbg.addEventListener('click', function() {
+langselectorpanelbg.addEventListener('click', function(event) {
   this.classList.remove('open');
   langselectorpanel.classList.remove('open');
 });

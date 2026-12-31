@@ -96,6 +96,7 @@
   {% endif %}
   {% if picker_type == 'dropdown' %}   
     <option
+      data-psn-available="{{ value.available }}"
       id="{{ input_id }}"
       value="{{ value | escape }}"
       {% if value.selected %}

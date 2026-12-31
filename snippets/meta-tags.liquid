@@ -13,11 +13,11 @@
   endif
 
   if request.page_type == 'index' and og_title == shop.name
-    assign og_title = 'PIC SANS NOM | Luxury Alpine Skiwear & Technical Couture'
+    assign og_title = psn_title
   endif
 
   if request.page_type == 'index' and page_description == blank
-    assign og_description = "Discover PIC SANS NOM (PSN Studio) luxury women's skiwear. Technical alpine ski jackets, tailored ski suits, merino layers & accessories engineered for 15,000mm performance. Complimentary shipping over $400."
+    assign og_description = psn_description
   endif
 %}
 

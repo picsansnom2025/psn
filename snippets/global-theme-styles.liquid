@@ -302,6 +302,16 @@
         
       }
 
+      /* Use the configured body font instead of Apertura for accented Latin text and mixed-script names. */
+      html[lang="fr"],
+      html[lang="it"],
+      html[lang="de"],
+      html[lang="es"],
+      html[lang="ru"],
+      html[lang="th"] {
+        --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+      }
+
       *,
       *::before,
       *::after {

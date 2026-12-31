@@ -2933,6 +2933,10 @@ body:has(.nav-drawer--secondary-menu) .mob-drawer--market-menu {
     display: flex;
     flex-wrap: wrap;
   }
+  /* Center the links themselves, even when wider than their grid area. */
+  .header-bar-inner--navlist-center .header-bar--center .hdr-nav-primary-level-ul {
+    justify-content: center;
+  }
   .hdr-nav-desktop ul.hdr-nav-primary-level-ul {
     flex-wrap: nowrap;
   }  

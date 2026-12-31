@@ -253,3 +253,39 @@ if (!document.querySelector('.nav-desktop-dd-btn-hover')) {
     }
   });
 }
+
+// Use the native drawer when translated links crowd the logo or toolbar.
+(() => {
+  const header = document.querySelector('#SiteHeader.hb-inline:not(.bp-null)');
+  const bar = header?.querySelector('.header-bar-inner--navlist-center');
+  const menu = bar?.querySelector('.header-bar--center .hdr-nav-primary-level-ul');
+  const logo = bar?.querySelector('.header-desktop-logo');
+  const tools = bar?.querySelector('.header-bar--shopping-tools');
+  if (!menu || !logo || !tools || !navdrawermobile) return;
+
+  function fitMenu() {
+    if (navdrawermobile.classList.contains('open')) return;
+    // Measure the expanded layout before paint; respect narrower CSS breakpoints.
+    header.classList.remove('bp-null');
+    if (!menu.offsetWidth) return;
+    const links = Array.from(menu.children, item => item.getBoundingClientRect());
+    const left = Math.min(...links.map(rect => rect.left));
+    const right = Math.max(...links.map(rect => rect.right));
+    const crowded = [logo, ...tools.children].some(item => {
+      const rect = item.getBoundingClientRect();
+      return rect.width && rect.left < right + 8 && rect.right > left - 8;
+    });
+    if (crowded) header.classList.add('bp-null');
+  }
+
+  let frame;
+  function scheduleFit() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(fitMenu);
+  }
+  fitMenu();
+  window.addEventListener('resize', scheduleFit);
+  window.addEventListener('load', scheduleFit);
+  document.fonts?.ready.then(scheduleFit);
+  new MutationObserver(scheduleFit).observe(navdrawermobile, { attributeFilter: ['class'] });
+})();

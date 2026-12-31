@@ -58,7 +58,11 @@
       <div class="product-count" role="status">
       <span class="product-count__text">
         <span id="ProductCountDesktop">
-          {{ collection.products_count }} {% if collection.products_count > 1 or collection.products_count == 0 %}{{ 'products.facets.products' | t }}{% else %}{{ 'products.facets.product' | t }}{% endif %}
+          {%- if request.locale.iso_code == 'ru' -%}
+            {{ 'templates.search.results_products_with_count' | t: count: collection.products_count }}
+          {%- else -%}
+            {{ collection.products_count }} {% if collection.products_count > 1 or collection.products_count == 0 %}{{ 'products.facets.products' | t }}{% else %}{{ 'products.facets.product' | t }}{% endif %}
+          {%- endif -%}
         </span>
       </span>
       {%- render 'loading-spinner' -%}
