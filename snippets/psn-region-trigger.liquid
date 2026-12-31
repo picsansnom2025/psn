@@ -1,0 +1,19 @@
+{%- capture region_summary -%}
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.45">
+    <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/>
+  </svg>
+  {%- if region_country -%}
+    <span class="psn-region-name">{{ localization.country.name | escape }}</span>
+    <span class="psn-region-code">{{ localization.country.iso_code }}</span>
+    {%- if show_currency %}<span>· {{ localization.country.currency.iso_code }}</span>{% endif -%}
+  {%- endif -%}
+  {%- if region_language -%}
+    <span>{% if region_country %}· {% endif %}{{ localization.language.iso_code | upcase }}</span>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture region_label -%}
+  {% if region_country %}{{ 'localization.country_label' | t }}: {{ localization.country.name }}{% if show_currency %} ({{ localization.country.currency.iso_code }}){% endif %}{% endif %}
+  {% if region_language %}{{ 'localization.language_label' | t }}: {{ localization.language.endonym_name }}{% endif %}
+{%- endcapture -%}
+<button type="button" class="{{ trigger_class | escape }} psn-region-trigger"
+  aria-haspopup="dialog" aria-controls="PsnRegion" aria-label="{{ region_label | strip | escape }}">{{ region_summary }}</button>

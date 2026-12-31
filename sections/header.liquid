@@ -34,8 +34,25 @@
 {% assign header_semi_transparent = true %}  
 {% endif %}
 
-{% assign language_selector_header = section.settings.enable_language_selector %}
-{% assign language_selector_drawer = section.settings.enable_language_selector %}
+{%- liquid
+  assign region_country = false
+  assign region_language = false
+  if section.settings.enable_international and localization.available_countries.size > 1
+    assign region_country = true
+  endif
+  assign region_languages = localization.available_languages
+  if region_country and section.settings.enable_language_selector
+    for country in localization.available_countries
+      if country.available_languages.size > 0
+        assign region_languages = region_languages | concat: country.available_languages
+      endif
+    endfor
+    assign region_languages = region_languages | uniq: 'iso_code'
+  endif
+  if section.settings.enable_language_selector and region_languages.size > 1
+    assign region_language = true
+  endif
+-%}
 
 {% assign total_char_count = 0 %}
 {% assign nb_base_height = section.settings.nav_bar_height_mobile %}
@@ -721,22 +738,6 @@
     </div>
   </button>
 
-  {% if section.settings.logo_dt_position == 'top_center' and section.settings.enable_international and localization.available_countries.size > 1 %}
-    {% # theme-check-disable %}
-    <button id="locSelectorBtn" aria-label="{{ 'localization.country_label' | t }}" class="market-selector--opener hdr-toolbar-item hdr-item-market-selector hdr-st-item-dto{% if equal_selector == true %} mkt-selector-equal-size{% endif %}">
-      {% if section.settings.international_icon == 'flag' or section.settings.international_icon == 'flag_only' %}
-        {{ localization.country | image_url: width: 32 | image_tag: loading: 'lazy', class: 'header-bar-country-flag' }}
-      {% endif %}
-      {% unless section.settings.international_icon == 'flag_only' %}
-        {{ localization.country.iso_code | upcase }}{% if section.settings.show_currency %} ({{ localization.country.currency.symbol }}){% endif %}
-      {% endunless %}
-      {% if section.settings.international_icon == 'arrow' %}{% render 'icon-caret' %}{% endif %}
-    </button>
-    {% # theme-check-enable %}
-  {% endif %}
-  {% if section.settings.logo_dt_position == 'top_center' and localization.available_languages.size > 1 and language_selector_header %}
-    <button id="langSelectorOpenerHeader" class="hdr-item-language-selector" aria-label="{{ localization.language.iso_code | upcase }}">{{ localization.language.iso_code | upcase }}{% if section.settings.international_icon == 'arrow' %}{% render 'icon-caret' %}{% endif %}</button>
-  {% endif %}  
   {% if section.settings.logo_mobile_position == 'left' %}
     <div class="header-mobile-logo">{% render 'header-logo', logo_size: section.settings.logo_size, header_transparent: header_transparent %}</div>
   {% endif %}
@@ -787,18 +788,10 @@
   </div>
   {% endif %}
   
-  {% if section.settings.enable_international and localization.available_countries.size > 1 and section.settings.logo_dt_position != 'top_center' %}
-    {% # theme-check-disable %}
-    <button id="locSelectorBtn" aria-label="{{ 'localization.country_label' | t }}" class="market-selector--opener hdr-toolbar-item hdr-item-market-selector hdr-st-item-dto{% if equal_selector == true %} mkt-selector-equal-size{% endif %} ms-style-{{ section.settings.international_icon }}">
-      {% if section.settings.international_icon == 'flag' or section.settings.international_icon == 'flag_only' %}{{ localization.country | image_url: width: 32 | image_tag: loading: 'lazy', class: 'header-bar-country-flag' }}{% endif %}
-      {% unless section.settings.international_icon == 'flag_only' %}{{ localization.country.iso_code | upcase }}{% if section.settings.show_currency %} ({{ localization.country.currency.symbol }}){% endif %}{% endunless %}{% if section.settings.international_icon == 'arrow' %}{% render 'icon-caret' %}{% endif %}</button>
-    {% # theme-check-enable %}
-  {% endif %}
+  {%- if region_country or region_language -%}
+    {% render 'psn-region-trigger', trigger_class: 'hdr-toolbar-item hdr-item-market-selector hdr-st-item-dto', region_country: region_country, region_language: region_language, show_currency: section.settings.show_currency %}
+  {%- endif -%}
 
-  {% if localization.available_languages.size > 1 and language_selector_header and section.settings.logo_dt_position != 'top_center' %}
-    <button id="langSelectorOpenerHeader" class="hdr-item-language-selector" aria-label="{{ localization.language.iso_code | upcase }}">{{ localization.language.iso_code | upcase }}{% if section.settings.international_icon == 'arrow' %}{% render 'icon-caret' %}{% endif %}</button>
-  {% endif %}
-  
   {% if section.settings.search_enable %}
   <button id="searchButton" role="button" aria-label="{{ 'general.search.search' | t }}" class="hdr-st-item hdr-search-btn">
   {% if section.settings.search_ui == 'word' %}<span class="hdr-st-item-label">{{ 'general.search.search' | t }}</span>{% else %}{% render 'icon-search' %}{% endif %}
@@ -857,19 +850,9 @@
   {% render 'header-nav-drawer' %}
   <div class="mob-drawer--market-menu hdr-item-mobile-only sl-hide">
 
-  {% if section.settings.enable_international and localization.available_countries.size > 1 %}
-    {% # theme-check-disable %}
-    <button id="locSelectorBtnMob" class="market-selector--opener mob-drawer-market-selector">
-      {% if section.settings.international_icon == 'flag' or section.settings.international_icon == 'flag_only' %}{{ localization.country | image_url: width: 32 | image_tag: loading: 'lazy', class: 'header-bar-country-flag' }}{% endif %}
-      <span class="mobile-localization-link">{{ localization.country.name }}{% if section.settings.show_currency %} <span class="drawer-market-selector-bullet">&bull;</span> {{ localization.country.currency.iso_code }} ({{ localization.country.currency.symbol }}){% endif %}</span>{% if section.settings.international_icon == 'arrow' %}{% render 'icon-caret' %}{% endif %}
-    </button>
-    {% # theme-check-enable %}
-  {% endif %} 
-
-  {% if localization.available_languages.size > 1 and language_selector_drawer %}
-    <button id="langSelectorOpenerDrawer" class="header-drawer-language-selector" aria-label="{{ localization.language.endonym_name | capitalize }}">{{ 'localization.language_label' | t }}: {{ localization.language.endonym_name | capitalize }}{% if section.settings.international_icon == 'arrow' %}{% render 'icon-caret' %}{% endif %}</button>
-  {% endif %}    
-    
+  {% if region_country or region_language %}
+    {% render 'psn-region-trigger', trigger_class: 'mob-drawer-market-selector', region_country: region_country, region_language: region_language, show_currency: section.settings.show_currency %}
+  {% endif %}
   </div>
   {% if section.settings.social_show %}
   <div class="mob-drawer-social-linklist social-list-style-{{ section.settings.social_ui }} social-list-align-{{ section.settings.social_alignment }} sl-hide"> 
@@ -886,15 +869,137 @@
 </div>
 <div id="drawBg" class="drawer-bg-pane"></div>
 
-{% if localization.available_countries.size > 1 %}
-<div id="locSelectorPanel" class="header-lang-selector-panel panel-style--modal" tabindex="-1" aria-modal="true">
-  <div class="header-lang-selector-panel-header pop-up-header-align-{{ settings.popup_header_alignment }}">
-  <button id="locSelectorCloseBtn" tabindex="0" class="header-lang-selector-panel-close" aria-label="{{ 'accessibility.close' | t }}">{% render 'icon-close' %}</button>
-  <span class="dialog-title">{{ 'localization.update_country' | t }}</span>
-  </div>
-  {% render 'internationalization-market-selector' %}
-</div>
-<div id="locSelectorPanelBg" class="bg-pane bg-lang-selector"></div>
+{% if region_country or region_language %}
+  {%- liquid
+    case request.locale.iso_code
+      when 'fr'
+        assign region_title = 'Pays et langue'
+        assign region_save = 'Enregistrer mes préférences'
+      when 'de'
+        assign region_title = 'Land und Sprache'
+        assign region_save = 'Einstellungen speichern'
+      when 'it'
+        assign region_title = 'Paese e lingua'
+        assign region_save = 'Salva preferenze'
+      when 'es'
+        assign region_title = 'País e idioma'
+        assign region_save = 'Guardar preferencias'
+      when 'ru'
+        assign region_title = 'Страна и язык'
+        assign region_save = 'Сохранить настройки'
+      when 'th'
+        assign region_title = 'ประเทศและภาษา'
+        assign region_save = 'บันทึกการตั้งค่า'
+      else
+        assign region_title = 'Country and language'
+        assign region_save = 'Save preferences'
+    endcase
+    unless region_country
+      assign region_title = 'localization.language_label' | t
+    endunless
+    unless region_language
+      assign region_title = 'localization.country_label' | t
+    endunless
+  -%}
+  <style>
+    .psn-region-trigger { gap: 5px; text-transform: none; line-height: 1.35; }
+    .psn-region-trigger svg { flex-shrink: 0; margin-inline-end: 3px; }
+    .psn-region-trigger span:not(.psn-region-name) { white-space: nowrap; }
+    .psn-region-trigger .psn-region-code { display: none; }
+    .psn-region-trigger.mob-drawer-market-selector { min-height: 44px; margin-block: 6px; text-align: start; }
+    @media(max-width: 1399px) {
+      .hdr-toolbar-item.psn-region-trigger .psn-region-code { display: inline; }
+      .hdr-toolbar-item.psn-region-trigger .psn-region-name { display: none; }
+    }
+    html:has(#PsnRegion[open]) { overflow: hidden; }
+    #PsnRegion {
+      /* The header disables pointer events when it scrolls out of view. */
+      pointer-events: auto;
+      margin: auto; width: min(426px, 100% - 32px); max-width: none; max-height: calc(100% - 40px);
+      padding: clamp(24px, 6vw, 36px); border: 0; border-radius: 8px; box-sizing: border-box;
+      color: #212121; background: white; font-family: var(--font-body-family); text-align: start;
+      overscroll-behavior: contain; box-shadow: 0 16px 65px #0002;
+    }
+    #PsnRegion::backdrop { background: rgb(0 0 0 / 43%); }
+    #PsnRegion h2 { font-size: 26px; line-height: 1.22; margin: 0 20px 26px 0; letter-spacing: normal; text-transform: none; color: inherit; }
+    #PsnRegion button, #PsnRegion select { font-family: inherit; color: inherit; cursor: pointer; appearance: none; border-radius: 0; }
+    #PsnRegion .psn-region-close { background: none; border: 0; position: absolute; inset: 6px 6px auto auto; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; }
+    #PsnRegion label { display: block; margin: 0 0 18px; font-size: 14px; line-height: 1.5; letter-spacing: normal; }
+    #PsnRegion label span { display: block; position: relative; margin-top: 6px; }
+    #PsnRegion label span::after { content: ''; position: absolute; right: 19px; top: 19px; width: 8px; height: 8px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); pointer-events: none; }
+    #PsnRegion select { width: 100%; height: 50px; background: white; border: 1px solid #bbb; font-size: 16px; padding: 0 36px 0 14px; text-overflow: ellipsis; }
+    #PsnRegion select:hover { border-color: currentColor; }
+    #PsnRegion button[type=submit] { width: 100%; min-height: 50px; margin-top: 8px; padding: 12px; background: #212121; color: white; border: 0; font-size: 14px; line-height: 1.4; letter-spacing: .035em; }
+    #PsnRegion button[type=submit]:hover { background: #414141; }
+    #PsnRegion :focus-visible, .psn-region-trigger:focus-visible { outline: 2px solid #767676; outline-offset: 3px; }
+  </style>
+  <dialog id="PsnRegion" aria-labelledby="PsnRegionTitle">
+    <h2 id="PsnRegionTitle">{{ region_title }}</h2>
+    <button type="button" class="psn-region-close" aria-label="{{ 'accessibility.close' | t | escape }}">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none"><path d="M3 3l14 14M17 3L3 17"/></svg>
+    </button>
+    {% form 'localization', id: 'PsnRegionForm' %}
+      {% if region_country %}
+        <label for="PsnRegionCountry">{{ 'localization.country_label' | t }}
+          <span><select id="PsnRegionCountry" name="country_code">
+            {% for country in localization.available_countries %}
+              <option value="{{ country.iso_code }}" data-languages="{{ country.available_languages | map: 'iso_code' | join: ',' }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name | escape }}{% if section.settings.show_currency %} ({{ country.currency.iso_code }} {{ country.currency.symbol | escape }}){% endif %}</option>
+            {% endfor %}
+          </select></span>
+        </label>
+      {% endif %}
+      {% if region_language %}
+        <label for="PsnRegionLanguage">{{ 'localization.language_label' | t }}
+          <span><select id="PsnRegionLanguage" name="language_code">
+            {% for language in region_languages %}
+              <option lang="{{ language.iso_code }}" value="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name | capitalize | escape }}</option>
+            {% endfor %}
+          </select></span>
+        </label>
+      {% endif %}
+      <button type="submit">{{ region_save }}</button>
+    {% endform %}
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById('PsnRegion');
+      const form = dialog.querySelector('form');
+      const country = form.elements.country_code;
+      const language = form.elements.language_code;
+      let preferred;
+      function syncLanguages() {
+        if (!language || !country) return;
+        const codes = country.selectedOptions[0].dataset.languages.split(',').filter(Boolean);
+        for (const option of language.options) {
+          option.hidden = option.disabled = codes.length > 0 && !codes.includes(option.value);
+        }
+        const available = [...language.options].filter(option => !option.disabled);
+        language.value = (available.find(option => option.value === preferred) || available[0]).value;
+      }
+      country?.addEventListener('change', syncLanguages);
+      language?.addEventListener('change', () => { preferred = language.value; });
+      // The footer renders after this script and can be reloaded by the editor.
+      document.addEventListener('click', event => {
+        if (!dialog.isConnected || !event.target.closest('.psn-region-trigger')) return;
+        form.reset();
+        preferred = language?.value;
+        syncLanguages();
+        dialog.showModal();
+      });
+      dialog.querySelector('.psn-region-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      });
+      form.addEventListener('submit', event => {
+        if ([...form.querySelectorAll('select')].every(select => select.selectedOptions[0]?.defaultSelected)) {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
+    })();
+  </script>
 {% endif %}
 
 {% if section.settings.search_enable %}

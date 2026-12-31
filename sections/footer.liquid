@@ -3,10 +3,6 @@
 {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
 {% endif %}
 
-{% if localization.available_languages.size > 1 %}
-<script src="{{ 'market-selector.js' | asset_url }}" defer="defer"></script>
-{% endif %}
-
 {% assign social_media_exists = false %}
 
 {% if settings.social_instagram_link != blank or settings.social_facebook_link != blank or settings.social_twitter_link != blank or settings.social_youtube_link != blank or settings.social_vimeo_link != blank or settings.social_tiktok_link != blank or settings.social_snapchat_link != blank or settings.social_pinterest_link != blank or settings.social_spotify_link != blank or settings.social_strava_link != blank or settings.social_linkedin_link != blank %}
@@ -174,6 +170,15 @@
     column-gap: {{ section.settings.footer_horizontal_spacing_desktop }}px;
   }  
 }
+  .sub-footer-markets .psn-region-trigger {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0;
+    background: transparent; border: 0; color: inherit; font: inherit; cursor: pointer;
+  }
+  .sub-footer-markets .psn-region-trigger span { padding: 0; }
+  .sub-footer-markets .psn-region-trigger:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .sub-footer-markets .psn-region-trigger .psn-region-name { display: none; }
+  .sub-footer-markets .psn-region-trigger .psn-region-code { display: inline; }
+  body:not(:has(#PsnRegion)) .sub-footer-markets .psn-region-trigger { display: none; }
 {%- endstyle -%}  
 
 <div id="{{ section.id }}" class="site-footer text-{{ section.settings.footer_font_size }} footer-heading-size-{{ section.settings.footer_heading_size }} footer-heading-style-{{ section.settings.footer_heading_style }} footer-heading-opacity-{{ section.settings.footer_heading_opacity }} color-scheme-{{ section.settings.text_color }} color-scheme-{{ section.settings.bg_color }}{% if section.settings.footer_font_family == 'accent' %} footer-accent-font{% endif %}">
@@ -542,11 +547,19 @@
 <div class="sub-footer-section sub-footer-credits-section">
 <span class="sub-footer-copyright{% if section.settings.show_powered_by or section.settings.sub_footer_single_link_label != blank %} sub-footer-span-rm{% endif %}">&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}</span>
 {% if markets == true %}
-<span class="sub-footer-markets">
-  {% if section.settings.location_enable and localization.available_countries.size > 1 %}{% if section.settings.show_location_labels %}{{ 'localization.country_label' | t }}: {% endif %}<button class="button--inline-underline market-selector--opener">{% if section.settings.location_format == 'code' %}{{ localization.country.iso_code | upcase }}{% else %}{{ localization.country.name }}{% endif %}{% if section.settings.show_currency_symbol %} ({{ localization.country.currency.symbol }}){% endif %}</button>{% endif %}
-  {% if section.settings.location_enable and localization.available_countries.size > 1 and section.settings.language_enable and localization.available_languages.size > 1 %}<span class="footer-lang-bullet">&bull;</span>{% endif %}
-  {% if section.settings.language_enable and localization.available_languages.size > 1 %}{% if section.settings.show_location_labels %}{{ 'localization.language_label' | t }}: {% endif %}<button class="button--inline-underline market-language-selector--opener" id="langSelectorOpener" aria-label="{{ localization.language.endonym_name | capitalize }}">{{ localization.language.endonym_name | capitalize }}</button>{% endif %}
-</span>
+  {%- liquid
+    assign region_country = false
+    assign region_language = false
+    if localization.available_countries.size > 1
+      assign region_country = true
+    endif
+    if localization.available_languages.size > 1
+      assign region_language = true
+    endif
+  -%}
+  <span class="sub-footer-markets">
+    {% render 'psn-region-trigger', trigger_class: 'psn-region-footer', region_country: region_country, region_language: region_language, show_currency: section.settings.show_currency_symbol %}
+  </span>
 {% endif %}
 {% if section.settings.sub_footer_single_link_label != blank %}<a class="sub-footer-single-link{% if section.settings.show_powered_by %} sub-footer-sl-rm{% endif %}" href="{{ section.settings.sub_footer_single_link }}">{{ section.settings.sub_footer_single_link_label }}</a>{% endif %}
 {% if section.settings.show_powered_by %}{{ powered_by_link }}{% endif %}
@@ -581,17 +594,6 @@
 </div>  
 
 </div>
-
-{% if localization.available_languages.size > 1 %}
-<div id="langSelectorPanel" class="footer-lang-selector-panel" aria-modal="true">
-  <div class="header-lang-selector-panel-header pop-up-header-align-{{ settings.popup_header_alignment }}">
-  <button id="langSelectorCloseBtn" tabindex="0" class="header-lang-selector-panel-close" aria-label="{{ 'accessibility.close' | t }}">{% render 'icon-close' %}</button>
-  <span class="dialog-title">{{ 'localization.update_language' | t }}</span>
-  </div>
-  {% render 'internationalization-lang-selector' %}
-</div>
-<div id="langSelectorPanelBg" class="bg-pane bg-lang-selector"></div>
-{% endif %}
 
 <script>
 // Accordion Footer for Mobile
