@@ -96,3 +96,30 @@ class LocalizationForm extends HTMLElement {
 customElements.define('localization-form', LocalizationForm);
 </script>
 {% endunless %}
+
+{%- if request.locale.iso_code == 'th' and request.page_type == 'product' -%}
+<script>
+  // psn-th-judge-title: only the unresolved Thai prompt in Judge.me's in-store modal.
+  (() => {
+    const modal = '.jdgm-write-review-modal';
+    const prompt = '.jdgm-write-review-modal__page--review-form-intro .jdgm-write-review-modal__title';
+    const broken = '{% raw %}คุณคิดอย่างไรเกี่ยวกับ {{ product_title }}?{% endraw %}';
+    function localize(dialog) {
+      const title = dialog.querySelector(prompt);
+      if (title?.textContent.trim() === broken) {
+        title.textContent = 'คุณคิดอย่างไรกับสินค้าชิ้นนี้?';
+      }
+    }
+
+    // Judge.me appends its dialog directly to the body, often after page load.
+    document.querySelectorAll(modal).forEach(localize);
+    new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node.nodeType === 1 && node.matches(modal)) localize(node);
+        }
+      }
+    }).observe(document.body, { childList: true });
+  })();
+</script>
+{%- endif -%}
