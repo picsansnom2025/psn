@@ -119,6 +119,12 @@
     transition: background-color 240ms ease, border-color 240ms ease;
   }
 
+  /* Keep Judge.me's compact sort icon visible beneath its native select. */
+  #judgeme_product_reviews .jm-sort-filter--compact .jdgm-sort-dropdown {
+    color: transparent;
+    background-color: transparent;
+  }
+
   #judgeme_product_reviews .jm-button--secondary:hover,
   #judgeme_product_reviews .jm-sort-filter:hover {
     background: rgba(var(--color-foreground-rgb), 0.04);
