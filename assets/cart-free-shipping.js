@@ -5,16 +5,19 @@
   const selector = 'bdi[data-psn-kind][data-iso][data-amount]';
   const cache = new Map();
   function format(node) {
-    const { iso, amount } = node.dataset;
+    const { iso, amount, psnKind } = node.dataset;
     if (!/^[A-Z]{3}$/.test(iso) || !Number.isFinite(Number(amount))) return;
     try {
-      if (!cache.has(iso)) {
-        cache.set(iso, new Intl.NumberFormat(document.documentElement.lang || 'en', {
-          style: 'currency', currency: iso, minimumFractionDigits: 0,
+      // Use the currency's standard precision for balances, not whole shipping rates.
+      const balance = psnKind === 'remaining';
+      const key = balance ? `${iso}:remaining` : iso;
+      if (!cache.has(key)) {
+        cache.set(key, new Intl.NumberFormat(document.documentElement.lang || 'en', {
+          style: 'currency', currency: iso, minimumFractionDigits: balance ? undefined : 0,
           currencyDisplay: ['CAD', 'AUD', 'NZD', 'HKD', 'TWD', 'SGD'].includes(iso) ? 'code' : 'symbol'
         }));
       }
-      const formatter = cache.get(iso);
+      const formatter = cache.get(key);
       if (formatter.resolvedOptions().maximumFractionDigits === 0 && !Number.isInteger(Number(amount))) return;
       const formatted = formatter.format(Number(amount));
       if (node.textContent !== formatted) node.textContent = formatted;
