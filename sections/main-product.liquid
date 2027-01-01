@@ -1128,7 +1128,11 @@
               </div>
               </button>
               <div class="accordion-panel{% if block.settings.content == blank and block.settings.page.content == blank %} accordion-panel--no-content{% endif %}" id="{{ block.id }}-{{ section.id }}-details-panel" aria-hidden="true" aria-labelledby="{{ block.id }}-{{ section.id }}-details-button">
-              {{ block.settings.content }}
+              {%- if product.metafields.custom.details.value contains '&amp;' and block.settings.content contains 'metafield-multi_line_text_field' -%}
+                {{ block.settings.content | replace: '&amp;amp;', '&amp;' }}
+              {%- else -%}
+                {{ block.settings.content }}
+              {%- endif -%}
               {% render 'psn-shipping', mode: 'delivery', source: block.settings.page %}
               </div>
               </div>

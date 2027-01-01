@@ -19,14 +19,11 @@
   }
 
   function cmToFeetInches(cm) {
-    const totalInches = cm / 2.54;
-    let feet = Math.floor(totalInches / 12);
-    let inches = Math.round(totalInches - feet * 12);
-    if (inches === 12) {
-      feet += 1;
-      inches = 0;
-    }
-    return feet + "'" + inches + '"';
+    return formatHeight(Math.round(cmToInches(cm)));
+  }
+
+  function formatHeight(inches) {
+    return Math.floor(inches / 12) + "'" + (inches % 12) + '"';
   }
 
   function formatInch(value) {
@@ -128,12 +125,58 @@
     return convertLabel(source, unit, kind);
   }
 
+  // Convert adjacent fit bands together. A shared cut (e.g. 45.5 kg)
+  // puts each whole pound/inch in exactly one row/column. Keep the
+  // original per-cell conversion for unrelated or unfamiliar ranges.
+  function collectFitLabels(table, kind, labels) {
+    const cells = Array.from(table.querySelectorAll('[data-sg-unit="' + kind + '"]'));
+    if (cells.length < 2) return;
+    const scale = kind === 'height' ? 1 / 2.54 : KG_TO_LBS;
+    const format = kind === 'height' ? formatHeight : String;
+    const bands = cells.map(function (cell) {
+      const text = (cell.getAttribute('data-metric') || '').trim();
+      const range = text.match(/^(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)$/);
+      if (range) return [Number(range[1]), Number(range[2])];
+      const limit = text.match(/^([≤≥])\s*(\d+(?:\.\d+)?)$/);
+      if (!limit) return null;
+      return limit[1] === '≤' ? [-Infinity, Number(limit[2])] : [Number(limit[2]), Infinity];
+    });
+    if (bands.some(band => !band || band[0] > band[1])) return;
+
+    let low = Math.round(bands[0][0] * scale);
+    const values = [];
+    for (let i = 0; i < bands.length; i++) {
+      const end = bands[i][1];
+      const next = bands[i + 1];
+      let high = Math.round(end * scale);
+      if (next) {
+        const gap = next[0] - end;
+        if (gap < 0 || gap > 1) return;
+        high = Math.ceil((end + next[0]) * scale / 2) - 1;
+      }
+      if (high < low) return;
+      if (low === -Infinity) values.push('≤' + format(high));
+      else if (high === Infinity) values.push('≥' + format(low));
+      else if (low === high) values.push(format(low));
+      else values.push(format(low) + '-' + format(high));
+      low = high + 1;
+    }
+    cells.forEach((cell, i) => labels.set(cell, values[i]));
+  }
+
   function applyModalUnit(modal, unit) {
     if (!modal) return;
+    const fitLabels = new Map();
+    if (unit === 'imperial') {
+      modal.querySelectorAll('table').forEach(function (table) {
+        collectFitLabels(table, 'height', fitLabels);
+        collectFitLabels(table, 'weight', fitLabels);
+      });
+    }
     modal.querySelectorAll('[data-sg-unit]').forEach(function (node) {
       const metric = node.getAttribute('data-metric');
       if (metric == null) return;
-      node.textContent = convertValue(metric, unit, node.getAttribute('data-sg-unit'));
+      node.textContent = fitLabels.get(node) || convertValue(metric, unit, node.getAttribute('data-sg-unit'));
     });
 
     modal.querySelectorAll('[data-size-guide-unit]').forEach(function (button) {
