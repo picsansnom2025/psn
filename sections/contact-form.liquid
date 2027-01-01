@@ -96,9 +96,15 @@
 <div class="lcontact-form contact-form-style--{{ section.settings.form_style }}{% unless section.settings.form_labels_show %} contact-form--no-labels{% endunless %}">
   <div class="contact page-width-narrow section-{{ section.id }}-padding">
     {%- if section.settings.heading != blank -%}
-      <h2 class="{{ section.settings.heading_size }} {{ section.settings.heading_alignment }}">
+      {%- assign contact_heading_tag = 'h2' -%}
+      {%- if section.index == 1 -%}
+        {%- if page.handle == 'contact' or page.handle == 'return-request' -%}
+          {%- assign contact_heading_tag = 'h1' -%}
+        {%- endif -%}
+      {%- endif -%}
+      <{{ contact_heading_tag }} class="{{ section.settings.heading_size }} {{ section.settings.heading_alignment }}">
         {{ section.settings.heading | escape }}
-      </h2>
+      </{{ contact_heading_tag }}>
     {%- else -%}
       <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
     {%- endif -%}

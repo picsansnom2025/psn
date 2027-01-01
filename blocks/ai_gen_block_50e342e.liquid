@@ -107,7 +107,11 @@
 
     <div class="ai-fullwidth-text-{{ ai_gen_id }}">
       {% if block.settings.text != blank %}
-        <h2 class="ai-fullwidth-text-inner-{{ ai_gen_id }}">{{ block.settings.text }}</h2>
+        {% if page.handle == 'about-us' and section.index == 1 %}
+          <h1 class="ai-fullwidth-text-inner-{{ ai_gen_id }}">{{ block.settings.text }}</h1>
+        {% else %}
+          <h2 class="ai-fullwidth-text-inner-{{ ai_gen_id }}">{{ block.settings.text }}</h2>
+        {% endif %}
       {% endif %}
     </div>
   </div>
