@@ -13,10 +13,20 @@
     %}
     
     {% style %}
-      {{ settings.type_body_font | font_face: font_display: 'swap' }}
-      {{ body_font_bold | font_face: font_display: 'swap' }}
-      {{ body_font_italic | font_face: font_display: 'swap' }}
-      {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+      {%- capture psn_body_faces -%}
+        {{ settings.type_body_font | font_face: font_display: 'swap' }}
+        {{ body_font_bold | font_face: font_display: 'swap' }}
+        {{ body_font_italic | font_face: font_display: 'swap' }}
+        {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+      {%- endcapture -%}
+      {{ psn_body_faces }}
+      {%- if request.locale.iso_code == 'en' and psn_body_faces contains 'Instrument Sans' -%}
+        /* Apertura under-spaces accented Latin letters. Reuse the body faces only for those glyphs. */
+        {{ psn_body_faces | replace: 'Instrument Sans', 'PSN Latin Accents' | replace: 'src:', 'unicode-range: U+00C0-00D6, U+00D8-00F6, U+00F8-017F, U+1E00-1EFF; src:' }}
+        html[lang="en"] {
+          --font-body-family: "PSN Latin Accents", "apertura", {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+        }
+      {%- endif -%}
       
       {{ settings.type_header_font | font_face: font_display: 'swap' }}
       {{ header_font_italic | font_face: font_display: 'swap' }}
