@@ -195,9 +195,9 @@
   {% endif %}
 
   {% if block.settings.title != blank %}
-  <span class="{{ section.settings.block_heading_size }}">{{ block.settings.title }}</span>
+  <span class="{{ section.settings.block_heading_size }}">{% if block.settings.title contains '400' and block.settings.text contains '400' and block.settings.text contains '20' %}{% render 'psn-shipping', mode: 'title', content: block.settings.title %}{% else %}{{ block.settings.title }}{% endif %}</span>
   {% endif %}
-  {% if block.settings.text != blank %}<span class="text-small">{{ block.settings.text }}</span>{% endif %}
+  {% if block.settings.text != blank %}<span class="text-small">{% if block.settings.title contains '400' and block.settings.text contains '400' and block.settings.text contains '20' %}{% render 'psn-shipping', mode: 'text', content: block.settings.text %}{% else %}{{ block.settings.text }}{% endif %}</span>{% endif %}
 </div>
 {% endfor %}
 </div>

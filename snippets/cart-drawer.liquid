@@ -7,7 +7,6 @@
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 {{ 'component-cart-free-shipping.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'cart-free-shipping.js' | asset_url }}" defer="defer"></script>
 {% if settings.cart_show_payment_methods %}
 {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
 {% endif %}
@@ -28,7 +27,7 @@
         <button class="drawer__close" type="button" onclick="this.closest('cart-drawer').close()" aria-label="{{ 'accessibility.close' | t }}">{% render 'icon-close' %}</button>
           </div>
       </div>
-      {% render 'cart-free-shipping-bar', threshold_usd: 400, context: 'drawer' %}
+      {% render 'cart-free-shipping-bar', context: 'drawer' %}
       {% if settings.cart_show_message and cart != empty %}
       <div class="cart-drawer-message text-small align-{{ settings.cart_message_alignment }}{% if settings.cart_message_border_opacity > 0 %} cart-drawer-message-with-border{% endif %}">
         {% if settings.cart_message_title != blank %}<span class="cart-drawer-message--title h4">{{ settings.cart_message_title }}</span>{% endif %}

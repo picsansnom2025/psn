@@ -1,0 +1,140 @@
+{%- comment -%}
+  Delivery profile mirror: country, currency, flat fee, free minimum (whole currency units).
+  Use the cart currency on current-destination copy. For each Delivery table row use
+  the destination's own market currency. Never convert a threshold using product FX.
+{%- endcomment -%}
+{%- capture notice -%}
+  {%- case request.locale.iso_code -%}
+      {%- when 'fr' -%}Les frais de livraison définitifs sont indiqués au paiement.
+      {%- when 'it' -%}Le spese di spedizione definitive sono indicate al checkout.
+      {%- when 'de' -%}Die endgültigen Versandkosten werden an der Kasse angezeigt.
+      {%- when 'es' -%}Los gastos de envío definitivos se muestran al finalizar la compra.
+      {%- when 'ru' -%}Точная стоимость доставки указана при оформлении заказа.
+      {%- when 'th' -%}ตรวจสอบค่าจัดส่งที่แน่นอนได้ในขั้นตอนชำระเงิน
+      {%- else -%}Final shipping costs are shown at checkout.
+    {%- endcase -%}
+{%- endcapture -%}
+{%- liquid
+  assign copy = content | default: '[PSN_RENDER]'
+  if mode == 'delivery'
+    assign copy = source.content
+    unless source.handle == 'delivery'
+      echo copy
+      assign copy = '[PSN_RENDER]'
+    endunless
+    assign copy = copy | replace: ', or free over $400', ', free from $400'
+    assign copy = copy | replace: 'All prices and checkout totals are billed in US dollars (USD).', notice | replace: 'Tous les prix et montants à régler sont en dollars américains (USD).', notice | replace: 'Tutti i prezzi e i totali al pagamento sono addebitati in dollari statunitensi (USD).', notice | replace: 'Alle Preise und Beträge an der Kasse werden in US-Dollar (USD) abgerechnet.', notice
+    assign copy = copy | replace: 'Todos los precios y el total del pago se cobran en dólares estadounidenses (USD).', notice | replace: 'Все цены и итоговые суммы при оформлении заказа указаны и оплачиваются в долларах США (USD).', notice | replace: 'ราคาสินค้าและยอดชำระทั้งหมดคิดเป็นดอลลาร์สหรัฐ (USD)', notice
+  elsif mode == 'faq'
+    assign note_end = notice | prepend: ' ' | append: '</p>'
+    assign copy = copy | replace_first: '</p>', note_end
+  elsif mode == 'title'
+    assign copy = copy | replace: 'Free Shipping over $400', 'Free Shipping on Orders of $400+'
+  endif
+  assign copy = copy | replace: '$400', '[PSN_LIMIT]' | replace: '400 $', '[PSN_LIMIT]' | replace: '400 USD', '[PSN_LIMIT]' | replace: '400 ดอลลาร์สหรัฐ', '[PSN_LIMIT]'
+  assign copy = copy | replace: '$20', '[PSN_FEE]' | replace: '20 $', '[PSN_FEE]' | replace: '20 USD', '[PSN_FEE]' | replace: '20 ดอลลาร์สหรัฐ', '[PSN_FEE]'
+  assign base_fee = 20
+  assign base_limit = 400
+  assign parts = copy | split: '<tr>'
+  assign active_currency = cart.currency.iso_code | default: localization.country.currency.iso_code
+-%}
+{%- for part in parts -%}
+  {%- liquid
+    assign key = localization.country.iso_code
+    assign current_currency = active_currency
+    unless forloop.first
+      echo '<tr>'
+      unless part contains '<td>'
+        echo part
+        continue
+      endunless
+      assign key = part | split: '<td>' | slice: 1 | first | split: '</td>' | first | strip_html | strip
+    endunless
+    assign rule = ''
+    case key
+      when 'US', 'United States', 'États-Unis', 'Stati Uniti', 'USA', 'Estados Unidos', 'США', 'สหรัฐอเมริกา'
+        assign rule = 'US,USD,' | append: base_fee | append: ',' | append: base_limit
+      when 'CA', 'Canada', 'Kanada', 'Canadá', 'Канада', 'แคนาดา'
+        assign rule = 'CA,CAD,29,580'
+      when 'GB', 'United Kingdom', 'Royaume-Uni', 'Regno Unito', 'Vereinigtes Königreich', 'Reino Unido', 'Великобритания', 'สหราชอาณาจักร'
+        assign rule = 'GB,GBP,16,320'
+      when 'FR', 'France', 'Francia', 'Frankreich', 'Франция', 'ฝรั่งเศส'
+        assign rule = 'FR,EUR,19,380'
+      when 'DE', 'Germany', 'Allemagne', 'Germania', 'Deutschland', 'Alemania', 'Германия', 'เยอรมนี'
+        assign rule = 'DE,EUR,19,380'
+      when 'IT', 'Italy', 'Italie', 'Italia', 'Italien', 'Италия', 'อิตาลี'
+        assign rule = 'IT,EUR,19,380'
+      when 'ES', 'Spain', 'Espagne', 'Spagna', 'Spanien', 'España', 'Испания', 'สเปน'
+        assign rule = 'ES,EUR,19,380'
+      when 'RU', 'Russia', 'Russie', 'Russland', 'Rusia', 'Россия', 'รัสเซีย'
+        assign rule = 'RU,RUB,1700,34000'
+      when 'HK', 'Hong Kong', 'Hongkong', 'Гонконг', 'ฮ่องกง'
+        assign rule = 'HK,HKD,160,3200'
+      when 'TW', 'Taiwan', 'Taïwan', 'Taiwán', 'Тайвань', 'ไต้หวัน'
+        assign rule = 'TW,TWD,660,13200'
+      when 'JP', 'Japan', 'Japon', 'Giappone', 'Japón', 'Япония', 'ญี่ปุ่น'
+        assign rule = 'JP,JPY,3250,65000'
+      when 'KR', 'South Korea', 'Corée du Sud', 'Corea del Sud', 'Südkorea', 'Corea del Sur', 'Южная Корея', 'เกาหลีใต้'
+        assign rule = 'KR,KRW,26500,530000'
+      when 'SG', 'Singapore', 'Singapour', 'Singapur', 'Сингапур', 'สิงคโปร์'
+        assign rule = 'SG,SGD,26,520'
+      when 'MY', 'Malaysia', 'Malaisie', 'Malesia', 'Malasia', 'Малайзия', 'มาเลเซีย'
+        assign rule = 'MY,MYR,85,1700'
+      when 'TH', 'Thailand', 'Thaïlande', 'Thailandia', 'Tailandia', 'Таиланд', 'ไทย'
+        assign rule = 'TH,THB,680,13600'
+      when 'VN', 'Vietnam', 'Viêt Nam', 'Вьетнам', 'เวียดนาม'
+        assign rule = 'VN,VND,520000,10400000'
+      when 'AU', 'Australia', 'Australie', 'Australien', 'Австралия', 'ออสเตรเลีย'
+        assign rule = 'AU,AUD,31,620'
+      when 'NZ', 'New Zealand', 'Nouvelle-Zélande', 'Nuova Zelanda', 'Neuseeland', 'Nueva Zelanda', 'Новая Зеландия', 'นิวซีแลนด์'
+        assign rule = 'NZ,NZD,38,760'
+      when 'QA', 'Qatar', 'Katar', 'Catar', 'Катар', 'กาตาร์'
+        assign rule = 'QA,QAR,73,1460'
+      when 'AE', 'United Arab Emirates', 'Émirats arabes unis', 'Emirati Arabi Uniti', 'Vereinigte Arabische Emirate', 'Emiratos Árabes Unidos', 'ОАЭ', 'สหรัฐอาหรับเอมิเรตส์'
+        assign rule = 'AE,AED,73,1460'
+    endcase
+    assign terms = rule | split: ','
+    assign destination = terms[0]
+    unless forloop.first
+      assign region = localization.available_countries | where: 'iso_code', destination | first
+      assign current_currency = region.currency.iso_code
+    endunless
+    assign fee = 0
+    assign limit = 0
+    if rule != blank and current_currency == terms[1]
+      assign fee = terms[2] | plus: 0
+      assign limit = terms[3] | plus: 0
+    elsif rule != blank and current_currency == 'USD'
+      assign fee = base_fee
+      assign limit = base_limit
+    endif
+    if mode == 'threshold'
+      echo limit
+      break
+    elsif mode == 'notice'
+      echo notice
+      break
+    elsif part == '[PSN_RENDER]'
+      continue
+    endif
+    if limit == 0
+      if forloop.first
+        if mode == 'text'
+          continue
+        elsif mode == 'delivery'
+          assign intro = part | split: '<p class="shipping-intro">' | last | split: '</p>' | first
+          echo part | replace_first: intro, notice
+        else
+          echo notice
+        endif
+      else
+        assign row_cost = part | split: '<td>' | last | split: '</td>' | first
+        echo part | replace_first: row_cost, notice
+      endif
+      continue
+    endif
+-%}
+    {%- capture limit_tag -%}<bdi style="overflow-wrap:anywhere" data-psn-kind="threshold" data-amount="{{ limit }}" data-iso="{{ current_currency }}" data-ship-to="{{ destination }}">{{ current_currency }} {{ limit }}</bdi>{%- endcapture -%}
+    {%- capture fee_tag -%}<bdi style="overflow-wrap:anywhere" data-psn-kind="fee" data-amount="{{ fee }}" data-iso="{{ current_currency }}" data-ship-to="{{ destination }}">{{ current_currency }} {{ fee }}</bdi>{%- endcapture -%}
+    {{- part | replace: '[PSN_LIMIT]', limit_tag | replace: '[PSN_FEE]', fee_tag -}}
+{%- endfor -%}

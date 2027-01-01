@@ -30,7 +30,7 @@
       <div class="unit-toggle imperial-toggle">IN</div>
     </div>
   {% endif %}
-    {{ page.content }}
+    {% render 'psn-shipping', mode: 'delivery', source: page %}
   </div>
 </div>
 

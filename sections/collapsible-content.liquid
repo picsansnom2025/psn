@@ -75,12 +75,12 @@
     {% endif %}
   </div>
   <div class="accordion-panel--text-content">
-    {{ block.settings.content }}
+    {% if template.suffix == 'faq' and block.settings.content contains '400' and block.settings.content contains '20' %}{% render 'psn-shipping', mode: 'faq', content: block.settings.content %}{% else %}{{ block.settings.content }}{% endif %}
     {{ block.settings.page.content }}
   </div>
 </div>
 {% else %}
-{{ block.settings.content }}
+{% if template.suffix == 'faq' and block.settings.content contains '400' and block.settings.content contains '20' %}{% render 'psn-shipping', mode: 'faq', content: block.settings.content %}{% else %}{{ block.settings.content }}{% endif %}
 {{ block.settings.page.content }}
 {% endif %}
 </div>

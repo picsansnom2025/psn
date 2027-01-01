@@ -1,15 +1,7 @@
-{% comment %}
-  Complimentary shipping progress.
-  Pass threshold_usd (default 400) and context: drawer | page.
-{% endcomment %}
+{%- capture threshold_units -%}{% render 'psn-shipping', mode: 'threshold' %}{%- endcapture -%}
 {%- liquid
-  assign threshold_usd = threshold_usd | default: 400 | plus: 0
-  assign threshold_cents = threshold_usd | times: 100
+  assign threshold_cents = threshold_units | times: 100
   assign cart_total = cart.total_price
-  assign same_currency = false
-  if cart.currency.iso_code == shop.currency
-    assign same_currency = true
-  endif
   assign unlocked = false
   if cart_total >= threshold_cents
     assign unlocked = true
@@ -20,31 +12,29 @@
   endif
   assign progress_tenths = 0
   if threshold_cents > 0
-    assign progress_tenths = cart_total | times: 1000 | divided_by: threshold_cents
+    assign progress_tenths = cart_total | times: 1000 | divided_by: threshold_cents | floor
   endif
   if progress_tenths > 1000
     assign progress_tenths = 1000
   endif
-  assign progress_whole = progress_tenths | divided_by: 10
+  assign progress_whole = progress_tenths | divided_by: 10 | floor
   assign progress_frac = progress_tenths | modulo: 10
   assign bar_context = context | default: 'drawer'
 -%}
 {%- if cart != empty and threshold_cents > 0 -%}
   {%- capture free_label -%}{% render 'psn-copy', text: "You’ve unlocked complimentary shipping" %}{%- endcapture -%}
   {%- capture more_label -%}{% render 'psn-copy', text: "Add @ more for complimentary shipping" %}{%- endcapture -%}
-  {%- capture amount_html -%}<strong>{{ remaining_cents | money }}</strong>{%- endcapture -%}
+  {%- capture amount_html -%}<strong><bdi data-psn-kind="remaining" data-iso="{{ cart.currency.iso_code }}" data-amount="{{ remaining_cents | divided_by: 100.0 }}">{{ remaining_cents | money_with_currency }}</bdi></strong>{%- endcapture -%}
   <div
-    class="cart-free-shipping cart-free-shipping--{{ bar_context }}{% unless same_currency %} is-pending{% endunless %}"
-    data-psn-free="{{ free_label }}" data-psn-more="{{ more_label }}"
+    class="cart-free-shipping cart-free-shipping--{{ bar_context }}"
+    data-psn-free="{{ free_label | escape }}"
     data-cart-free-shipping
-    data-threshold-usd-cents="{{ threshold_cents }}"
+    data-threshold-cents="{{ threshold_cents }}"
     data-cart-total-cents="{{ cart_total }}"
     data-currency="{{ cart.currency.iso_code }}"
-    data-shop-currency="{{ shop.currency }}"
-    {% unless same_currency %}data-needs-conversion="true"{% endunless %}
+    data-ship-to="{{ localization.country.iso_code }}"
   >
-    <p class="cart-free-shipping__message" data-shipping-message>
-      {%- if same_currency -%}
+    <p class="cart-free-shipping__message" data-shipping-message role="status">
         {%- if unlocked -%}
           <svg class="cart-free-shipping__check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
             <path d="M1.5 6.2 4.4 9.1 10.5 2.8" fill="none" stroke="currentColor" stroke-width="1"></path>
@@ -53,10 +43,11 @@
         {%- else -%}
           {{ more_label | replace: '@', amount_html }}
         {%- endif -%}
-      {%- endif -%}
     </p>
     <div class="cart-free-shipping__track" aria-hidden="true">
-      <span class="cart-free-shipping__fill" data-shipping-fill style="width: {% if same_currency %}{{ progress_whole }}.{{ progress_frac }}%{% else %}0%{% endif %}"></span>
+      <span class="cart-free-shipping__fill" data-shipping-fill style="width: {{ progress_whole }}.{{ progress_frac }}%"></span>
     </div>
   </div>
+{%- elsif cart != empty -%}
+  <div class="cart-free-shipping cart-free-shipping--{{ bar_context }}">{% render 'psn-shipping', mode: 'notice' %}</div>
 {%- endif -%}

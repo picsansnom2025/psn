@@ -1129,7 +1129,7 @@
               </button>
               <div class="accordion-panel{% if block.settings.content == blank and block.settings.page.content == blank %} accordion-panel--no-content{% endif %}" id="{{ block.id }}-{{ section.id }}-details-panel" aria-hidden="true" aria-labelledby="{{ block.id }}-{{ section.id }}-details-button">
               {{ block.settings.content }}
-              {{ block.settings.page.content }}
+              {% render 'psn-shipping', mode: 'delivery', source: block.settings.page %}
               </div>
               </div>
             
@@ -1538,7 +1538,7 @@
                 <div class="unit-toggle imperial-toggle">IN</div>
               </div>
             {% endif %}
-          {{ block.settings.page.content }}
+          {% render 'psn-shipping', mode: 'delivery', source: block.settings.page %}
           {% if block.settings.page.url contains 'size' and enable_unit_toggle %}
           <script>
             var metricBtn = document.querySelector(".metric-toggle");

@@ -19,7 +19,7 @@
   <form action="{{ routes.cart_url }}" id="cart" class="cart__contents" method="post">
     <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
       <div class="js-contents">
-        {% render 'cart-free-shipping-bar', threshold_usd: 400, context: 'page' %}
+        {% render 'cart-free-shipping-bar', context: 'page' %}
         {%- if cart != empty -%}
           <table class="cart-items">
             <caption class="visually-hidden">{{ 'sections.cart.title' | t }}</caption>
